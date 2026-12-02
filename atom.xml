@@ -6,7 +6,7 @@
   <link href="https://zabwerk.github.io/atom.xml" rel="self"/>
   
   <link href="https://zabwerk.github.io/"/>
-  <updated>2026-12-02T14:05:59.206Z</updated>
+  <updated>2026-12-02T14:16:08.541Z</updated>
   <id>https://zabwerk.github.io/</id>
   
   <author>
@@ -17,11 +17,11 @@
   <generator uri="https://hexo.io/">Hexo</generator>
   
   <entry>
-    <title>模型评估中的 ROC、AUC、PR、AP、F1 与 IoU</title>
+    <title>机器学习的核心评估指标</title>
     <link href="https://zabwerk.github.io/learning/ml-metrics/"/>
     <id>https://zabwerk.github.io/learning/ml-metrics/</id>
     <published>2026-12-02T04:00:00.000Z</published>
-    <updated>2026-12-02T14:05:59.206Z</updated>
+    <updated>2026-12-02T14:16:08.541Z</updated>
     
     
     <summary type="html">介绍 ROC、AUC、PR、AP、F1、IoU 与 mAP，结合图解、计算示例和交互实验理解分类、检测与分割评估。</summary>
