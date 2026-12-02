@@ -6,7 +6,7 @@
   <link href="https://zabwerk.github.io/atom.xml" rel="self"/>
   
   <link href="https://zabwerk.github.io/"/>
-  <updated>2026-11-11T14:09:41.143Z</updated>
+  <updated>2026-12-02T14:05:59.206Z</updated>
   <id>https://zabwerk.github.io/</id>
   
   <author>
@@ -15,6 +15,27 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>模型评估中的 ROC、AUC、PR、AP、F1 与 IoU</title>
+    <link href="https://zabwerk.github.io/learning/ml-metrics/"/>
+    <id>https://zabwerk.github.io/learning/ml-metrics/</id>
+    <published>2026-12-02T04:00:00.000Z</published>
+    <updated>2026-12-02T14:05:59.206Z</updated>
+    
+    
+    <summary type="html">介绍 ROC、AUC、PR、AP、F1、IoU 与 mAP，结合图解、计算示例和交互实验理解分类、检测与分割评估。</summary>
+    
+    
+    
+    <category term="机器学习" scheme="https://zabwerk.github.io/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+    <category term="机器学习" scheme="https://zabwerk.github.io/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
+    
+    <category term="模型评估" scheme="https://zabwerk.github.io/tags/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"/>
+    
+  </entry>
   
   <entry>
     <title>Zotero 论文汉化 Skill：从文献库到中文 PDF</title>

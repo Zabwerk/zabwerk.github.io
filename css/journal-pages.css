@@ -1395,3 +1395,8 @@ body #article-container .tool-detail > a {
     scroll-behavior: auto;
   }
 }
+
+.volume-card.volume-2 { background:#f5e4df; color:#a82f32; border-color:#dfb8b0; }
+.volume-card.volume-2:hover { background:#efd7d1; }
+
+body.journal-volume-2 { --paper:#fbf5f2; --ink:#382826; --muted:#806a65; --line:#e2cac4; --accent:#b73535; --soft:#f2e2dd; --card-bg:#fffaf8; --font-color:#382826; --theme-color:#b73535; }

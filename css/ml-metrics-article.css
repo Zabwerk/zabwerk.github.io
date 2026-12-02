@@ -1,0 +1,234 @@
+
+  #article-container #ml-textbook{
+    --ink:#20242b;
+    --ink-2:#4a5260;
+    --muted:#7a8290;
+    --paper:#fbf8f1;
+    --paper-2:#fffdf8;
+    --line:#e2dbcc;
+    --line-2:#cfc6b4;
+    --blue:#1c5b8c;
+    --blue-2:#2f7cb3;
+    --blue-soft:#eaf2f9;
+    --orange:#bd5f27;
+    --orange-soft:#fbeee2;
+    --green:#2c6a4f;
+    --green-soft:#e9f3ed;
+    --shadow:0 1px 2px rgba(60,50,30,.06),0 8px 24px -18px rgba(60,50,30,.35);
+    --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  #article-container #ml-textbook *{box-sizing:border-box}
+  #article-container #ml-textbook{scroll-behavior:smooth}
+  #article-container #ml-textbook{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.95;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    background-image:linear-gradient(90deg,rgba(180,160,120,.055) 1px,transparent 1px);
+    background-size:34px 100%;
+  }
+  #article-container #ml-textbook .page{max-width:900px;margin:0 auto;padding:0 26px 100px}
+
+  /* ===== 顶部导航（吸顶） ===== */
+  #article-container #ml-textbook .nav{position:sticky;top:0;z-index:20;background:rgba(251,248,241,.93);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0}
+  #article-container #ml-textbook .nav-in{max-width:900px;margin:0 auto;padding:9px 0;display:flex;align-items:center;gap:18px}
+  #article-container #ml-textbook .nav-brand{font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:.22em;color:var(--blue);white-space:nowrap}
+  #article-container #ml-textbook .nav-links{display:flex;gap:2px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+  #article-container #ml-textbook .nav-links a{text-decoration:none;color:var(--ink-2);padding:3px 8px;border-radius:3px}
+  #article-container #ml-textbook .nav-links a:hover{background:var(--blue-soft);color:var(--blue)}
+
+  /* ===== 封面 ===== */
+  #article-container #ml-textbook .cover{padding:54px 0 34px;border-bottom:3px double var(--line-2)}
+  #article-container #ml-textbook .bookline{font-family:var(--serif);font-size:12.5px;letter-spacing:.3em;color:var(--muted);margin:0 0 26px}
+  #article-container #ml-textbook h1{font-family:var(--serif);font-weight:900;font-size:clamp(30px,5vw,46px);line-height:1.32;
+    letter-spacing:.01em;margin:0 0 18px;color:#15181d}
+  #article-container #ml-textbook h1 em{font-style:normal;color:var(--blue)}
+  #article-container #ml-textbook .subtitle{font-family:var(--serif);font-size:17px;color:var(--ink-2);margin:0 0 26px;line-height:1.7}
+  #article-container #ml-textbook .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+  #article-container #ml-textbook .meta span{border:1px solid var(--line);border-radius:2px;padding:2px 9px;background:var(--paper-2)}
+
+  /* ===== 章节 ===== */
+  #article-container #ml-textbook h2{font-family:var(--serif);font-weight:700;font-size:22px;margin:52px 0 6px;line-height:1.5;
+    display:flex;align-items:baseline;gap:11px}
+  #article-container #ml-textbook h2 .n{flex:0 0 auto;font-family:var(--sans);font-weight:700;font-size:13px;color:#fff;
+    background:var(--blue);border-radius:2px;padding:2px 8px;letter-spacing:.06em;transform:translateY(-2px)}
+  #article-container #ml-textbook h3{font-family:var(--sans);font-weight:700;font-size:17px;margin:28px 0 4px;color:var(--blue);
+    display:flex;align-items:center;gap:9px}
+  #article-container #ml-textbook h3::before{content:"";flex:0 0 auto;width:5px;height:15px;background:var(--blue);border-radius:1px}
+  #article-container #ml-textbook h3 .t{font-family:var(--serif);color:var(--ink);font-weight:700}
+  #article-container #ml-textbook h4{font-size:14.5px;font-weight:700;margin:18px 0 2px;color:var(--ink-2)}
+  #article-container #ml-textbook p{margin:10px 0}
+  #article-container #ml-textbook p.lead{font-size:17.5px;color:var(--ink-2)}
+
+  /* ===== 方框 ===== */
+  #article-container #ml-textbook .def{background:#fff;border-left:4px solid var(--blue);border-radius:2px;padding:16px 20px 12px;
+    margin:18px 0;box-shadow:var(--shadow)}
+  #article-container #ml-textbook .def .tag{font-family:var(--serif);font-size:12px;letter-spacing:.18em;color:var(--blue);font-weight:700}
+  #article-container #ml-textbook .def .name{font-family:var(--serif);font-size:17px;font-weight:700;margin-left:8px;color:#15181d}
+  #article-container #ml-textbook .def .sym{font-family:Georgia,serif;font-style:italic;font-size:14px;color:var(--muted);margin-left:8px}
+  #article-container #ml-textbook .def p{margin:6px 0}
+
+  #article-container #ml-textbook .think{background:var(--blue-soft);border:1px solid #cfe0ef;border-radius:4px;padding:14px 18px;margin:20px 0}
+  #article-container #ml-textbook .think .lab{font-weight:700;color:var(--blue);font-size:13.5px;letter-spacing:.1em}
+  #article-container #ml-textbook .warn{background:var(--orange-soft);border:1px solid #f0d6bd;border-left:4px solid var(--orange);
+    border-radius:3px;padding:14px 18px;margin:20px 0}
+  #article-container #ml-textbook .warn .lab{font-weight:700;color:var(--orange);font-size:13.5px;letter-spacing:.1em}
+  #article-container #ml-textbook .note{font-size:14px;color:var(--muted);line-height:1.8;margin:12px 0}
+
+  #article-container #ml-textbook .example{background:var(--paper-2);border:1px solid var(--line);border-radius:5px;padding:16px 20px 12px;margin:22px 0}
+  #article-container #ml-textbook .example .ex{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  #article-container #ml-textbook .example .ex b{font-family:var(--serif);background:var(--orange);color:#fff;font-size:12.5px;
+    padding:2px 8px;border-radius:2px;letter-spacing:.08em;font-weight:700}
+  #article-container #ml-textbook .example .ex span{font-family:var(--serif);font-weight:700;font-size:16px}
+
+  /* ===== 公式 ===== */
+  #article-container #ml-textbook .fml{font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:2.4;
+    background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px 18px;margin:14px 0;
+    overflow-x:auto;text-align:center}
+  #article-container #ml-textbook .fml.left{text-align:left}
+  #article-container #ml-textbook .v{font-style:italic}
+  #article-container #ml-textbook .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .22em;flex-shrink:0;white-space:nowrap}
+  #article-container #ml-textbook .frac .num{display:block;padding:0 .3em;line-height:1.25;border-bottom:1px solid var(--ink)}
+  #article-container #ml-textbook .frac .den{display:block;padding:0 .3em;line-height:1.25}
+  #article-container #ml-textbook .fml .lbl{font-family:var(--sans);font-size:13px;color:var(--muted);font-style:normal}
+  #article-container #ml-textbook .fml .sum{font-size:1.45em;line-height:1;vertical-align:-.08em;margin-right:-.12em}
+  #article-container #ml-textbook .fml .sn{font-size:12px;vertical-align:-.45em}
+
+  /* ===== 表格 ===== */
+  #article-container #ml-textbook table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px;background:#fff}
+  #article-container #ml-textbook caption{caption-side:top;text-align:left;font-size:13px;color:var(--muted);padding-bottom:7px}
+  #article-container #ml-textbook caption b{color:var(--ink-2)}
+  #article-container #ml-textbook th,#article-container #ml-textbook td{border:1px solid var(--line);padding:8px 10px;line-height:1.7;vertical-align:middle}
+  #article-container #ml-textbook th{background:#f5f1e8;font-weight:500;font-size:13.5px;color:var(--ink-2)}
+  #article-container #ml-textbook td.c,#article-container #ml-textbook th.c{text-align:center}
+
+  /* 混淆矩阵 */
+  #article-container #ml-textbook .cm{display:grid;grid-template-columns:86px 1fr 1fr;gap:2px;margin:18px 0;font-size:14px}
+  #article-container #ml-textbook .cm .hd{display:flex;align-items:center;justify-content:center;text-align:center;
+    background:#f5f1e8;color:var(--ink-2);font-size:12.5px;padding:8px 6px;line-height:1.5}
+  #article-container #ml-textbook .cm .cell{padding:14px 12px;border-radius:2px;min-height:96px;display:flex;flex-direction:column;justify-content:center}
+  #article-container #ml-textbook .cm .good{background:var(--green-soft);border:1px solid #cfe4d8}
+  #article-container #ml-textbook .cm .bad{background:var(--orange-soft);border:1px solid #f2d9c4}
+  #article-container #ml-textbook .cm .k{font-family:Georgia,serif;font-weight:700;font-size:20px;line-height:1.2}
+  #article-container #ml-textbook .cm .good .k{color:var(--green)}
+  #article-container #ml-textbook .cm .bad .k{color:var(--orange)}
+  #article-container #ml-textbook .cm .d{font-size:12.5px;color:var(--ink-2);line-height:1.6;margin-top:3px}
+  #article-container #ml-textbook .cm .rowlab{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:#f5f1e8;padding:8px;font-size:12.5px;color:var(--ink-2);text-align:center;line-height:1.4}
+
+  /* ===== 实验台 ===== */
+  #article-container #ml-textbook .exp{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 20px 22px;
+    margin:24px 0;box-shadow:var(--shadow)}
+  #article-container #ml-textbook .exp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+  #article-container #ml-textbook .exp-head h3{margin:0;font-size:15px;color:var(--blue);display:block}
+  #article-container #ml-textbook .exp-head h3::before{display:none}
+  #article-container #ml-textbook .seg{display:flex;gap:6px;flex-wrap:wrap}
+  #article-container #ml-textbook .seg button{font-family:var(--sans);font-size:12.5px;padding:5px 12px;border:1px solid var(--line-2);
+    background:#fff;color:var(--ink-2);border-radius:3px;cursor:pointer;transition:.15s}
+  #article-container #ml-textbook .seg button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+
+  #article-container #ml-textbook .ctrl{display:grid;grid-template-columns:84px 1fr 82px;align-items:center;gap:12px;margin:6px 0 12px}
+  #article-container #ml-textbook .ctrl label{font-size:13px;color:var(--ink-2)}
+  #article-container #ml-textbook .ctrl .val{font-family:Georgia,serif;font-size:17px;font-weight:700;color:var(--orange);text-align:right}
+  #article-container #ml-textbook input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent}
+  #article-container #ml-textbook input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,#1c5b8c,#c4622d);border-radius:2px}
+  #article-container #ml-textbook input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+    background:#fff;border:3px solid var(--orange);margin-top:-7px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  #article-container #ml-textbook input[type=range]::-moz-range-track{height:4px;background:#cfc6b4;border-radius:2px}
+  #article-container #ml-textbook input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--orange)}
+
+  #article-container #ml-textbook .cm-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 14px}
+  #article-container #ml-textbook .cm-mini div{padding:8px 10px;border-radius:3px;font-size:13px;line-height:1.6;display:flex;justify-content:space-between;gap:8px}
+  #article-container #ml-textbook .cm-mini div span:last-child{font-family:Georgia,serif;font-weight:700}
+
+  #article-container #ml-textbook .plots{display:flex;gap:14px;flex-wrap:wrap}
+  #article-container #ml-textbook .plot{flex:1 1 260px;min-width:240px}
+  #article-container #ml-textbook .plot-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
+  #article-container #ml-textbook .plot-title b{font-size:13.5px;color:var(--ink-2);font-weight:500}
+  #article-container #ml-textbook .plot-title .big{font-family:Georgia,serif;font-size:19px;font-weight:700;color:var(--blue)}
+  #article-container #ml-textbook canvas{width:100%;height:250px;display:block;border:1px solid var(--line);border-radius:4px;background:#fffdf8}
+
+  #article-container #ml-textbook .readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+  #article-container #ml-textbook .readout div{background:#f7f4ec;border:1px solid var(--line);border-radius:3px;padding:8px 10px;
+    font-size:12.5px;color:var(--ink-2);line-height:1.6}
+  #article-container #ml-textbook .readout div span{display:block;font-family:Georgia,serif;font-size:15px;color:var(--ink);font-weight:700}
+
+  /* ===== 练习 / 文献 ===== */
+  #article-container #ml-textbook .q{margin:16px 0;padding:14px 18px;background:var(--paper-2);border:1px solid var(--line);border-radius:4px}
+  #article-container #ml-textbook .q p{margin:0 0 8px}
+  #article-container #ml-textbook .q .qn{font-family:var(--serif);font-weight:700;color:var(--blue);margin-right:8px}
+  #article-container #ml-textbook details{background:#fff;border:1px dashed var(--line-2);border-radius:3px;padding:8px 14px;margin-top:8px}
+  #article-container #ml-textbook details summary{cursor:pointer;font-size:13px;color:var(--blue);font-weight:500;outline:none}
+  #article-container #ml-textbook details p{font-size:14px;color:var(--ink-2);margin:8px 0 2px}
+
+  #article-container #ml-textbook .refs{margin:14px 0 0;padding:0;list-style:none;counter-reset:r}
+  #article-container #ml-textbook .refs li{counter-increment:r;font-size:13.5px;line-height:1.85;color:var(--ink-2);
+    padding:7px 0 7px 30px;position:relative;border-bottom:1px dotted var(--line)}
+  #article-container #ml-textbook .refs li::before{content:"[" counter(r) "]";position:absolute;left:0;top:7px;
+    font-family:Georgia,serif;color:var(--blue);font-size:13px}
+  #article-container #ml-textbook .refs a{color:var(--blue-2);text-decoration:none;border-bottom:1px solid #cfe0ef;word-break:normal;overflow-wrap:break-word}
+  #article-container #ml-textbook .refs a:hover{border-bottom-color:var(--blue)}
+
+  #article-container #ml-textbook .footer{margin-top:56px;padding-top:18px;border-top:3px double var(--line-2);
+    font-size:12.5px;color:var(--muted);line-height:1.9}
+
+  /* ===== 响应式 ===== */
+  @media (max-width:700px){
+    #article-container #ml-textbook{font-size:16px;background-image:none}
+    #article-container #ml-textbook .page{padding:0 16px 70px}
+    #article-container #ml-textbook .nav{margin:0}
+    #article-container #ml-textbook .nav-in{padding:8px 0;gap:10px}
+    #article-container #ml-textbook .nav-brand{display:none}
+    #article-container #ml-textbook .nav-links{font-size:11.5px;gap:0}
+    #article-container #ml-textbook .nav-links a{padding:3px 5px}
+    #article-container #ml-textbook h2{font-size:19px;margin-top:42px}
+    #article-container #ml-textbook table{font-size:12px}
+    #article-container #ml-textbook th,#article-container #ml-textbook td{padding:6px 7px}
+    #article-container #ml-textbook caption{font-size:12px}
+    #article-container #ml-textbook .cm{grid-template-columns:64px 1fr 1fr}
+    #article-container #ml-textbook .cm .cell{min-height:84px;padding:10px 8px}
+    #article-container #ml-textbook .cm .k{font-size:16px}
+    #article-container #ml-textbook .ctrl{grid-template-columns:64px 1fr 70px}
+    #article-container #ml-textbook .readout{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #article-container #ml-textbook .example{padding:14px 14px 10px}
+    #article-container #ml-textbook .def,#article-container #ml-textbook .think,#article-container #ml-textbook .warn{padding:12px 14px}
+  }
+  @media print{
+    #article-container #ml-textbook .nav,#article-container #ml-textbook .exp,#article-container #ml-textbook .seg{display:none}
+    #article-container #ml-textbook{background:#fff;font-size:11pt}
+  }
+
+#article-container #ml-textbook{margin:0;background:transparent;background-image:none;font-family:"Times New Roman",SimHei,"黑体",sans-serif;font-size:18px;line-height:1.2;overflow-wrap:normal;}
+#article-container #ml-textbook .page{max-width:none;margin:0;padding:0;}
+#article-container #ml-textbook .page > p{font-family:inherit;font-size:18px;line-height:1.2;margin:0 0 18px;}
+#article-container #ml-textbook .nav{position:relative;background:transparent;border-color:var(--line);margin-bottom:28px;}
+#article-container #ml-textbook .nav-in{max-width:none;}
+
+/* Keep fraction bars on the surrounding mathematical axis. */
+#article-container #ml-textbook .fml {
+  line-height: 1.7;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+#article-container #ml-textbook .fml .frac {
+  line-height: 1;
+}
+#article-container #ml-textbook .fml .frac .num,
+#article-container #ml-textbook .fml .frac .den {
+  line-height: 1.4;
+  padding: .12em .35em;
+}
+#article-container #ml-textbook .fml math {
+  font-size: 1em;
+  margin: 0;
+}

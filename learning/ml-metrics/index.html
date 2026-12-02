@@ -1,0 +1,1040 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>模型评估中的 ROC、AUC、PR、AP、F1 与 IoU | Zabwerk的元空间</title><meta name="author" content="Zabwerk"><meta name="copyright" content="Zabwerk"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0d0d0d"><meta name="description" content="介绍 ROC、AUC、PR、AP、F1、IoU 与 mAP，结合图解、计算示例和交互实验理解分类、检测与分割评估。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="模型评估中的 ROC、AUC、PR、AP、F1 与 IoU">
+<meta property="og:url" content="https://zabwerk.github.io/learning/ml-metrics/index.html">
+<meta property="og:site_name" content="Zabwerk的元空间">
+<meta property="og:description" content="介绍 ROC、AUC、PR、AP、F1、IoU 与 mAP，结合图解、计算示例和交互实验理解分类、检测与分割评估。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://zabwerk.github.io/img/xunzhen-basket.jpg">
+<meta property="article:published_time" content="2026-12-02T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-02T14:05:59.206Z">
+<meta property="article:author" content="Zabwerk">
+<meta property="article:tag" content="机器学习">
+<meta property="article:tag" content="模型评估">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://zabwerk.github.io/img/xunzhen-basket.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "模型评估中的 ROC、AUC、PR、AP、F1 与 IoU",
+  "url": "https://zabwerk.github.io/learning/ml-metrics/",
+  "image": "https://zabwerk.github.io/img/xunzhen-basket.jpg",
+  "datePublished": "2026-12-02T04:00:00.000Z",
+  "dateModified": "2026-12-02T14:05:59.206Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Zabwerk",
+      "url": "https://github.com/Zabwerk"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/xunzhen-basket.jpg"><link rel="canonical" href="https://zabwerk.github.io/learning/ml-metrics/index.html"><link rel="preconnect"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="/pluginsSrc/@fortawesome/fontawesome-free/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: '/pluginsSrc/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '模型评估中的 ROC、AUC、PR、AP、F1 与 IoU',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/morandi.css"><link rel="stylesheet" href="/css/v2.css"><link rel="stylesheet" href="/css/journal-pages.css"><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Zabwerk的元空间" type="application/atom+xml">
+<link rel="stylesheet" href="/css/prism.css" type="text/css">
+<link rel="stylesheet" href="/css/prism-line-numbers.css" type="text/css"></head><body class="journal-volume-2"><header class="journal-header"><a class="brand" href="/">Zabwerk<span>的元空间</span></a><nav class="journal-nav" aria-label="主导航"><a class="is-active" href="/archives/">全部文章</a><a href="/visited-cities/">城市足迹</a><a href="/links/">友链</a><a href="/tools/">小工具</a><a href="/guestbook/">留言板</a></nav><a class="edition" href="/volumes/" aria-label="查看并切换卷刊">独立个人志/JOURNAL VOL.2</a></header><main class="journal-main"><article class="journal-post"><header class="journal-post-head"><p class="eyebrow">机器学习</p><h1>模型评估中的 ROC、AUC、PR、AP、F1 与 IoU</h1><div class="post-meta"><time datetime="2026-12-02T04:00:00.000Z" title="2026-12-02">2026.12.02</time><span>共计 11115 字</span><span>预计阅读 38 分钟</span><div class="post-meta-tags"><a href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/">机器学习</a><a href="/tags/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/">模型评估</a></div></div><p class="dek">介绍 ROC、AUC、PR、AP、F1、IoU 与 mAP，结合图解、计算示例和交互实验理解分类、检测与分割评估。</p></header><div class="journal-post-grid"><div class="journal-content post-content" id="article-container">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="/css/ml-metrics-article.css">
+<div id="ml-textbook">
+
+<div class="page">
+
+<!-- ===== 封面 ===== -->
+
+
+<!-- ===== 导读 ===== -->
+<h2 id="s1"><span class="n">1</span>模型评分与分类阈值</h2>
+
+<p class="lead">以一个教学用流感筛查模型为例。模型根据体温、咳嗽情况和接触史，为每个样本输出一个 0 到 1 之间的分数。分数达到设定阈值时，模型将样本判为正类。</p>
+
+<p>理解评价指标之前，需要先区分模型评分、预测概率和分类阈值。</p>
+
+<p>0.83 的评分不一定表示 83% 的患病概率。评分可以用于比较样本属于正类的相对可能性，但能否解释为概率，还需要检查模型的概率输出与校准情况。阈值决定哪些样本被判为正类。</p>
+
+<div class="think">
+  <p><span class="lab">想一想</span></p>
+  <p>对于同一个模型，将阈值分别设为 0.9 和 0.4，会怎样影响误报与漏报？</p>
+  <details>
+    <summary>查看提示</summary>
+    <p>提高阈值通常会减少正类预测，也可能增加漏报；降低阈值通常会减少漏报，也可能增加误报。阈值的选择需要结合两类错误的代价。</p>
+  </details>
+</div>
+
+<p>评价分类模型时，应同时考察不同阈值下的真阳性和假阳性情况。ROC 与 PR 曲线展示这些指标随阈值变化的关系，AUC 与 AP 则概括模型在多个阈值下的表现。</p>
+
+<h3 id="ml-subsection-1">学习目标</h3>
+<ol>
+  <li><b>知道</b>：为什么准确率在正类稀少时会给出误导性结论。</li>
+  <li><b>掌握</b>：用混淆矩阵的四格，手算命中率（TPR）、假警报率（FPR）、精确率（Precision）、召回率（Recall）。</li>
+  <li><b>理解</b>：ROC 曲线是怎么扫出来的；AUC 的两种含义——曲线下面积，以及配对胜率。</li>
+  <li><b>分析</b>：为什么数据不平衡时要看 PR 曲线与 AP；AP 的随机基线为什么不是 0.5。</li>
+  <li><b>了解</b>：多类别与目标检测里的 mAP 是怎么算的。</li>
+</ol>
+
+<!-- ===== 四格 ===== -->
+<h2 id="s2"><span class="n">2</span>混淆矩阵与四类预测结果</h2>
+
+<p>设分类阈值为 0.60。将模型的正负类预测与样本的真实类别对照，可以得到 TP、FP、FN、TN 四类结果。</p>
+
+<div class="cm" aria-label="混淆矩阵">
+  <div class="hd"><span></span></div>
+  <div class="hd"><span>模型：报警（≥ 阈值）</span></div>
+  <div class="hd"><span>模型：沉默（&lt; 阈值）</span></div>
+
+  <div class="rowlab"><span>真实</span><span>有病</span></div>
+  <div class="cell good"><span class="k">TP</span><span class="d"><span>命中。他是病人，也被报警了。</span><br><span>True Positive，真阳性</span></span></div>
+  <div class="cell bad"><span class="k">FN</span><span class="d"><span>漏诊。他是病人，却被判为负类。</span><br><span>False Negative，假阴性</span></span></div>
+
+  <div class="rowlab"><span>真实</span><span>健康</span></div>
+  <div class="cell bad"><span class="k">FP</span><span class="d"><span>误报。他健康，却误报。</span><br><span>False Positive，假阳性</span></span></div>
+  <div class="cell good"><span class="k">TN</span><span class="d"><span>正确放行。他健康，也没被叫去复查。</span><br><span>True Negative，真阴性</span></span></div>
+</div>
+
+<p>这张 2×2 的表称为混淆矩阵。各类评价指标通过组合这四种计数得到，计算时需要区分分子和分母所对应的样本集合。</p>
+
+<table>
+  <caption><b>表 6-1</b>　四个格子的读法（阳性指被判定为正类，例如有病）</caption>
+  <thead>
+    <tr><th class="c" style="width:18%">符号</th><th style="width:30%">含义</th><th>生活里的叫法</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="c"><span>TP</span></td><td><span>真有病，也报警了</span></td><td><span>抓对了</span></td></tr>
+    <tr><td class="c"><span>FP</span></td><td><span>没病，却报警了</span></td><td><span>误报 / 误报</span></td></tr>
+    <tr><td class="c"><span>FN</span></td><td><span>有病，却没报警</span></td><td><span>漏掉了</span></td></tr>
+    <tr><td class="c"><span>TN</span></td><td><span>没病，也没报警</span></td><td><span>正确放行</span></td></tr>
+  </tbody>
+</table>
+
+<div class="warn">
+  <p><span class="lab">易错提醒</span></p>
+  <p>Positive 表示正类，Negative 表示负类，二者不表示结果的好坏。FP 表示将负类误判为正类，FN 表示将正类误判为负类。</p>
+</div>
+
+<h3 id="ml-subsection-2">准确率在类别不平衡条件下的局限</h3>
+
+<p>准确率等于预测正确的样本数除以样本总数。在类别不平衡的数据中，仅报告准确率可能掩盖少数类的识别问题。例如，1000 个样本中只有 5 个正类时，将全部样本预测为负类也能获得 99.5% 的准确率，但正类召回率为 0。</p>
+
+<p>因此，需要分别考察假阴性与假阳性，而不能仅用总体正确率评价模型。</p>
+
+<!-- ===== 比率 ===== -->
+<h2 id="s3"><span class="n">3</span>命中率、假警报率与精确率</h2>
+
+<div class="def">
+  <p><span class="tag">定义</span><span class="name">命中率（召回率）</span><span class="sym">TPR / Recall / Sensitivity</span></p>
+  <p>在所有<b>真正的病人</b>里，模型检出了多大比例：</p>
+  <div class="fml left">
+    <span class="v">TPR</span> = <span class="frac"><span class="num"><span class="v">TP</span></span><span class="den"><span class="v">TP</span> + <span class="v">FN</span></span></span>
+    <span class="lbl">　分母 = 全部病人 = TP + FN</span>
+  </div>
+</div>
+
+<div class="def">
+  <p><span class="tag">定义</span><span class="name">假警报率</span><span class="sym">FPR / 误诊率</span></p>
+  <p>在所有<b>健康的人</b>里，模型误报了多大比例：</p>
+  <div class="fml left">
+    <span class="v">FPR</span> = <span class="frac"><span class="num"><span class="v">FP</span></span><span class="den"><span class="v">FP</span> + <span class="v">TN</span></span></span>
+    <span class="lbl">　分母 = 全部健康人 = FP + TN</span>
+  </div>
+</div>
+
+<div class="def">
+  <p><span class="tag">定义</span><span class="name">精确率</span><span class="sym">Precision / 查准率</span></p>
+  <p>在所有<b>被报警的人</b>里，真正有病的占多大比例：</p>
+  <div class="fml left">
+    <span class="v">Precision</span> = <span class="frac"><span class="num"><span class="v">TP</span></span><span class="den"><span class="v">TP</span> + <span class="v">FP</span></span></span>
+    <span class="lbl">　分母 = 全部被报警的人</span>
+  </div>
+</div>
+
+<p>三个指标的分母不同，因此分别反映不同的预测表现。</p>
+
+<ul>
+  <li><b>TPR</b> 的分母只有病人，<b>FPR</b> 的分母只有健康人——各算各的，谁也干扰不了谁。所以改变人群里病人的比例，这两个数<b>基本不变</b>。</li>
+  <li><b>Precision</b> 的分母横跨两类人（TP+FP）。健康人一多，FP 就多，分母被撑大，精确率会被稀释。</li>
+</ul>
+
+<div class="example">
+  <div class="ex"><b>例题 1</b><span>一次阈值下的四个数</span></div>
+  <p>某次筛查，100 名病人中模型报警了 90 人；900 名健康人中模型误报了 80 人。求 TPR、FPR、Precision。</p>
+  <p><b>解</b>：先把四格填好——<span class="v">TP</span> = 90，<span class="v">FN</span> = 100 − 90 = 10，<span class="v">FP</span> = 80，<span class="v">TN</span> = 900 − 80 = 820。</p>
+  <div class="fml left">
+    <span class="v">TPR</span> = 90/100 = <b>0.90</b>　　<span class="v">FPR</span> = 80/900 ≈ <b>0.089</b>　　<span class="v">Precision</span> = 90/(90+80) = 90/170 ≈ <b>0.53</b>
+  </div>
+  <p><b>答</b>：命中率 90%，假警报率约 8.9%，精确率约 53%。</p>
+  <p class="note">精确率约为 53%，表示正类预测中约有 47% 是误报。命中率与精确率分别反映正类的检出情况和正类预测的可靠程度，需要结合任务要求共同解读。</p>
+</div>
+
+<p>提高阈值时，TP 与 FP 均不会增加，因此 TPR 和 FPR 也不会增加。Precision 可能变化，但不保证单调上升。遍历阈值可以观察这些指标之间的关系。</p>
+
+<!-- ===== ROC ===== -->
+<h2 id="s4"><span class="n">4</span>ROC 曲线的计算与解读</h2>
+
+<p>把阈值从最高（谁都不报警）降到最低（谁都报警），每变一次阈值，就得到一组 (<span class="v">FPR</span>, <span class="v">TPR</span>)。以 FPR 为横轴、TPR 为纵轴，把这些点连起来，就得到 <b>ROC 曲线</b>（Receiver Operating Characteristic，受试者工作特征曲线）。</p>
+
+<div class="fml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi mathvariant="normal">ROC</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>(</mo><mi mathvariant="normal">FPR</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>,</mo><mi mathvariant="normal">TPR</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>)</mo><mo>=</mo><mo>(</mo><mfrac><mrow><mi mathvariant="normal">FP</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mrow><mi mathvariant="normal">FP</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>+</mo><mi mathvariant="normal">TN</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mfrac><mo>,</mo><mfrac><mrow><mi mathvariant="normal">TP</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mrow><mi mathvariant="normal">TP</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>+</mo><mi mathvariant="normal">FN</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mfrac><mo>)</mo></mrow></math></div>
+
+<p>阈值高于所有样本评分时，没有样本被判为正类，ROC 点为 (0, 0)；阈值不高于所有样本评分时，全部样本被判为正类，ROC 点为 (1, 1)。曲线描述提高真阳性率时假阳性率如何变化。</p>
+
+<div class="fml">
+  <span class="lbl">左上角 = 理想</span>　(0, 1): 全部检出，零误报　|　<span class="lbl">对角线</span> = 随机乱猜　|　<span class="lbl">右下</span> = 比乱猜还差
+</div>
+
+<p>在相同假阳性率下，真阳性率越高，表示模型检出的正类比例越高。随机排序的 ROC 基准线为连接 (0, 0) 与 (1, 1) 的对角线。</p>
+
+<div class="exp">
+  <div class="exp-head">
+    <h3 id="ml-subsection-3">分类阈值对评价指标的影响实验</h3>
+    <div class="seg">
+      <button id="btn-balanced" aria-pressed="true">均衡数据（正 550 / 负 550）</button>
+      <button id="btn-imbalanced" aria-pressed="false">不平衡数据（正 550 / 负 5500）</button>
+    </div>
+  </div>
+
+  <div class="ctrl">
+    <label for="thr">阈值 t</label>
+    <input type="range" id="thr" min="0" max="1" step="0.01" value="0.60">
+    <div class="val" id="thrVal">0.60</div>
+  </div>
+
+  <div class="cm-mini">
+    <div style="background:var(--green-soft)"><span>TP 命中</span><span id="m-tp">8</span></div>
+    <div style="background:var(--orange-soft)"><span>FN 漏诊</span><span id="m-fn">2</span></div>
+    <div style="background:var(--orange-soft)"><span>FP 误报</span><span id="m-fp">5</span></div>
+    <div style="background:var(--green-soft)"><span>TN 放行</span><span id="m-tn">5</span></div>
+  </div>
+
+  <div class="plots">
+    <div class="plot">
+      <div class="plot-title"><b>ROC 空间</b><span class="big" id="aucTxt">0.70</span></div>
+      <canvas id="cv-roc"></canvas>
+      <div class="plot-title" style="margin-top:6px"><b>横轴 FPR ／ 纵轴 TPR</b><span style="font-size:12px;color:var(--muted)">阴影 = AUC</span></div>
+    </div>
+    <div class="plot">
+      <div class="plot-title"><b>PR 空间</b><span class="big" id="apTxt">0.755</span></div>
+      <canvas id="cv-pr"></canvas>
+      <div class="plot-title" style="margin-top:6px"><b>横轴 Recall ／ 纵轴 Precision</b><span style="font-size:12px;color:var(--muted)">阴影 = AP</span></div>
+    </div>
+  </div>
+
+  <div class="readout">
+    <div><span id="r-tpr">0.800</span>TPR = TP/(TP+FN)</div>
+    <div><span id="r-fpr">0.500</span>FPR = FP/(FP+TN)</div>
+    <div><span id="r-pre">0.615</span>Precision = TP/(TP+FP)</div>
+    <div><span id="r-rec">0.800</span>Recall = TP/(TP+FN)</div>
+  </div>
+  <p class="note">教学模拟数据覆盖每个 0.01 分数区间。每调一格，四格计数和橙点位置都会更新。降低阈值时，ROC 橙点向右上方移动，PR 橙点的召回率增大，精确率随数据变化。AUC 和 AP 衡量整条曲线，不随阈值改变。</p>
+</div>
+
+<div class="note">历史小注：ROC 曲线最早不是为机器学习发明的。二战期间，雷达操作员要在噪声里判断是不是敌机，心理学家用命中率–虚报率来描述人的判断，这就是信号检测论。后来它被引入医学影像诊断，再被引入机器学习（Fawcett，2006）。所以这条曲线的名字里带着受试者——最初指的是做判断的人。</div>
+
+<!-- ===== AUC ===== -->
+<h2 id="s5"><span class="n">5</span>AUC 的定义、计算与含义</h2>
+
+<div class="def">
+  <p><span class="tag">定义</span><span class="name">AUC</span><span class="sym">Area Under the ROC Curve</span></p>
+  <p>ROC 曲线下方的面积，取值范围为 0 到 1。AUC 衡量正负样本的排序表现；随机排序的基准值为 0.5，完全正确排序时为 1。</p>
+  <div class="fml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi mathvariant="normal">AUC</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi mathvariant="normal">TPR</mi><mo>(</mo><mi>u</mi><mo>)</mo><mspace width="0.2em"></mspace><mi mathvariant="normal">d</mi><mi>u</mi><mo>,</mo><mspace width="0.5em"></mspace><mi>u</mi><mo>=</mo><mi mathvariant="normal">FPR</mi></mrow></math></div>
+</div>
+
+<p>经验 ROC 曲线的面积可以按相邻点之间的梯形面积求和。</p>
+
+<p>AUC 也可用正负样本配对的排序结果解释。</p>
+
+<div class="fml">
+  <span class="lbl">从病人里随机抽一个、从健康人里随机抽一个，模型的分数把病人排得更高的概率，就是 AUC。</span>
+</div>
+
+<p>AUC 将所有正负样本对的排序结果汇总为一个数。正样本评分高于负样本时计为 1，相等时计为 0.5，再对全部样本对取平均。</p>
+
+<p>AUC 小于 0.5 表示总体排序表现低于随机排序基准。将评分取相反数后，AUC 变为 1 − AUC。</p>
+
+<div class="example">
+  <div class="ex"><b>例题 2</b><span>用配对手算 AUC</span></div>
+  <p>8 名同学参加了筛查，分数与真实情况如下：</p>
+  <table>
+    <caption><b>表 6-2</b>　8 人的分数（P = 病人，N = 健康）</caption>
+    <thead><tr><th class="c">同学</th><th class="c">A</th><th class="c">B</th><th class="c">C</th><th class="c">D</th><th class="c">E</th><th class="c">F</th><th class="c">G</th><th class="c">H</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><span>分数</span></td><td class="c"><span>0.90</span></td><td class="c"><span>0.80</span></td><td class="c"><span>0.70</span></td><td class="c"><span>0.60</span></td><td class="c"><span>0.50</span></td><td class="c"><span>0.40</span></td><td class="c"><span>0.30</span></td><td class="c"><span>0.20</span></td></tr>
+      <tr><td class="c"><span>真实</span></td><td class="c"><span>P</span></td><td class="c"><span>N</span></td><td class="c"><span>P</span></td><td class="c"><span>P</span></td><td class="c"><span>N</span></td><td class="c"><span>P</span></td><td class="c"><span>N</span></td><td class="c"><span>N</span></td></tr>
+    </tbody>
+  </table>
+  <p><b>解</b>：病人 4 名、健康人 4 名，两两配对共有 4 × 4 = <b>16 对</b>。逐个数病人分数更高的对数：</p>
+  <ul>
+    <li>A（0.90）：胜过后面的全部 4 个健康人 → 4 对</li>
+    <li>C（0.70）：只输给 B（0.80）→ 3 对</li>
+    <li>D（0.60）：只输给 B（0.80），胜过 E（0.50）、G（0.30）、H（0.20）→ 3 对</li>
+    <li>F（0.40）：胜过 G（0.30）、H（0.20）→ 2 对</li>
+  </ul>
+  <p>合计 4 + 3 + 3 + 2 = <b>12 对</b>，所以</p>
+  <div class="fml"><span class="v">AUC</span> = 12 / 16 = <b>0.75</b></div>
+  <p><b>答</b>：AUC 为 0.75。第 9 节的实验台里，这套数据会显示同样的 0.75——你可以用它检验自己的计算。</p>
+</div>
+
+<h3 id="ml-subsection-4">AUC 数值的解读</h3>
+
+<p>AUC 应结合具体任务、数据难度和评估不确定性解读，不能用统一的数值区间直接判断模型是否适用。比较模型时，应使用一致的数据与评估条件。</p>
+
+<div class="warn">
+  <p><span class="lab">两个必须说清的边界</span></p>
+  <p>AUC 不直接纳入误报与漏报的业务代价，因此仍需评估实际使用阈值下的表现。AUC 较高也不意味着输出分数已经校准为概率，排序能力与概率校准应分别评价。</p>
+</div>
+
+<!-- ===== 不平衡 ===== -->
+<h2 id="s6"><span class="n">6</span>类别不平衡条件下的 PR 曲线</h2>
+
+<p>在正负类各自的评分分布保持不变时，改变类别比例不会改变总体 ROC 曲线，但会影响 Precision。</p>
+
+<p>考虑 1000 个样本中有 5 个正类的情况。如果模型检出全部 5 个正类，同时将 200 个负类误判为正类，其精确率为</p>
+
+<div class="fml left">
+  <span class="v">Precision</span> = 5 / (5 + 200) ≈ <b>0.024</b>　　<span class="v">Recall</span> = 5 / 5 = <b>1.00</b>
+</div>
+
+<p>此时每检出 1 个正类，就会产生 40 个误报。AUC 概括的是正负样本的排序表现，不能直接给出某个阈值下正类预测的精确率。</p>
+
+<p>PR 曲线以 Recall 为横轴、Precision 为纵轴。Recall 的分母为全部真实正类，Precision 的分母为全部正类预测。正类稀少时，PR 曲线便于观察误报对精确率的影响。</p>
+
+<div class="think">
+  <p><span class="lab">动手对比</span></p>
+  <p>在第 4 节实验台中切换均衡数据与不平衡数据，比较 AUC、AP 和随机基线的变化。</p>
+  <p class="note">均衡数据：AUC ≈ 0.70，AP ≈ 0.755。不平衡数据：AUC ≈ 0.656，AP ≈ 0.372。排序能力只掉了一点点，AP 却掉了一半——因为正样本只有 4 个，随便几个误报就能把精确率压到很低。</p>
+</div>
+
+<p>ROC 与 PR 曲线从不同角度描述分类表现。前者比较正负类各自的预测比例，后者直接呈现正类召回率与精确率的关系。类别不平衡时，应结合 PR 曲线评估正类预测的可靠程度。</p>
+
+<!-- ===== AP ===== -->
+<h2 id="s7"><span class="n">7</span>AP 的计算方法与主要性质</h2>
+
+<div class="def">
+  <p><span class="tag">定义</span><span class="name">AP（平均精确率）</span><span class="sym">Average Precision</span></p>
+  <p>本文采用非插值 AP。按评分从高到低遍历预测结果，将每次召回率的增量乘以对应精确率，再求和。该值表示按召回增量加权的平均精确率。</p>
+</div>
+
+<div class="fml">
+  <span class="v">AP</span> = <span class="sum">∑</span><sub class="sn">n</sub> (<span class="v">R</span><sub>n</sub> − <span class="v">R</span><sub>n−1</sub>) · <span class="v">P</span><sub>n</sub>
+  <br><span class="lbl">每次召回增加一点点，就把当时的高精确率记下来，最后取加权平均</span>
+</div>
+
+<p>AP 按召回率增量对精确率加权。对 PR 点使用梯形积分会得到另一种面积估计，不能直接将其与这里定义的 AP 等同。比较结果时应明确计算方法。</p>
+
+<div class="example">
+  <div class="ex"><b>例题 3</b><span>用表 6-2 的 8 个人手算 AP</span></div>
+  <p>按分数从高到低排好，逐个数 TP 与 FP，只在这一步检出了病人（召回率上升）时才记录：</p>
+  <table>
+    <caption><b>表 6-3</b>　沿分数从高到低扫描，累计 TP / FP，并算出精确率</caption>
+    <thead><tr><th class="c">顺序</th><th class="c">分数</th><th class="c">真实</th><th class="c">累计 TP</th><th class="c">累计 FP</th><th class="c">Precision</th><th class="c">Recall</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><span>1</span></td><td class="c"><span>0.90</span></td><td class="c"><span>P</span></td><td class="c"><span>1</span></td><td class="c"><span>0</span></td><td class="c"><span>1.000</span></td><td class="c"><span>0.25</span></td></tr>
+      <tr><td class="c"><span>2</span></td><td class="c"><span>0.80</span></td><td class="c"><span>N</span></td><td class="c"><span>1</span></td><td class="c"><span>1</span></td><td class="c"><span>0.500</span></td><td class="c"><span>0.25</span></td></tr>
+      <tr><td class="c"><span>3</span></td><td class="c"><span>0.70</span></td><td class="c"><span>P</span></td><td class="c"><span>2</span></td><td class="c"><span>1</span></td><td class="c"><span>0.667</span></td><td class="c"><span>0.50</span></td></tr>
+      <tr><td class="c"><span>4</span></td><td class="c"><span>0.60</span></td><td class="c"><span>P</span></td><td class="c"><span>3</span></td><td class="c"><span>1</span></td><td class="c"><span>0.750</span></td><td class="c"><span>0.75</span></td></tr>
+      <tr><td class="c"><span>5</span></td><td class="c"><span>0.50</span></td><td class="c"><span>N</span></td><td class="c"><span>3</span></td><td class="c"><span>2</span></td><td class="c"><span>0.600</span></td><td class="c"><span>0.75</span></td></tr>
+      <tr><td class="c"><span>6</span></td><td class="c"><span>0.40</span></td><td class="c"><span>P</span></td><td class="c"><span>4</span></td><td class="c"><span>2</span></td><td class="c"><span>0.667</span></td><td class="c"><span>1.00</span></td></tr>
+    </tbody>
+  </table>
+  <p>召回率一共涨了四次，每次涨 0.25。把这四个当时的精确率乘上 0.25 再相加：</p>
+  <div class="fml">
+    <span class="v">AP</span> = 0.25×1.000 + 0.25×0.667 + 0.25×0.750 + 0.25×0.667 = <b>0.771</b>
+  </div>
+  <p>AP ≈ 0.771。同一组例题数据的 AUC 为 0.75。两个指标的计算方式不同，本例中数值接近不代表它们可以互相替代。</p>
+</div>
+
+<h3 id="ml-subsection-5">AP 的主要性质</h3>
+
+<p>随机排序的 PR 基准精确率等于正类占比。例如，4 个正类和 40 个负类对应的基准为 4/44 ≈ 0.091。有限样本下随机排序的 AP 会波动，不能将这个基准视为每次随机实验的精确 AP。</p>
+
+<p>AP 的结果依赖计算协议。非插值 AP、11 点插值 AP 及其他插值方式可能得到不同数值，比较结果前应确认计算方法一致。</p>
+
+<p>AP 对正类样本在排序中的位置敏感。将正类排在更靠前的位置，通常能提高对应召回增量处的精确率。</p>
+
+<p class="note">进阶提示：在极端不平衡时，PR 空间里存在一块数学上不可达的区域——受类别比例限制，某些 (Recall, Precision) 组合根本无法取到。Boyd 等（2012，2013）讨论了这一现象，并给出了 AP 的点估计与置信区间做法。所以 AP 的理论上限并不总是 1。</p>
+
+<!-- ===== mAP ===== -->
+<h2 id="s8"><span class="n">8</span>多类别分类与目标检测中的 mAP</h2>
+
+<p>多类别分类需要分别评估各类别；目标检测还需要判断预测框与真实目标的位置是否匹配。</p>
+
+<h3 id="ml-subsection-6">多类别分类的 AP 与 mAP</h3>
+
+<p>10 个类别就有 10 条 PR 曲线、10 个 AP。把它们取平均，就得到 <b>mAP</b>（mean Average Precision）。这也解释了为什么 mAP 常被写成平均的平均：先按类算，再跨类平均。</p>
+
+<h3 id="ml-subsection-7">目标检测中的 IoU 阈值</h3>
+
+<p>目标检测模型输出预测框、类别及置信度分数。评估预测框时，需要计算它与真实框的交并比</p>
+
+<div class="fml">
+  <span class="v">IoU</span> = <span class="frac"><span class="num">两个框的交集面积</span><span class="den">两个框的并集面积</span></span>
+  <span class="lbl">　交并比，越接近 1 越贴合</span>
+</div>
+
+<p>预测框需要满足类别一致、IoU 达到阈值且与真实目标一对一匹配等评估条件，才能计为 TP；重复检测等未匹配预测通常计为 FP。分数阈值用于筛选预测，IoU 阈值用于判断定位是否达标。常见报告方式如下。</p>
+
+<table>
+  <caption><b>表 6-4</b>　检测任务中常见的几个 AP 变体（数值不可跨协议直接比较）</caption>
+  <thead><tr><th style="width:26%">写法</th><th>含义</th></tr></thead>
+  <tbody>
+    <tr><td><span>AP<sub>50</sub></span></td><td><span>IoU 阈值取 0.5 时的 AP</span></td></tr>
+    <tr><td><span>AP<sub>75</sub></span></td><td><span>IoU 阈值取 0.75，要求框贴合得更紧</span></td></tr>
+    <tr><td><span>AP@[.5:.95]</span></td><td><span>IoU 从 0.50 到 0.95 每隔 0.05 取一次，算 10 个 AP 再平均（COCO 的默认口径）</span></td></tr>
+    <tr><td><span>mAP</span></td><td><span>再把各个类别的结果平均一次</span></td></tr>
+  </tbody>
+</table>
+
+<p>不同数据集与评估协议下的 AP 或 mAP 不能直接比较。解读结果时，应确认数据集、IoU 阈值、类别平均方式及插值规则。</p>
+
+<!-- ===== 选择 ===== -->
+<h2 id="f1-score"><span class="n">9</span>F1 分数的计算与解读</h2>
+<div class="def">
+<p><span class="tag">定义</span><span class="name">F1 分数</span></p>
+<p>F1 是 Precision 与 Recall 的调和平均数，用于综合评价一个分类阈值下的正类预测结果。它的取值范围为 0 到 1，数值越大表示这两个指标的综合表现越好。</p>
+<div class="fml">F1 = <span class="frac"><span class="num">2 × Precision × Recall</span><span class="den">Precision + Recall</span></span> = <span class="frac"><span class="num">2TP</span><span class="den">2TP + FP + FN</span></span></div>
+</div>
+<p>调和平均数会受到较小值的限制。例如 Precision 为 0.9、Recall 为 0.1 时，F1 为 0.18，而不是算术平均数 0.5。因此，不能只提高精确率或只提高召回率，就认为整体表现已经足够好。</p>
+<div class="example"><div class="ex"><b>计算示例</b><span>由混淆矩阵计算 F1</span></div>
+<p>沿用前文 TP=90、FP=80、FN=10 的例子，F1 = 180/(180+80+10) ≈ 0.667。该值对应当前分类阈值，改变阈值后需要重新计算。</p></div>
+<p>F1 不使用 TN，不能替代对全部负类预测的评价。漏报与误报的业务代价不同时，还应分别报告 Precision、Recall 或使用符合任务要求的指标。选择使 F1 较高的阈值应使用验证集，再用独立测试集报告结果。</p>
+<p>多类别任务需说明平均方式。Macro-F1 对各类别的 F1 等权平均，Weighted-F1 按各类真实样本数加权，Micro-F1 则先汇总各类 TP、FP、FN 再计算。三者不可混用。</p>
+<p class="note">当 2TP+FP+FN=0 时，F1 的公式没有定义，报告结果时应说明零分母处理规则。定义与计算约定参见 <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html" target="_blank" rel="noopener">scikit-learn F1 文档</a>。</p>
+
+<h2 id="iou-score"><span class="n">10</span>IoU 的计算与适用范围</h2>
+<div class="def"><p><span class="tag">定义</span><span class="name">交并比</span><span class="sym">Intersection over Union</span></p>
+<p>IoU 衡量预测区域 A 与真实区域 B 的重叠程度，等于交集大小除以并集大小。在目标检测中通常使用区域面积，在语义分割中通常使用像素数量。</p>
+<div class="fml">IoU = <span class="frac"><span class="num">|A ∩ B|</span><span class="den">|A ∪ B|</span></span> = <span class="frac"><span class="num">|A ∩ B|</span><span class="den">|A| + |B| − |A ∩ B|</span></span></div>
+</div>
+<p>当并集非空时，IoU 的范围为 0 到 1。没有重叠时为 0，两个区域完全相同时为 1。两个区域均为空时，需按评估协议约定结果。</p>
+<div class="example"><div class="ex"><b>计算示例</b><span>根据区域面积计算 IoU</span></div><p>预测区域面积为 100，真实区域面积为 80，交集面积为 60，则并集面积为 100+80−60=120，IoU=60/120=0.5。</p></div>
+<p>在二值分割中，将像素视为样本，交集对应 TP，并集对应 TP+FP+FN，因此可以写为下式。多类别分割中的 mIoU 通常先逐类计算 IoU，再对参与评估的类别取平均；背景类及缺失类别是否参与平均应明确说明。</p>
+<div class="fml">IoU = <span class="frac"><span class="num">TP</span><span class="den">TP + FP + FN</span></span></div>
+<p>对同一组二值预测、同一正类和同一统计范围，F1 与 IoU 有如下关系。二值集合上的 F1 也称 Dice 系数。对不同类别分别求值再取平均后，通常不能直接套用这个换算关系。</p>
+<div class="fml">F1 = <span class="frac"><span class="num">2IoU</span><span class="den">1 + IoU</span></span>　　IoU = <span class="frac"><span class="num">F1</span><span class="den">2 − F1</span></span></div>
+<p>上述面积示例若按同一像素集合计算，F1=120/(100+80)≈0.667，与 IoU=0.5 对应。目标检测中单个预测框的 IoU 与整组检测结果的 F1 统计对象不同，不能直接换算。</p>
+<p class="note">集合交并比也称 Jaccard 指数，定义参见 <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.jaccard_score.html" target="_blank" rel="noopener">scikit-learn Jaccard 文档</a>。</p>
+
+<h2 id="s9"><span class="n">11</span>评价指标的选择</h2>
+
+<p>评价指标应根据任务目标、类别比例和错误代价选择。下表列出常见场景及对应的评估重点。</p>
+
+<table>
+  <caption><b>表 6-5</b>　按场景选择指标：关键看正类多不多和两类错误的代价对不对等</caption>
+  <thead><tr><th style="width:24%">场景</th><th style="width:30%">优先看</th><th>理由</th></tr></thead>
+  <tbody>
+    <tr><td><span>体检筛查（正类极少）</span></td><td><span>PR 曲线 + 固定高召回下的精确率</span></td><td><span>误报的绝对数量会淹没 AUC 的乐观</span></td></tr>
+    <tr><td><span>垃圾邮件过滤</span></td><td><span>AUC 作参考，再定阈值看 F1</span></td><td><span>正类比例不算极端，误杀代价中等</span></td></tr>
+    <tr><td><span>地震 / 火灾预警</span></td><td><span>固定 FPR 下的 TPR</span></td><td><span>宁可误报，不可漏报；要控制的是每天假警报几次</span></td></tr>
+    <tr><td><span>罕见事件（极少数正类）</span></td><td><span>AP（AUPRC）</span></td><td><span>基线随正类比例下降，仍能分辨模型优劣</span></td></tr>
+    <tr><td><span>目标检测</span></td><td><span>mAP（并注明 IoU 协议）</span></td><td><span>需要同时评价找没找到和框得准不准</span></td></tr>
+    <tr><td><span>只看排序、类别均衡</span></td><td><span>AUC</span></td><td><span>与阈值无关，跨数据集比较相对稳定</span></td></tr>
+  </tbody>
+</table>
+
+<!-- ===== 误解 ===== -->
+<h2 id="s10"><span class="n">12</span>模型评价指标的解读要点</h2>
+
+<ol>
+  <li><b>AUC 为 0.5 不足以判断模型完全无用。</b> 它表示在当前评估数据上，正负样本配对的平均排序表现与随机排序基准相当。模型是否适用，还需结合具体任务、概率校准和实际阈值下的表现判断。</li>
+  <li><b>模型评分不能未经验证就解释为真实概率。</b> SVM 间隔、相似度和概率形式的输出含义不同。即使输出位于 0 到 1 之间，也需要检查校准情况，才能判断预测概率与实际发生频率是否一致。</li>
+  <li><b>AP 与 AUC 的数值大小不能直接用于比较优劣。</b> 两者的横纵轴、计算方法和基准不同。评价模型时，应在同一数据和协议下比较同一种指标。</li>
+  <li><b>报告 AP 时需要说明计算方法。</b> 本文使用召回增量加权的非插值 AP。梯形积分、11 点插值等方法可能产生不同结果，不能仅凭相同的指标名称认定计算口径一致。</li>
+  <li><b>不同数据集或协议下的 mAP 不能直接排名。</b> 类别范围、数据难度、IoU 阈值、匹配规则及平均方式都可能影响结果。比较前应先确认评估条件是否一致。</li>
+  <li><b>高准确率不保证少数类识别效果良好。</b> 正类占比为 0.5% 时，全部预测为负类也能达到 99.5% 的准确率，但正类召回率为 0。应同时检查分类别指标与混淆矩阵。</li>
+  <li><b>F1 和准确率需要结合分类阈值解读。</b> 当类别预测由评分与阈值决定时，改变阈值可能改变这两个指标。报告结果应说明阈值选择方法，多类别 F1 还应注明平均方式。</li>
+  <li><b>较小的 AUC 差异需要结合统计不确定性判断。</b> 例如，0.02 的差异可能受到样本量与抽样波动影响。比较模型时应结合置信区间、适当的配对比较方法及实际应用价值，避免仅凭单次数值下结论。</li>
+</ol>
+
+<!-- ===== 小结 ===== -->
+<h2 id="s11"><span class="n">13</span>主要概念总结</h2>
+
+<p>模型输出评分，分类阈值将评分转换为类别预测。混淆矩阵记录预测结果，ROC 与 PR 曲线展示多个阈值下的表现，AUC 与 AP 对曲线进行汇总。</p>
+
+<svg viewBox="0 0 760 330" width="100%" height="auto" role="img" aria-label="本章概念结构图">
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 z" fill="#8d8677"></path>
+    </marker>
+  </defs>
+  <!-- 第一层 -->
+  <rect x="18" y="24" width="138" height="46" rx="3" fill="#fff" stroke="#cfc6b4"></rect>
+  <text x="87" y="52" text-anchor="middle" font-size="13" fill="#20242b">模型：给每人打分</text>
+
+  <rect x="192" y="24" width="118" height="46" rx="3" fill="#eaf2f9" stroke="#9fc2dd"></rect>
+  <text x="251" y="52" text-anchor="middle" font-size="13" fill="#1c5b8c">人选一个阈值</text>
+
+  <rect x="346" y="24" width="150" height="46" rx="3" fill="#fff" stroke="#cfc6b4"></rect>
+  <text x="421" y="52" text-anchor="middle" font-size="13" fill="#20242b">混淆矩阵：TP/FP/FN/TN</text>
+
+  <line x1="156" y1="47" x2="188" y2="47" stroke="#8d8677" marker-end="url(#ar)"></line>
+  <line x1="310" y1="47" x2="342" y2="47" stroke="#8d8677" marker-end="url(#ar)"></line>
+
+  <!-- 分叉 -->
+  <line x1="421" y1="70" x2="421" y2="96" stroke="#8d8677"></line>
+  <line x1="200" y1="96" x2="640" y2="96" stroke="#8d8677"></line>
+  <line x1="200" y1="96" x2="200" y2="118" stroke="#8d8677" marker-end="url(#ar)"></line>
+  <line x1="640" y1="96" x2="640" y2="118" stroke="#8d8677" marker-end="url(#ar)"></line>
+
+  <!-- 左支 -->
+  <rect x="96" y="118" width="208" height="78" rx="3" fill="#fff" stroke="#cfc6b4"></rect>
+  <text x="200" y="142" text-anchor="middle" font-size="12.5" fill="#4a5260">TPR = TP/(TP+FN)</text>
+  <text x="200" y="162" text-anchor="middle" font-size="12.5" fill="#4a5260">FPR = FP/(FP+TN)</text>
+  <text x="200" y="184" text-anchor="middle" font-size="11.5" fill="#7a8290">各算各的，不怕类别比例</text>
+
+  <rect x="126" y="222" width="148" height="42" rx="3" fill="#fff" stroke="#cfc6b4"></rect>
+  <text x="200" y="248" text-anchor="middle" font-size="13" fill="#20242b">ROC 曲线</text>
+
+  <rect x="126" y="288" width="148" height="42" rx="3" fill="#e9f3ed" stroke="#9ec9b3"></rect>
+  <text x="200" y="314" text-anchor="middle" font-size="13" fill="#2c6a4f">AUC（配对胜率）</text>
+
+  <line x1="200" y1="196" x2="200" y2="218" stroke="#8d8677" marker-end="url(#ar)"></line>
+  <line x1="200" y1="264" x2="200" y2="284" stroke="#8d8677" marker-end="url(#ar)"></line>
+
+  <!-- 右支 -->
+  <rect x="530" y="118" width="212" height="78" rx="3" fill="#fff" stroke="#cfc6b4"></rect>
+  <text x="636" y="142" text-anchor="middle" font-size="12.5" fill="#4a5260">Precision = TP/(TP+FP)</text>
+  <text x="636" y="162" text-anchor="middle" font-size="12.5" fill="#4a5260">Recall = TP/(TP+FN)</text>
+  <text x="636" y="184" text-anchor="middle" font-size="11.5" fill="#7a8290">分母跨两类，会被比例稀释</text>
+
+  <rect x="562" y="222" width="148" height="42" rx="3" fill="#fff" stroke="#cfc6b4"></rect>
+  <text x="636" y="248" text-anchor="middle" font-size="13" fill="#20242b">PR 曲线</text>
+
+  <rect x="562" y="288" width="148" height="42" rx="3" fill="#fbeee2" stroke="#e6bfa0"></rect>
+  <text x="636" y="314" text-anchor="middle" font-size="13" fill="#bd5f27">AP → mAP</text>
+
+  <line x1="636" y1="196" x2="636" y2="218" stroke="#8d8677" marker-end="url(#ar)"></line>
+  <line x1="636" y1="264" x2="636" y2="284" stroke="#8d8677" marker-end="url(#ar)"></line>
+
+  <!-- 中间提示 -->
+  <text x="421" y="140" text-anchor="middle" font-size="11.5" fill="#7a8290">正类稀少？</text>
+  <text x="421" y="160" text-anchor="middle" font-size="11.5" fill="#7a8290">↑ 看右支</text>
+  <text x="421" y="192" text-anchor="middle" font-size="11.5" fill="#7a8290">代价不对等？</text>
+  <text x="421" y="212" text-anchor="middle" font-size="11.5" fill="#7a8290">→ 回到阈值选</text>
+</svg>
+
+<table>
+  <caption><b>表 6-6</b>　本章四个核心量：一句话、一个取值范围、一句提醒</caption>
+  <thead><tr><th style="width:15%">量</th><th style="width:34%">一句话</th><th style="width:20%">范围</th><th>提醒</th></tr></thead>
+  <tbody>
+    <tr><td><span>TPR / Recall</span></td><td><span>病人里检出了几成</span></td><td><span>0 – 1</span></td><td><span>只关心漏没漏</span></td></tr>
+    <tr><td><span>FPR</span></td><td><span>健康人里冤枉了几成</span></td><td><span>0 – 1</span></td><td><span>只关心烦不烦</span></td></tr>
+    <tr><td><span>AUC</span></td><td><span>随机一正一负，正样本排前面的概率</span></td><td><span>0.5 – 1（正常使用）</span></td><td><span>与阈值、与代价无关</span></td></tr>
+    <tr><td><span>AP</span></td><td><span>精确率按召回增量加权平均</span></td><td><span>基线 – 1，基线=正类占比</span></td><td><span>看顶端，怕比例，依赖协议</span></td></tr>
+  <tr><td>F1</td><td>精确率与召回率的调和平均</td><td>0–1</td><td>依赖分类阈值与平均方式</td></tr><tr><td>IoU</td><td>预测区域与真实区域的交并比</td><td>0–1</td><td>明确统计对象与空集处理</td></tr></tbody>
+</table>
+
+<!-- ===== 练习 ===== -->
+<h2 id="s12"><span class="n">14</span>练习</h2>
+
+<p>共 20 题，按简单 8 题、中等 6 题、较难 4 题、很难 2 题排列。先独立作答，再展开答案与解析。除另有说明外，评分达到阈值时判为正类，AP 使用非插值计算方式。</p>
+
+<h3 id="exercise-level-1">简单题</h3>
+
+<div class="q" data-difficulty="简单" id="exercise-1"><p><span class="qn">1</span><b>识别四类预测结果</b> · 简单</p><p>某测试集有 8 个正类和 12 个负类。模型正确检出 6 个正类，并将 3 个负类误判为正类。求 TP、FP、FN、TN。</p><details><summary>查看答案与解析</summary><p>TP=6，FP=3，FN=8−6=2，TN=12−3=9。四项之和为 20，与样本总数一致。</p></details></div>
+
+<div class="q" data-difficulty="简单" id="exercise-2"><p><span class="qn">2</span><b>计算命中率与假警报率</b> · 简单</p><p>沿用第 1 题，计算 TPR、FPR、Precision 和 Recall。</p><details><summary>查看答案与解析</summary><p>TPR=Recall=6/8=0.75；FPR=3/12=0.25；Precision=6/(6+3)=2/3≈0.667。</p></details></div>
+
+<div class="q" data-difficulty="简单" id="exercise-3"><p><span class="qn">3</span><b>计算准确率</b> · 简单</p><p>1000 个样本中有 5 个正类。模型将全部样本判为负类，准确率和正类召回率分别是多少？</p><details><summary>查看答案与解析</summary><p>准确率=995/1000=99.5%，正类召回率=0/5=0。较高的准确率不能说明模型有效识别了正类。</p></details></div>
+
+<div class="q" data-difficulty="简单" id="exercise-4"><p><span class="qn">4</span><b>区分评分与概率</b> · 简单</p><p>模型输出 0.83，能否直接解释为事件发生概率为 83%？</p><details><summary>查看答案与解析</summary><p>不能仅根据数值作此解释。需要了解输出含义，并检查概率校准；评分在 0 到 1 之间并不保证它与实际发生频率一致。</p></details></div>
+
+<div class="q" data-difficulty="简单" id="exercise-5"><p><span class="qn">5</span><b>识别 ROC 坐标</b> · 简单</p><p>某阈值下 TPR=0.8、FPR=0.2。ROC 点的坐标是什么？阈值高于全部评分时，坐标是什么？</p><details><summary>查看答案与解析</summary><p>ROC 以 FPR 为横轴、TPR 为纵轴，因此为 (0.2,0.8)。阈值高于全部评分时没有正类预测，若数据同时包含正负类，则坐标为 (0,0)。</p></details></div>
+
+<div class="q" data-difficulty="简单" id="exercise-6"><p><span class="qn">6</span><b>计算 F1</b> · 简单</p><p>Precision=0.75、Recall=0.60，计算 F1。</p><details><summary>查看答案与解析</summary><p>F1=2×0.75×0.60/(0.75+0.60)=2/3≈0.667。F1 是调和平均数，不是算术平均数 0.675。</p></details></div>
+
+<div class="q" data-difficulty="简单" id="exercise-7"><p><span class="qn">7</span><b>计算区域交并比</b> · 简单</p><p>预测区域面积为 100，真实区域面积为 80，交集面积为 60，计算 IoU。</p><details><summary>查看答案与解析</summary><p>并集面积=100+80−60=120；IoU=60/120=0.5。交集只计入一次。</p></details></div>
+
+<div class="q" data-difficulty="简单" id="exercise-8"><p><span class="qn">8</span><b>识别随机排序基准</b> · 简单</p><p>某数据集共 200 个样本，其中正类 20 个。ROC 的随机 AUC 基准和 PR 的随机精确率基准分别是多少？</p><details><summary>查看答案与解析</summary><p>随机 AUC 基准为 0.5，PR 的随机精确率基准为 20/200=0.1。有限样本的随机排序 AP 会波动，不能断言每次实验的 AP 都恰好等于 0.1。</p></details></div>
+
+<h3 id="exercise-level-9">中等题</h3>
+
+<div class="q" data-difficulty="中等" id="exercise-9"><p><span class="qn">9</span><b>根据阈值计算指标</b> · 中等</p><p>按评分降序排列的样本为 0.90(P)、0.80(N)、0.70(P)、0.60(P)、0.50(N)、0.40(P)、0.30(N)、0.20(N)。P 为正类，N 为负类。评分不低于 0.65 时判为正类，求四格计数、Precision、Recall 与 F1。</p><details><summary>查看答案与解析</summary><p>被预测为正类的有前三个样本。TP=2、FP=1、FN=2、TN=3；Precision=2/3，Recall=1/2，F1=4/(4+1+2)=4/7≈0.571。</p></details></div>
+
+<div class="q" data-difficulty="中等" id="exercise-10"><p><span class="qn">10</span><b>用正负样本配对计算 AUC</b> · 中等</p><p>沿用第 9 题的数据，通过比较全部正负样本对计算 AUC。</p><details><summary>查看答案与解析</summary><p>共有 4×4=16 对。四个正样本评分为 0.90、0.70、0.60、0.40，分别高于 4、3、3、2 个负样本。AUC=(4+3+3+2)/16=0.75。</p></details></div>
+
+<div class="q" data-difficulty="中等" id="exercise-11"><p><span class="qn">11</span><b>计算非插值 AP</b> · 中等</p><p>沿用第 9 题的数据，按召回增量加权计算非插值 AP。</p><details><summary>查看答案与解析</summary><p>正样本出现在第 1、3、4、6 位，对应 Precision 为 1、2/3、3/4、4/6。每次 Recall 增加 1/4，因此 AP=(1+2/3+3/4+4/6)/4=37/48≈0.771。</p></details></div>
+
+<div class="q" data-difficulty="中等" id="exercise-12"><p><span class="qn">12</span><b>分析类别比例的影响</b> · 中等</p><p>在正负类各自的评分分布不变时，某阈值下 TPR=0.8、FPR=0.1。正类占比分别为 50% 和 1% 时，Precision 各是多少？</p><details><summary>查看答案与解析</summary><p>设正类占比为 π，则 Precision=0.8π/[0.8π+0.1(1−π)]。π=0.5 时为 0.8/0.9≈0.889；π=0.01 时为 0.008/0.107≈0.075。ROC 上的这个点不变，但精确率明显降低。</p></details></div>
+
+<div class="q" data-difficulty="中等" id="exercise-13"><p><span class="qn">13</span><b>换算二值分割指标</b> · 中等</p><p>对同一二值掩膜，TP=60、FP=40、FN=20，求 IoU 与 F1，并验证换算关系。</p><details><summary>查看答案与解析</summary><p>IoU=60/120=0.5；F1=120/(120+40+20)=2/3。代入 F1=2IoU/(1+IoU) 同样得到 2/3。统计对象、正类和汇总范围必须一致。</p></details></div>
+
+<div class="q" data-difficulty="中等" id="exercise-14"><p><span class="qn">14</span><b>根据成本选择候选阈值</b> · 中等</p><p>同一验证集有 100 个正类和 900 个负类。阈值 A 对应 TP=90、FP=90；阈值 B 对应 TP=70、FP=20。每次漏报成本为 5，每次误报成本为 1。仅在这两个候选阈值中，应选哪个？</p><details><summary>查看答案与解析</summary><p>A 的 FN=10，总成本=10×5+90=140；B 的 FN=30，总成本=30×5+20=170。按给定成本应选择 A。结论仅适用于给定成本、验证集与候选范围，选定后还需独立测试。</p></details></div>
+
+<h3 id="exercise-level-15">较难题</h3>
+
+<div class="q" data-difficulty="较难" id="exercise-15"><p><span class="qn">15</span><b>处理同分样本</b> · 较难</p><p>正样本评分为 0.8、0.5，负样本评分为 0.5、0.2。同分配对按 0.5 计分。计算 AUC，并按同分样本整体纳入的阈值规则计算非插值 AP。</p><details><summary>查看答案与解析</summary><p>4 对配对贡献为 1、1、0.5、1，AUC=3.5/4=0.875。阈值降到 0.8 时 Recall=0.5、Precision=1；降到 0.5 时同时纳入一正一负，Recall=1、Precision=2/3。因此 AP=0.5×1+0.5×2/3=5/6≈0.833。不能任意拆分同分组来改变 AP。</p></details></div>
+
+<div class="q" data-difficulty="较难" id="exercise-16"><p><span class="qn">16</span><b>比较多类别平均方式</b> · 较难</p><p>单标签三分类混淆矩阵按真实类别为行、预测类别为列，三行为 [80,10,0]、[5,5,0]、[0,0,0]。所有三个类别都参与平均，零分母 F1 约定为 0。计算 Macro-F1、Weighted-F1 与 Micro-F1。</p><details><summary>查看答案与解析</summary><p>类别 A 的 TP=80、FP=5、FN=10，F1=160/175=32/35；类别 B 的 TP=5、FP=10、FN=5，F1=10/25=0.4；类别 C 的 F1 按约定为 0。Macro-F1=(32/35+0.4+0)/3=46/105≈0.438。Weighted-F1=0.9×32/35+0.1×0.4=151/175≈0.863。汇总 TP=85、FP=15、FN=15，Micro-F1=170/200=0.85。</p></details></div>
+
+<div class="q" data-difficulty="较难" id="exercise-17"><p><span class="qn">17</span><b>理解目标检测匹配规则</b> · 较难</p><p>一张图只有一个真实目标，所有预测类别均正确。三个预测框按置信度从高到低排列，与真实框的 IoU 为 0.8、0.7、0.3。保留三个预测框，采用一对一贪心匹配和 IoU≥0.5 的规则。求 TP、FP、FN、Precision、Recall；若 IoU 阈值改为 0.85，结果如何？</p><details><summary>查看答案与解析</summary><p>阈值为 0.5 时，第一个框匹配真实目标，为 TP；第二个框属于重复检测，第三个框重叠不足，均为 FP。因此 TP=1、FP=2、FN=0，Precision=1/3，Recall=1。阈值为 0.85 时，没有框达标，TP=0、FP=3、FN=1，Precision=0，Recall=0。</p></details></div>
+
+<div class="q" data-difficulty="较难" id="exercise-18"><p><span class="qn">18</span><b>设计罕见事件评估方案</b> · 较难</p><p>为火灾预警模型设计评估方案。每天处理大量负类样本，漏报成本高，但值班人员只能承受有限误报。说明应报告哪些指标、如何选阈值，以及如何避免测试集泄漏。</p><details><summary>查看答案与解析</summary><p>先约定可接受的每单位时间误报数和事件级漏报定义，再在验证集上选择满足误报限制且召回率较高的阈值。报告该阈值下的召回率、精确率、误报次数、漏报数量及不确定性，并辅以 PR 曲线和 AP。按时间或事件分组划分数据，避免同一事件跨集合；固定模型和阈值后，在独立测试集上评价。仅报告 AUC 无法表达实际报警负担。</p></details></div>
+
+<h3 id="exercise-level-19">很难题</h3>
+
+<div class="q" data-difficulty="很难" id="exercise-19"><p><span class="qn">19</span><b>证明 AUC 的配对解释</b> · 很难</p><p>数据含 P 个正类和 N 个负类，P、N 均大于 0，评分互不相同。证明按 ROC 曲线计算的面积，等于正样本评分高于负样本的配对比例。</p><details><summary>查看答案与解析</summary><p>按评分从高到低依次纳入样本。纳入正样本时，ROC 竖直上升 1/P，不增加面积；纳入负样本时，ROC 水平右移 1/N。设此时已有 k 个正样本被纳入，则这段面积为 k/(PN)。这 k 个正样本恰好都比该负样本评分高。对全部负样本求和，每个排序正确的正负样本对恰好被计一次，故 AUC=正确配对数/(PN)。有同分时，应整体处理同分组，梯形面积对应每个同分配对贡献 1/2。</p></details></div>
+
+<div class="q" data-difficulty="很难" id="exercise-20"><p><span class="qn">20</span><b>推导换算关系并分析平均后的差异</b> · 很难</p><p>对同一二值预测证明 F1=2IoU/(1+IoU)。然后考虑两个类别的 (TP,FP,FN) 分别为 (8,1,1) 和 (2,3,3)，证明不能将 mIoU 直接代入该式来得到 Macro-F1。</p><details><summary>查看答案与解析</summary><p>令 D=FP+FN。当并集非空时，J=IoU=TP/(TP+D)，所以 2J/(1+J)=2TP/(2TP+D)=F1。两个类别的 IoU 分别为 0.8、0.25，mIoU=0.525；F1 分别为 8/9、0.4，Macro-F1=29/45≈0.644。直接换算 mIoU 得到 2×0.525/1.525=42/61≈0.689，与 Macro-F1 不同。原因是该换算为非线性函数，逐类换算再平均与先平均再换算通常不等价。</p></details></div>
+
+<h2 id="s13"><span class="n">15</span>参考文献与延伸阅读</h2>
+
+<p class="note">本章的概念、公式与数值口径，主要依据下列文献。正文中的每一处引用都可在此找到原文链接；示例数据为教学用虚构数据，其指标数值由页面内的脚本实时计算。</p>
+
+<ol class="refs">
+  <li>Fawcett, T. (2006). An introduction to ROC analysis. <i>Pattern Recognition Letters</i>, 27(8), 861–874. <a href="https://people.inf.elte.hu/kiss/12dwhdm/roc.pdf" target="_blank" rel="noopener">原文 PDF</a></li>
+  <li>Bradley, A. P. (1997). The use of the area under the ROC curve in the evaluation of machine learning algorithms. <i>Pattern Recognition</i>, 30(7), 1145–1159. <a href="https://cse.hkust.edu.hk/nevinZhangGroup/readings/yi/Bradley_PR97.pdf" target="_blank" rel="noopener">原文 PDF</a></li>
+  <li>Davis, J., &amp; Goadrich, M. (2006). The relationship between precision-recall and ROC curves. <i>Proceedings of ICML 2006</i>, 233–240. <a href="https://dl.acm.org/doi/pdf/10.1145/1143844.1143874" target="_blank" rel="noopener">ACM 原文</a></li>
+  <li>Saito, T., &amp; Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. <i>PLoS ONE</i>, 10(3), e0118432. <a href="http://europepmc.org/articles/PMC4349800/pdf/pone.0118432.pdf" target="_blank" rel="noopener">开放获取全文</a></li>
+  <li>Boyd, K., Eng, K. H., &amp; Page, C. D. (2013). Area under the precision-recall curve: point estimates and confidence intervals. <i>ECML PKDD 2013</i>, LNCS 8190, 451–466. <a href="https://link.springer.com/content/pdf/10.1007/978-3-642-40994-3_29.pdf" target="_blank" rel="noopener">Springer 原文</a></li>
+  <li>Everingham, M., Van Gool, L., Williams, C. K. I., Winn, J., &amp; Zisserman, A. (2010). The PASCAL Visual Object Classes (VOC) Challenge. <i>International Journal of Computer Vision</i>, 88(2), 303–338. <a href="https://www.robots.ox.ac.uk/~vgg/publications/2010/Everingham10/everingham10.pdf" target="_blank" rel="noopener">官方 PDF</a></li>
+  <li>Lin, T.-Y., Maire, M., Belongie, S., Hays, J., Perona, P., Ramanan, D., Dollár, P., &amp; Zitnick, C. L. (2014). Microsoft COCO: common objects in context. <i>ECCV 2014</i>, LNCS 8693, 740–755. <a href="https://link.springer.com/content/pdf/10.1007/978-3-319-10602-1_48.pdf" target="_blank" rel="noopener">Springer 原文</a></li>
+  <li>Hand, D. J. (2009). Measuring classifier performance: a coherent alternative to the area under the ROC curve. <i>Machine Learning</i>, 77(1), 103–123. <a href="https://link.springer.com/content/pdf/10.1007/s10994-009-5119-5.pdf" target="_blank" rel="noopener">Springer 原文</a></li>
+</ol>
+
+<div class="footer">
+  <p>本文使用教学模拟数据说明分类模型评估方法。实验台独立生成数据并计算 ROC、AUC、PR 与 AP；正文例题用于演示手工计算，数据与实验台不同。</p>
+  
+</div>
+
+</div><!-- /page -->
+
+<script>
+(function () {
+  "use strict";
+
+  // 教学模拟数据：每个 0.01 区间都有正负样本，且分数互不相同。
+  // 正类偏向高分，负类偏向低分；不平衡组保持 1:10 的类别比例。
+  function makeDataset(negativeMultiplier) {
+    var items = [];
+    for (var bin = 0; bin < 100; bin++) {
+      var positives = 1 + Math.floor(bin / 10);
+      var negatives = (10 - Math.floor(bin / 10)) * negativeMultiplier;
+      var count = positives + negatives;
+      for (var j = 0; j < count; j++) {
+        var score = (bin + (j + 0.5) / count) / 100;
+        items.push([score, j >= negatives ? 1 : 0]);
+      }
+    }
+    return items;
+  }
+  var BAL = makeDataset(1); // 正 550 / 负 550
+  var IMB = makeDataset(10); // 正 550 / 负 5500
+  var curveCache = {};
+
+  var state = { key: "BAL", t: 0.60 };
+
+  function dataset() { return state.key === "BAL" ? BAL : IMB; }
+  function totals(items) {
+    var P = 0, N = 0;
+    items.forEach(function (it) { if (it[1] === 1) P++; else N++; });
+    return { P: P, N: N };
+  }
+
+  // 某阈值下的四格
+  function confuse(items, t) {
+    var tp = 0, fp = 0, fn = 0, tn = 0;
+    items.forEach(function (it) {
+      var hit = it[0] >= t;
+      if (it[1] === 1) { hit ? tp++ : fn++; }
+      else { hit ? fp++ : tn++; }
+    });
+    return { tp: tp, fp: fp, fn: fn, tn: tn };
+  }
+
+  // 全阈值扫描：ROC 点、PR 点、AUC、AP
+  function curves(items) {
+    var sorted = items.slice().sort(function (a, b) { return b[0] - a[0]; });
+    var P = totals(items).P, N = totals(items).N;
+    var tp = 0, fp = 0, roc = [[0, 0]], pr = [], ap = 0, prevR = 0;
+
+    sorted.forEach(function (it) {
+      if (it[1] === 1) tp++; else fp++;
+      if (tp > 0) {
+        var r = tp / P, p = tp / (tp + fp);
+        roc.push([fp / N, r]);
+        pr.push([r, p]);
+        if (r > prevR) { ap += (r - prevR) * p; prevR = r; }
+      } else {
+        roc.push([fp / N, 0]);
+      }
+    });
+
+    var auc = 0;
+    for (var i = 1; i < roc.length; i++) {
+      auc += (roc[i][0] - roc[i - 1][0]) * (roc[i][1] + roc[i - 1][1]) / 2;
+    }
+    return { roc: roc, pr: pr, auc: auc, ap: ap, P: P, N: N, base: P / (P + N) };
+  }
+
+  // ===== 画布工具 =====
+  function fit(cv) {
+    var dpr = window.devicePixelRatio || 1;
+    var w = cv.clientWidth, h = cv.clientHeight;
+    cv.width = Math.round(w * dpr);
+    cv.height = Math.round(h * dpr);
+    var ctx = cv.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+
+  function pad(w, h) {
+    return { l: 44, r: 16, t: 16, b: 34, iw: w - 60, ih: h - 50 };
+  }
+
+  function draw(cv, pts, opts) {
+    var o = fit(cv), ctx = o.ctx, w = o.w, h = o.h, p = pad(w, h);
+    ctx.clearRect(0, 0, w, h);
+
+    function X(x) { return p.l + x * p.iw; }
+    function Y(y) { return p.t + p.ih - y * p.ih; }
+
+    // 网格
+    ctx.strokeStyle = "#eae4d7";
+    ctx.lineWidth = 1;
+    for (var k = 0; k <= 5; k++) {
+      var g = k / 5;
+      ctx.beginPath(); ctx.moveTo(X(g), Y(0)); ctx.lineTo(X(g), Y(1)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(X(0), Y(g)); ctx.lineTo(X(1), Y(g)); ctx.stroke();
+    }
+
+    // 轴
+    ctx.strokeStyle = "#b3aa98";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(1), Y(0)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(0), Y(1)); ctx.stroke();
+
+    // 刻度文字
+    ctx.fillStyle = "#8b8375";
+    ctx.font = '10px "Noto Sans SC", sans-serif';
+    ctx.textAlign = "center";
+    ["0", "0.2", "0.4", "0.6", "0.8", "1.0"].forEach(function (lab, i) {
+      ctx.fillText(lab, X(i / 5), Y(0) + 14);
+    });
+    ctx.textAlign = "right";
+    ["0", "0.2", "0.4", "0.6", "0.8", "1.0"].forEach(function (lab, i) {
+      ctx.fillText(lab, X(0) - 8, Y(i / 5) + 3);
+    });
+
+    // 对角线 / 基线
+    if (opts.diag) {
+      ctx.save();
+      ctx.strokeStyle = "#b8b0a0";
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(1), Y(1)); ctx.stroke();
+      ctx.restore();
+    }
+    if (opts.base !== undefined && opts.base !== null) {
+      ctx.save();
+      ctx.strokeStyle = "#bd5f27";
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.moveTo(X(0), Y(opts.base)); ctx.lineTo(X(1), Y(opts.base)); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = "#bd5f27";
+      ctx.font = '10px "Noto Sans SC", sans-serif';
+      ctx.textAlign = "left";
+      ctx.fillText("随机基线", X(0) + 4, Y(opts.base) - 5);
+    }
+
+    // 面积
+    ctx.fillStyle = opts.fill;
+    ctx.beginPath();
+    ctx.moveTo(X(pts[0][0]), Y(pts[0][1]));
+    for (var i2 = 1; i2 < pts.length; i2++) ctx.lineTo(X(pts[i2][0]), Y(pts[i2][1]));
+    ctx.lineTo(X(pts[pts.length - 1][0]), Y(0));
+    ctx.lineTo(X(pts[0][0]), Y(0));
+    ctx.closePath();
+    ctx.fill();
+
+    // 曲线
+    ctx.strokeStyle = opts.stroke;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(X(pts[0][0]), Y(pts[0][1]));
+    for (var i3 = 1; i3 < pts.length; i3++) ctx.lineTo(X(pts[i3][0]), Y(pts[i3][1]));
+    ctx.stroke();
+
+    // 当前点
+    if (opts.point) {
+      var px = X(opts.point[0]), py = Y(opts.point[1]);
+      ctx.strokeStyle = "rgba(189,95,39,.55)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(px, Y(0)); ctx.lineTo(px, py); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(X(0), py); ctx.lineTo(px, py); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#bd5f27";
+      ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    // 轴名
+    ctx.fillStyle = "#5b6472";
+    ctx.font = '11.5px "Noto Sans SC", sans-serif';
+    ctx.textAlign = "center";
+    ctx.fillText(opts.xlab, X(0.5), h - 4);
+    ctx.save();
+    ctx.translate(12, Y(0.5));
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillText(opts.ylab, 0, 0);
+    ctx.restore();
+  }
+
+  // ===== 渲染 =====
+  var el = {
+    thr: document.getElementById("thr"),
+    thrVal: document.getElementById("thrVal"),
+    tp: document.getElementById("m-tp"), fp: document.getElementById("m-fp"),
+    fn: document.getElementById("m-fn"), tn: document.getElementById("m-tn"),
+    auc: document.getElementById("aucTxt"), ap: document.getElementById("apTxt"),
+    tpr: document.getElementById("r-tpr"), fpr: document.getElementById("r-fpr"),
+    pre: document.getElementById("r-pre"), rec: document.getElementById("r-rec")
+  };
+
+  var cvs = { roc: document.getElementById("cv-roc"), pr: document.getElementById("cv-pr") };
+  var cB = document.getElementById("btn-balanced");
+  var cI = document.getElementById("btn-imbalanced");
+
+  function fmt(x) { return (Math.round(x * 1000) / 1000).toFixed(3); }
+
+  function render() {
+    var items = dataset(), tot = totals(items), c = confuse(items, state.t);
+    var k = curveCache[state.key] || (curveCache[state.key] = curves(items));
+
+    el.thrVal.textContent = state.t.toFixed(2);
+    el.tp.textContent = c.tp; el.fp.textContent = c.fp;
+    el.fn.textContent = c.fn; el.tn.textContent = c.tn;
+
+    var tpr = c.tp / tot.P;
+    var fpr = c.fp / tot.N;
+    el.tpr.textContent = fmt(tpr);
+    el.fpr.textContent = fmt(fpr);
+    el.pre.textContent = (c.tp + c.fp) === 0 ? "—（无人被报警）" : fmt(c.tp / (c.tp + c.fp));
+    el.rec.textContent = fmt(tpr);
+
+    el.auc.textContent = fmt(k.auc);
+    el.ap.textContent = fmt(k.ap) + (state.key === "IMB" ? "（基线 " + fmt(k.base) + "）" : "");
+
+    draw(cvs.roc, k.roc, {
+      xlab: "FPR（假警报率）", ylab: "TPR（命中率）",
+      stroke: "#1c5b8c", fill: "rgba(28,91,140,.13)",
+      diag: true, point: [fpr, tpr]
+    });
+
+    draw(cvs.pr, k.pr, {
+      xlab: "Recall（召回率）", ylab: "Precision（精确率）",
+      stroke: "#bd5f27", fill: "rgba(189,95,39,.13)",
+      base: k.base,
+      point: (c.tp + c.fp) === 0 ? [0, 0] : [tpr, c.tp / (c.tp + c.fp)]
+    });
+  }
+
+  function setKey(key) {
+    state.key = key;
+    cB.setAttribute("aria-pressed", key === "BAL" ? "true" : "false");
+    cI.setAttribute("aria-pressed", key === "IMB" ? "true" : "false");
+    render();
+  }
+
+  el.thr.addEventListener("input", function () {
+    state.t = parseFloat(el.thr.value);
+    render();
+  });
+  cB.addEventListener("click", function () { setKey("BAL"); });
+  cI.addEventListener("click", function () { setKey("IMB"); });
+
+  window.addEventListener("resize", function () {
+    clearTimeout(window.__rz);
+    window.__rz = setTimeout(render, 120);
+  });
+
+  // 让画布在首次布局完成后拿到正确宽度
+  requestAnimationFrame(function () { render(); setTimeout(render, 60); });
+})();
+</script>
+
+</div>
+
+
+
+
+</div><aside class="journal-toc" aria-label="本页目录"><h2>本页目录</h2><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#s1"><span class="toc-number">1.</span> <span class="toc-text">模型评分与分类阈值</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s2"><span class="toc-number">2.</span> <span class="toc-text">混淆矩阵与四类预测结果</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s3"><span class="toc-number">3.</span> <span class="toc-text">命中率、假警报率与精确率</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s4"><span class="toc-number">4.</span> <span class="toc-text">ROC 曲线的计算与解读</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s5"><span class="toc-number">5.</span> <span class="toc-text">AUC 的定义、计算与含义</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s6"><span class="toc-number">6.</span> <span class="toc-text">类别不平衡条件下的 PR 曲线</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s7"><span class="toc-number">7.</span> <span class="toc-text">AP 的计算方法与主要性质</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s8"><span class="toc-number">8.</span> <span class="toc-text">多类别分类与目标检测中的 mAP</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#f1-score"><span class="toc-number">9.</span> <span class="toc-text">F1 分数的计算与解读</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#iou-score"><span class="toc-number">10.</span> <span class="toc-text">IoU 的计算与适用范围</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s9"><span class="toc-number">11.</span> <span class="toc-text">评价指标的选择</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s10"><span class="toc-number">12.</span> <span class="toc-text">模型评价指标的解读要点</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s11"><span class="toc-number">13.</span> <span class="toc-text">主要概念总结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s12"><span class="toc-number">14.</span> <span class="toc-text">练习</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s13"><span class="toc-number">15.</span> <span class="toc-text">参考文献与延伸阅读</span></a></li></ol></aside></div><div class="journal-post-foot"><span>最后更新于 2026.12.02</span></div><nav class="pagination-post" id="pagination"></nav></article></main><footer class="journal-footer"><a class="brand" href="/">Zabwerk<span>的元空间</span></a><span>地理有坐标，生活有留白。</span><a href="#">回到页首 ↑</a></footer><div class="journal-chrome" aria-hidden="true"><header id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Zabwerk的元空间</span></a><a class="nav-page-title" href="/"><span class="site-name">模型评估中的 ROC、AUC、PR、AP、F1 与 IoU</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/visited-cities/"><i class="fa-fw fas fa-map-marker-alt"></i><span> 城市打卡</span></a></div><div class="menus_item"><a class="site-page" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/tools/"><i class="fa-fw fas fa-toolbox"></i><span> 小工具</span></a></div><div class="menus_item"><a class="site-page" href="/guestbook/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/xunzhen-basket.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">6</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">13</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/visited-cities/"><i class="fa-fw fas fa-map-marker-alt"></i><span> 城市打卡</span></a></div><div class="menus_item"><a class="site-page" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/tools/"><i class="fa-fw fas fa-toolbox"></i><span> 小工具</span></a></div><div class="menus_item"><a class="site-page" href="/guestbook/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div></div></div></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/post-poll.js"></script><div class="js-pjax"><script>(() => {
+  const loadMathjax = () => {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: {
+          load: ['[tex]/mhchem'],
+          paths: {
+            'mathjax-mhchem-font-extension': '/pluginsSrc/@mathjax/mathjax-mhchem-font-extension'
+          }
+        },
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          tags: 'none',
+          packages: {'[+]': ['mhchem']}
+        },
+        chtml: {
+          scale: 1.1,
+          fontURL: '/pluginsSrc/@mathjax/mathjax-newcm-font/chtml/woff2'
+        },
+        options: {
+          enableMenu: true,
+          renderActions: {
+            findScript: [10, doc => {
+              for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+                const display = !!node.type.match(/; *mode=display/)
+                const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+                const text = document.createTextNode('')
+                node.parentNode.replaceChild(text, node)
+                math.start = {node: text, delim: '', n: 0}
+                math.end = {node: text, delim: '', n: 0}
+                doc.math.push(math)
+              }
+            }, '']
+          }
+        }
+      }
+
+      const script = document.createElement('script')
+      script.src = '/pluginsSrc/mathjax/es5/tex-mml-chtml.js'
+      script.id = 'MathJax-script'
+      script.async = true
+      document.head.appendChild(script)
+    } else {
+      MathJax.startup.document.state(0)
+      MathJax.texReset()
+      MathJax.typesetPromise()
+    }
+  }
+
+  btf.addGlobalFn('encrypt', loadMathjax, 'mathjax')
+  window.pjax ? loadMathjax() : window.addEventListener('load', loadMathjax)
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

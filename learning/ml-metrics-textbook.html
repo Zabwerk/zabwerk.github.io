@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>猜得准不准，谁说了算？——ROC、AUC 与 AP 入门</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --ink:#20242b;
+    --ink-2:#4a5260;
+    --muted:#7a8290;
+    --paper:#fbf8f1;
+    --paper-2:#fffdf8;
+    --line:#e2dbcc;
+    --line-2:#cfc6b4;
+    --blue:#1c5b8c;
+    --blue-2:#2f7cb3;
+    --blue-soft:#eaf2f9;
+    --orange:#bd5f27;
+    --orange-soft:#fbeee2;
+    --green:#2c6a4f;
+    --green-soft:#e9f3ed;
+    --shadow:0 1px 2px rgba(60,50,30,.06),0 8px 24px -18px rgba(60,50,30,.35);
+    --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.95;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    background-image:linear-gradient(90deg,rgba(180,160,120,.055) 1px,transparent 1px);
+    background-size:34px 100%;
+  }
+  .page{max-width:900px;margin:0 auto;padding:0 26px 100px}
+
+  /* ===== 顶部导航（吸顶） ===== */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(251,248,241,.93);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0}
+  .nav-in{max-width:900px;margin:0 auto;padding:9px 0;display:flex;align-items:center;gap:18px}
+  .nav-brand{font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:.22em;color:var(--blue);white-space:nowrap}
+  .nav-links{display:flex;gap:2px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+  .nav-links a{text-decoration:none;color:var(--ink-2);padding:3px 8px;border-radius:3px}
+  .nav-links a:hover{background:var(--blue-soft);color:var(--blue)}
+
+  /* ===== 封面 ===== */
+  .cover{padding:54px 0 34px;border-bottom:3px double var(--line-2)}
+  .bookline{font-family:var(--serif);font-size:12.5px;letter-spacing:.3em;color:var(--muted);margin:0 0 26px}
+  h1{font-family:var(--serif);font-weight:900;font-size:clamp(30px,5vw,46px);line-height:1.32;
+    letter-spacing:.01em;margin:0 0 18px;color:#15181d}
+  h1 em{font-style:normal;color:var(--blue)}
+  .subtitle{font-family:var(--serif);font-size:17px;color:var(--ink-2);margin:0 0 26px;line-height:1.7}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+  .meta span{border:1px solid var(--line);border-radius:2px;padding:2px 9px;background:var(--paper-2)}
+
+  /* ===== 章节 ===== */
+  h2{font-family:var(--serif);font-weight:700;font-size:22px;margin:52px 0 6px;line-height:1.5;
+    display:flex;align-items:baseline;gap:11px}
+  h2 .n{flex:0 0 auto;font-family:var(--sans);font-weight:700;font-size:13px;color:#fff;
+    background:var(--blue);border-radius:2px;padding:2px 8px;letter-spacing:.06em;transform:translateY(-2px)}
+  h3{font-family:var(--sans);font-weight:700;font-size:17px;margin:28px 0 4px;color:var(--blue);
+    display:flex;align-items:center;gap:9px}
+  h3::before{content:"";flex:0 0 auto;width:5px;height:15px;background:var(--blue);border-radius:1px}
+  h3 .t{font-family:var(--serif);color:var(--ink);font-weight:700}
+  h4{font-size:14.5px;font-weight:700;margin:18px 0 2px;color:var(--ink-2)}
+  p{margin:10px 0}
+  p.lead{font-size:17.5px;color:var(--ink-2)}
+
+  /* ===== 方框 ===== */
+  .def{background:#fff;border-left:4px solid var(--blue);border-radius:2px;padding:16px 20px 12px;
+    margin:18px 0;box-shadow:var(--shadow)}
+  .def .tag{font-family:var(--serif);font-size:12px;letter-spacing:.18em;color:var(--blue);font-weight:700}
+  .def .name{font-family:var(--serif);font-size:17px;font-weight:700;margin-left:8px;color:#15181d}
+  .def .sym{font-family:Georgia,serif;font-style:italic;font-size:14px;color:var(--muted);margin-left:8px}
+  .def p{margin:6px 0}
+
+  .think{background:var(--blue-soft);border:1px solid #cfe0ef;border-radius:4px;padding:14px 18px;margin:20px 0}
+  .think .lab{font-weight:700;color:var(--blue);font-size:13.5px;letter-spacing:.1em}
+  .warn{background:var(--orange-soft);border:1px solid #f0d6bd;border-left:4px solid var(--orange);
+    border-radius:3px;padding:14px 18px;margin:20px 0}
+  .warn .lab{font-weight:700;color:var(--orange);font-size:13.5px;letter-spacing:.1em}
+  .note{font-size:14px;color:var(--muted);line-height:1.8;margin:12px 0}
+
+  .example{background:var(--paper-2);border:1px solid var(--line);border-radius:5px;padding:16px 20px 12px;margin:22px 0}
+  .example .ex{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .example .ex b{font-family:var(--serif);background:var(--orange);color:#fff;font-size:12.5px;
+    padding:2px 8px;border-radius:2px;letter-spacing:.08em;font-weight:700}
+  .example .ex span{font-family:var(--serif);font-weight:700;font-size:16px}
+
+  /* ===== 公式 ===== */
+  .fml{font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:2.4;
+    background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px 18px;margin:14px 0;
+    overflow-x:auto;text-align:center}
+  .fml.left{text-align:left}
+  .v{font-style:italic}
+  .frac{display:inline-flex;flex-direction:column;vertical-align:-.55em;text-align:center;margin:0 .22em}
+  .frac .num{display:block;padding:0 .3em;line-height:1.25;border-bottom:1px solid var(--ink)}
+  .frac .den{display:block;padding:0 .3em;line-height:1.25}
+  .fml .lbl{font-family:var(--sans);font-size:13px;color:var(--muted);font-style:normal}
+  .fml .sum{font-size:1.45em;line-height:1;vertical-align:-.08em;margin-right:-.12em}
+  .fml .sn{font-size:12px;vertical-align:-.45em}
+
+  /* ===== 表格 ===== */
+  table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px;background:#fff}
+  caption{caption-side:top;text-align:left;font-size:13px;color:var(--muted);padding-bottom:7px}
+  caption b{color:var(--ink-2)}
+  th,td{border:1px solid var(--line);padding:8px 10px;line-height:1.7;vertical-align:middle}
+  th{background:#f5f1e8;font-weight:500;font-size:13.5px;color:var(--ink-2)}
+  td.c,th.c{text-align:center}
+
+  /* 混淆矩阵 */
+  .cm{display:grid;grid-template-columns:86px 1fr 1fr;gap:2px;margin:18px 0;font-size:14px}
+  .cm .hd{display:flex;align-items:center;justify-content:center;text-align:center;
+    background:#f5f1e8;color:var(--ink-2);font-size:12.5px;padding:8px 6px;line-height:1.5}
+  .cm .cell{padding:14px 12px;border-radius:2px;min-height:96px;display:flex;flex-direction:column;justify-content:center}
+  .cm .good{background:var(--green-soft);border:1px solid #cfe4d8}
+  .cm .bad{background:var(--orange-soft);border:1px solid #f2d9c4}
+  .cm .k{font-family:Georgia,serif;font-weight:700;font-size:20px;line-height:1.2}
+  .cm .good .k{color:var(--green)}
+  .cm .bad .k{color:var(--orange)}
+  .cm .d{font-size:12.5px;color:var(--ink-2);line-height:1.6;margin-top:3px}
+  .cm .rowlab{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:#f5f1e8;padding:8px;font-size:12.5px;color:var(--ink-2);text-align:center;line-height:1.4}
+
+  /* ===== 实验台 ===== */
+  .exp{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 20px 22px;
+    margin:24px 0;box-shadow:var(--shadow)}
+  .exp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+  .exp-head h3{margin:0;font-size:15px;color:var(--blue);display:block}
+  .exp-head h3::before{display:none}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg button{font-family:var(--sans);font-size:12.5px;padding:5px 12px;border:1px solid var(--line-2);
+    background:#fff;color:var(--ink-2);border-radius:3px;cursor:pointer;transition:.15s}
+  .seg button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+
+  .ctrl{display:grid;grid-template-columns:84px 1fr 82px;align-items:center;gap:12px;margin:6px 0 12px}
+  .ctrl label{font-size:13px;color:var(--ink-2)}
+  .ctrl .val{font-family:Georgia,serif;font-size:17px;font-weight:700;color:var(--orange);text-align:right}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent}
+  input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,#1c5b8c,#c4622d);border-radius:2px}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+    background:#fff;border:3px solid var(--orange);margin-top:-7px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  input[type=range]::-moz-range-track{height:4px;background:#cfc6b4;border-radius:2px}
+  input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--orange)}
+
+  .cm-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 14px}
+  .cm-mini div{padding:8px 10px;border-radius:3px;font-size:13px;line-height:1.6;display:flex;justify-content:space-between;gap:8px}
+  .cm-mini div span:last-child{font-family:Georgia,serif;font-weight:700}
+
+  .plots{display:flex;gap:14px;flex-wrap:wrap}
+  .plot{flex:1 1 260px;min-width:240px}
+  .plot-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
+  .plot-title b{font-size:13.5px;color:var(--ink-2);font-weight:500}
+  .plot-title .big{font-family:Georgia,serif;font-size:19px;font-weight:700;color:var(--blue)}
+  canvas{width:100%;height:250px;display:block;border:1px solid var(--line);border-radius:4px;background:#fffdf8}
+
+  .readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+  .readout div{background:#f7f4ec;border:1px solid var(--line);border-radius:3px;padding:8px 10px;
+    font-size:12.5px;color:var(--ink-2);line-height:1.6}
+  .readout div span{display:block;font-family:Georgia,serif;font-size:15px;color:var(--ink);font-weight:700}
+
+  /* ===== 练习 / 文献 ===== */
+  .q{margin:16px 0;padding:14px 18px;background:var(--paper-2);border:1px solid var(--line);border-radius:4px}
+  .q p{margin:0 0 8px}
+  .q .qn{font-family:var(--serif);font-weight:700;color:var(--blue);margin-right:8px}
+  details{background:#fff;border:1px dashed var(--line-2);border-radius:3px;padding:8px 14px;margin-top:8px}
+  details summary{cursor:pointer;font-size:13px;color:var(--blue);font-weight:500;outline:none}
+  details p{font-size:14px;color:var(--ink-2);margin:8px 0 2px}
+
+  .refs{margin:14px 0 0;padding:0;list-style:none;counter-reset:r}
+  .refs li{counter-increment:r;font-size:13.5px;line-height:1.85;color:var(--ink-2);
+    padding:7px 0 7px 30px;position:relative;border-bottom:1px dotted var(--line)}
+  .refs li::before{content:"[" counter(r) "]";position:absolute;left:0;top:7px;
+    font-family:Georgia,serif;color:var(--blue);font-size:13px}
+  .refs a{color:var(--blue-2);text-decoration:none;border-bottom:1px solid #cfe0ef;word-break:normal;overflow-wrap:break-word}
+  .refs a:hover{border-bottom-color:var(--blue)}
+
+  .footer{margin-top:56px;padding-top:18px;border-top:3px double var(--line-2);
+    font-size:12.5px;color:var(--muted);line-height:1.9}
+
+  /* ===== 响应式 ===== */
+  @media (max-width:700px){
+    body{font-size:16px;background-image:none}
+    .page{padding:0 16px 70px}
+    .nav{margin:0}
+    .nav-in{padding:8px 0;gap:10px}
+    .nav-brand{display:none}
+    .nav-links{font-size:11.5px;gap:0}
+    .nav-links a{padding:3px 5px}
+    h2{font-size:19px;margin-top:42px}
+    table{font-size:12px}
+    th,td{padding:6px 7px}
+    caption{font-size:12px}
+    .cm{grid-template-columns:64px 1fr 1fr}
+    .cm .cell{min-height:84px;padding:10px 8px}
+    .cm .k{font-size:16px}
+    .ctrl{grid-template-columns:64px 1fr 70px}
+    .readout{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .example{padding:14px 14px 10px}
+    .def,.think,.warn{padding:12px 14px}
+  }
+  @media print{
+    .nav,.exp,.seg{display:none}
+    body{background:#fff;font-size:11pt}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 导航 ===== -->
+<nav class="nav">
+  <div class="nav-in">
+    <div class="nav-brand">AI 读本 · 第 6 章</div>
+    <div class="nav-links">
+      <a href="#s1">1 打分</a>
+      <a href="#s2">2 四格</a>
+      <a href="#s3">3 比率</a>
+      <a href="#s4">4 ROC</a>
+      <a href="#s5">5 AUC</a>
+      <a href="#s6">6 不平衡</a>
+      <a href="#s7">7 AP</a>
+      <a href="#s8">8 mAP</a>
+      <a href="#s10">误解</a>
+      <a href="#s12">练习</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+
+<!-- ===== 封面 ===== -->
+<header class="cover" id="top">
+  <p class="bookline">高中生人工智能读本 · 第 6 章</p>
+  <h1>猜得准不<em>准</em>，<br>谁说了算？</h1>
+  <p class="subtitle">ROC 曲线、AUC 与 AP——给"会打分的模型"一把尺子</p>
+  <div class="meta">
+    <span>建议 2 课时</span>
+    <span>预备知识：比例 · 坐标系 · 概率初步</span>
+    <span>含可动手实验台</span>
+  </div>
+</header>
+
+<!-- ===== 导读 ===== -->
+<h2 id="s1"><span class="n">1</span>先看一张"打分表"</h2>
+
+<p class="lead">设想你所在的学校引进了一套"流感筛查系统"。你填三项信息——体温、是否咳嗽、近期是否接触过确诊同学——系统给每个人打一个 0 到 1 之间的分数，比如 0.83。分数超过某个线，校医就通知你去做核酸。</p>
+
+<p>这里藏着第一个、也是整章最关键的问题：<b>0.83 分到底是什么意思？</b></p>
+
+<p>它不是"你有 83% 的概率得流感"。多数模型的输出只是一个分数，用来<b>把人群从"最像病人"到"最不像病人"排成一队</b>。分数本身没有单位，也不保证可以当概率用（这一点我们第 10 节还会再说）。真正决定"谁被通知"的，是那条线——我们把它叫作<b>阈值</b>（threshold）。</p>
+
+<div class="think">
+  <p><span class="lab">想一想</span></p>
+  <p>同样一套系统，学校把阈值定在 0.9，和定在 0.4，会发生什么变化？哪一种更"好"？</p>
+  <details>
+    <summary>查看提示</summary>
+    <p>阈值高，被通知的人少，但真病人可能被漏掉；阈值低，几乎不漏人，但大量健康同学要白跑一趟。两种都不是"更好"，只是<b>代价的分配不同</b>：漏掉一个病人和多验一百次血，哪个更痛？这取决于场景，而不取决于模型。</p>
+  </details>
+</div>
+
+<p>于是评价一个模型，不能只问"它对不对"，而要问 <b>在每一个可能的阈值上，它各犯多少错</b>。把这句话画成图，就是本章的两位主角：<b>ROC 曲线</b>和 <b>PR 曲线</b>；把图变成一个数，就是 <b>AUC</b> 和 <b>AP</b>。</p>
+
+<h3><span class="t">本章学习目标</span></h3>
+<ol>
+  <li><b>知道</b>：为什么"准确率"在正类稀少时会给出误导性结论。</li>
+  <li><b>掌握</b>：用混淆矩阵的四格，手算命中率（TPR）、假警报率（FPR）、精确率（Precision）、召回率（Recall）。</li>
+  <li><b>理解</b>：ROC 曲线是怎么"扫"出来的；AUC 的两种含义——曲线下面积，以及"配对胜率"。</li>
+  <li><b>分析</b>：为什么数据不平衡时要看 PR 曲线与 AP；AP 的随机基线为什么不是 0.5。</li>
+  <li><b>了解</b>：多类别与目标检测里的 mAP 是怎么算的。</li>
+</ol>
+
+<!-- ===== 四格 ===== -->
+<h2 id="s2"><span class="n">2</span>四个格子：TP、FP、FN、TN</h2>
+
+<p>先选定一个阈值。假设线定在 0.60，那么每个人都会落进四个格子中的一格：模型说他"要报警"，还是"不用报警"；而他真实的情况，是"有病"还是"没病"。</p>
+
+<div class="cm" aria-label="混淆矩阵">
+  <div class="hd"><span></span></div>
+  <div class="hd"><span>模型：报警（≥ 阈值）</span></div>
+  <div class="hd"><span>模型：沉默（&lt; 阈值）</span></div>
+
+  <div class="rowlab"><span>真实</span><span>有病</span></div>
+  <div class="cell good"><span class="k">TP</span><span class="d"><span>命中。他是病人，也被报警了。</span><br><span>True Positive，真阳性</span></span></div>
+  <div class="cell bad"><span class="k">FN</span><span class="d"><span>漏诊。他是病人，却被放过去了。</span><br><span>False Negative，假阴性</span></span></div>
+
+  <div class="rowlab"><span>真实</span><span>健康</span></div>
+  <div class="cell bad"><span class="k">FP</span><span class="d"><span>误报。他健康，却虚惊一场。</span><br><span>False Positive，假阳性</span></span></div>
+  <div class="cell good"><span class="k">TN</span><span class="d"><span>正确放行。他健康，也没被叫去复查。</span><br><span>True Negative，真阴性</span></span></div>
+</div>
+
+<p>这张 2×2 的表叫<b>混淆矩阵</b>。四个格子之后会被反复用到，请记住它们的<b>分母归属</b>：</p>
+
+<table>
+  <caption><b>表 6-1</b>　四个格子的读法（"阳性"指"被判定为正类"，例如"有病"）</caption>
+  <thead>
+    <tr><th class="c" style="width:18%">符号</th><th style="width:30%">含义</th><th>生活里的叫法</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="c"><span>TP</span></td><td><span>真有病，也报警了</span></td><td><span>抓对了</span></td></tr>
+    <tr><td class="c"><span>FP</span></td><td><span>没病，却报警了</span></td><td><span>虚惊一场 / 误报</span></td></tr>
+    <tr><td class="c"><span>FN</span></td><td><span>有病，却没报警</span></td><td><span>漏掉了</span></td></tr>
+    <tr><td class="c"><span>TN</span></td><td><span>没病，也没报警</span></td><td><span>正确放行</span></td></tr>
+  </tbody>
+</table>
+
+<div class="warn">
+  <p><span class="lab">易错提醒</span></p>
+  <p>"阳性（Positive）"不等于"好事"。在医学语境里，阳性就是"检测出了目标"，常常是坏消息；"阴性"才是"没查出来"。所以 <b>FP 是误报，FN 是漏报</b>，别把两者调换。</p>
+</div>
+
+<h3><span class="t">为什么"准确率"不够用</span></h3>
+
+<p>最容易想到的指标是准确率：判断对的人数 ÷ 总人数。它在正类稀少时几乎必然虚高。全校 1000 人里只有 5 个病人，一个"见谁都说过关"的模型，准确率是 <b>99.5%</b>——而它一个病人都没发现。<b>准确率在这里测量的是"健康人占多大比例"，不是"模型有多能干"。</b></p>
+
+<p>要拆开来看，就得把"错"分成两种：漏掉的（FN）和虚报的（FP）。这正是下一节两个比率要做的事。</p>
+
+<!-- ===== 比率 ===== -->
+<h2 id="s3"><span class="n">3</span>两个比率：命中率与假警报率</h2>
+
+<div class="def">
+  <p><span class="tag">定义</span><span class="name">命中率（召回率）</span><span class="sym">TPR / Recall / Sensitivity</span></p>
+  <p>在所有<b>真正的病人</b>里，模型抓到了多大比例：</p>
+  <div class="fml left">
+    <span class="v">TPR</span> = <span class="frac"><span class="num"><span class="v">TP</span></span><span class="den"><span class="v">TP</span> + <span class="v">FN</span></span></span>
+    <span class="lbl">　分母 = 全部病人 = TP + FN</span>
+  </div>
+</div>
+
+<div class="def">
+  <p><span class="tag">定义</span><span class="name">假警报率</span><span class="sym">FPR / 误诊率</span></p>
+  <p>在所有<b>健康的人</b>里，模型误报了多大比例：</p>
+  <div class="fml left">
+    <span class="v">FPR</span> = <span class="frac"><span class="num"><span class="v">FP</span></span><span class="den"><span class="v">FP</span> + <span class="v">TN</span></span></span>
+    <span class="lbl">　分母 = 全部健康人 = FP + TN</span>
+  </div>
+</div>
+
+<div class="def">
+  <p><span class="tag">定义</span><span class="name">精确率</span><span class="sym">Precision / 查准率</span></p>
+  <p>在所有<b>被报警的人</b>里，真正有病的占多大比例：</p>
+  <div class="fml left">
+    <span class="v">Precision</span> = <span class="frac"><span class="num"><span class="v">TP</span></span><span class="den"><span class="v">TP</span> + <span class="v">FP</span></span></span>
+    <span class="lbl">　分母 = 全部被报警的人</span>
+  </div>
+</div>
+
+<p>请注意这三个分母的差别，这是全章的"机关"：</p>
+
+<ul>
+  <li><b>TPR</b> 的分母只有病人，<b>FPR</b> 的分母只有健康人——各算各的，谁也干扰不了谁。所以改变人群里病人的比例，这两个数<b>基本不变</b>。</li>
+  <li><b>Precision</b> 的分母横跨两类人（TP+FP）。健康人一多，FP 就多，分母被撑大，精确率会被"稀释"。</li>
+</ul>
+
+<div class="example">
+  <div class="ex"><b>例题 1</b><span>一次阈值下的四个数</span></div>
+  <p>某次筛查，100 名病人中模型报警了 90 人；900 名健康人中模型误报了 80 人。求 TPR、FPR、Precision。</p>
+  <p><b>解</b>：先把四格填好——<span class="v">TP</span> = 90，<span class="v">FN</span> = 100 − 90 = 10，<span class="v">FP</span> = 80，<span class="v">TN</span> = 900 − 80 = 820。</p>
+  <div class="fml left">
+    <span class="v">TPR</span> = 90/100 = <b>0.90</b>　　<span class="v">FPR</span> = 80/900 ≈ <b>0.089</b>　　<span class="v">Precision</span> = 90/(90+80) = 90/170 ≈ <b>0.53</b>
+  </div>
+  <p><b>答</b>：命中率 90%，假警报率约 8.9%，精确率约 53%。</p>
+  <p class="note">注意最后这个数：<b>每两个警报里就有一个是虚惊。</b> 命中率 90% 听起来很好，精确率 53% 听起来很糟——它们说的是同一件事的两个侧面。你更在意哪一个，取决于你更怕漏诊还是更怕折腾健康人。</p>
+</div>
+
+<p>把阈值往上调：报警的人少了，<b>TP 减少、FP 也减少</b>，于是 TPR 下降、FPR 也下降、Precision 往往上升。三个数一起动，单独报一个数就总会失真。如果我们把阈值从 1.0 一路调到 0.0，每一步都记下一对数，会得到什么？</p>
+
+<!-- ===== ROC ===== -->
+<h2 id="s4"><span class="n">4</span>把阈值扫一遍：ROC 曲线</h2>
+
+<p>把阈值从最高（谁都不报警）降到最低（谁都报警），每变一次阈值，就得到一组 (<span class="v">FPR</span>, <span class="v">TPR</span>)。以 FPR 为横轴、TPR 为纵轴，把这些点连起来，就得到 <b>ROC 曲线</b>（Receiver Operating Characteristic，受试者工作特征曲线）。</p>
+
+<p>曲线的两个端点很好理解：阈值高到没人报警时，一个病人都没抓到、也没冤枉任何人——点落在 <b>(0, 0)</b>；阈值低到人人报警时，所有病人都抓到了，但所有健康人也都被报警——点落在 <b>(1, 1)</b>。曲线从 (0,0) 爬到 (1,1)，中间每一段都在回答同一个问题：<b>为了多抓到 10% 的病人，我愿意多冤枉多少健康人？</b></p>
+
+<div class="fml">
+  <span class="lbl">左上角 = 理想</span>　(0, 1): 全部抓到，零误报　|　<span class="lbl">对角线</span> = 随机乱猜　|　<span class="lbl">右下</span> = 比乱猜还差
+</div>
+
+<p>曲线越往<b>左上角</b>鼓，说明同样的误报代价能换来更多命中，模型越好。如果曲线正好是那条对角线，说明模型的分数毫无排序信息——它的判断等同于抛硬币。</p>
+
+<div class="exp">
+  <div class="exp-head">
+    <h3>实验台：拖一拖阈值，看两个图一起动</h3>
+    <div class="seg">
+      <button id="btn-balanced" aria-pressed="true">均衡数据（正 10 / 负 10）</button>
+      <button id="btn-imbalanced" aria-pressed="false">不平衡数据（正 4 / 负 40）</button>
+    </div>
+  </div>
+
+  <div class="ctrl">
+    <label for="thr">阈值 t</label>
+    <input type="range" id="thr" min="0" max="1" step="0.01" value="0.60">
+    <div class="val" id="thrVal">0.60</div>
+  </div>
+
+  <div class="cm-mini">
+    <div style="background:var(--green-soft)"><span>TP 命中</span><span id="m-tp">8</span></div>
+    <div style="background:var(--orange-soft)"><span>FN 漏诊</span><span id="m-fn">2</span></div>
+    <div style="background:var(--orange-soft)"><span>FP 误报</span><span id="m-fp">5</span></div>
+    <div style="background:var(--green-soft)"><span>TN 放行</span><span id="m-tn">5</span></div>
+  </div>
+
+  <div class="plots">
+    <div class="plot">
+      <div class="plot-title"><b>ROC 空间</b><span class="big" id="aucTxt">0.70</span></div>
+      <canvas id="cv-roc"></canvas>
+      <div class="plot-title" style="margin-top:6px"><b>横轴 FPR ／ 纵轴 TPR</b><span style="font-size:12px;color:var(--muted)">阴影 = AUC</span></div>
+    </div>
+    <div class="plot">
+      <div class="plot-title"><b>PR 空间</b><span class="big" id="apTxt">0.755</span></div>
+      <canvas id="cv-pr"></canvas>
+      <div class="plot-title" style="margin-top:6px"><b>横轴 Recall ／ 纵轴 Precision</b><span style="font-size:12px;color:var(--muted)">阴影 = AP</span></div>
+    </div>
+  </div>
+
+  <div class="readout">
+    <div><span id="r-tpr">0.800</span>TPR = TP/(TP+FN)</div>
+    <div><span id="r-fpr">0.500</span>FPR = FP/(FP+TN)</div>
+    <div><span id="r-pre">0.615</span>Precision = TP/(TP+FP)</div>
+    <div><span id="r-rec">0.800</span>Recall = TP/(TP+FN)</div>
+  </div>
+  <p class="note">橙点是<b>当前阈值</b>下的位置。把滑块从右往左拖，橙点就会沿着曲线往左上角爬——注意它同时爬过两张图，但两张图的"形状"并不一样。</p>
+</div>
+
+<div class="note">历史小注：ROC 曲线最早不是为机器学习发明的。二战期间，雷达操作员要在噪声里判断"是不是敌机"，心理学家用"命中率–虚报率"来描述人的判断，这就是信号检测论。后来它被引入医学影像诊断，再被引入机器学习（Fawcett，2006）。所以这条曲线的名字里带着"受试者"——最初指的是做判断的人。</div>
+
+<!-- ===== AUC ===== -->
+<h2 id="s5"><span class="n">5</span>AUC：曲线下的面积，也是"配对胜率"</h2>
+
+<div class="def">
+  <p><span class="tag">定义</span><span class="name">AUC</span><span class="sym">Area Under the ROC Curve</span></p>
+  <p>ROC 曲线下方的面积。取值在 0.5（随机）到 1（完美）之间；它衡量的是模型<b>把正样本排在负样本前面的能力</b>，与阈值无关。</p>
+</div>
+
+<p>面积怎么算？高中里学过"分割求和"：把横轴切成很多小段，每段用一个小梯形去近似曲线的贡献，再把它们加起来。曲线是一级一级的台阶，所以这个近似是<b>精确</b>的，不是估算。</p>
+
+<p>但 AUC 有一个更漂亮、也更容易讲清楚的解释。看下面这个说法：</p>
+
+<div class="fml">
+  <span class="lbl">从病人里随机抽一个、从健康人里随机抽一个，模型的分数把病人排得更高的概率，就是 AUC。</span>
+</div>
+
+<p>为什么？因为 ROC 的每一个点都在比较"病人里有几成超过了这个线"与"健康人里有几成超过了这个线"，而面积恰好把这些比较<b>按所有可能的阈值平均了一遍</b>。这也解释了 AUC = 0.5 的含义：两个随机抽出来的人，谁排前面都一样，等于抛硬币。</p>
+
+<p>顺带一提：AUC 也可能掉到 0.5 以下，这说明模型的排序<b>方向反了</b>——它把健康人排在病人前面。把分数加个负号再算，就得到 1 − AUC。</p>
+
+<div class="example">
+  <div class="ex"><b>例题 2</b><span>用"配对"手算 AUC</span></div>
+  <p>8 名同学参加了筛查，分数与真实情况如下：</p>
+  <table>
+    <caption><b>表 6-2</b>　8 人的分数（P = 病人，N = 健康）</caption>
+    <thead><tr><th class="c">同学</th><th class="c">A</th><th class="c">B</th><th class="c">C</th><th class="c">D</th><th class="c">E</th><th class="c">F</th><th class="c">G</th><th class="c">H</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><span>分数</span></td><td class="c"><span>0.90</span></td><td class="c"><span>0.80</span></td><td class="c"><span>0.70</span></td><td class="c"><span>0.60</span></td><td class="c"><span>0.50</span></td><td class="c"><span>0.40</span></td><td class="c"><span>0.30</span></td><td class="c"><span>0.20</span></td></tr>
+      <tr><td class="c"><span>真实</span></td><td class="c"><span>P</span></td><td class="c"><span>N</span></td><td class="c"><span>P</span></td><td class="c"><span>P</span></td><td class="c"><span>N</span></td><td class="c"><span>P</span></td><td class="c"><span>N</span></td><td class="c"><span>N</span></td></tr>
+    </tbody>
+  </table>
+  <p><b>解</b>：病人 4 名、健康人 4 名，两两配对共有 4 × 4 = <b>16 对</b>。逐个数"病人分数更高"的对数：</p>
+  <ul>
+    <li>A（0.90）：胜过后面的全部 4 个健康人 → 4 对</li>
+    <li>C（0.70）：只输给 B（0.80）→ 3 对</li>
+    <li>D（0.60）：只输给 B（0.80），胜过 E（0.50）、G（0.30）、H（0.20）→ 3 对</li>
+    <li>F（0.40）：胜过 G（0.30）、H（0.20）→ 2 对</li>
+  </ul>
+  <p>合计 4 + 3 + 3 + 2 = <b>12 对</b>，所以</p>
+  <div class="fml"><span class="v">AUC</span> = 12 / 16 = <b>0.75</b></div>
+  <p><b>答</b>：AUC 为 0.75。第 9 节的实验台里，这套数据会显示同样的 0.75——你可以用它检验自己的计算。</p>
+</div>
+
+<h3><span class="t">怎么读一个 AUC 数值</span></h3>
+
+<p>经验上，0.5 相当于乱猜，0.6–0.7 是"有点用但别指望"，0.7–0.8 是"常见的中等水平"，0.8–0.9 是"相当好"，0.9 以上在真实任务里已经很罕见。<b>这些区间是经验说法，不是定理</b>：0.85 在简单的任务里可能很平庸，0.78 在极难的任务里可能已经是世界纪录。</p>
+
+<div class="warn">
+  <p><span class="lab">两个必须说清的边界</span></p>
+  <p><b>第一，AUC 与"代价"无关。</b> 它把所有阈值一视同仁地平均了。可现实里我们只会在某一个阈值上使用模型，而且漏诊和误报的代价往往不对等。有学者因此主张用能把代价写进去的指标替代 AUC（Hand，2009）。<b>第二，AUC 高不等于"分数可以当概率用"。</b> 一个排序很好但分数整体偏移的模型，AUC 可以很高，而它说的"0.83 分"依然不是 83% 的风险。这两件事要分开评价。</p>
+</div>
+
+<!-- ===== 不平衡 ===== -->
+<h2 id="s6"><span class="n">6</span>当正类很稀少：PR 曲线登场</h2>
+
+<p>AUC 对类别比例不敏感，这是它的优点，也是它的盲区。</p>
+
+<p>回到"1000 人里 5 个病人"的场景。现在有两套模型，AUC 分别是 0.80 和 0.75。看起来差别不大。但如果第一个模型为了抓到那 5 个病人，把 200 个健康人都报了警：</p>
+
+<div class="fml left">
+  <span class="v">Precision</span> = 5 / (5 + 200) ≈ <b>0.024</b>　　<span class="v">Recall</span> = 5 / 5 = <b>1.00</b>
+</div>
+
+<p>也就是说，<b>每一个真警报背后，站着四十个假警报。</b> 从 AUC 完全看不出这件事，因为 AUC 根本不关心"警报里有多少真货"，它只关心"病人和健康人谁排得更靠前"。</p>
+
+<p>要看见这件事，把横轴从 FPR 换成 <b>Recall（=TPR）</b>、纵轴换成 <b>Precision</b>，就得到 <b>PR 曲线</b>。两个指标的分母都直接和"被报警的人群"有关，所以正类稀少时，它会毫不留情地把问题暴露出来。</p>
+
+<div class="think">
+  <p><span class="lab">动手对比</span></p>
+  <p>回到第 4 节的实验台，点一下「不平衡数据」按钮。同一套"判分能力"，两个数字发生了什么？</p>
+  <p class="note">均衡数据：AUC ≈ 0.70，AP ≈ 0.755。不平衡数据：AUC ≈ 0.656，AP ≈ 0.372。排序能力只掉了一点点，AP 却掉了一半——因为正样本只有 4 个，随便几个误报就能把精确率压到很低。</p>
+</div>
+
+<p>两条曲线的关系不是"谁更准"，而是"谁把什么放大"。Davis 和 Goadrich（2006）证明了一件很有意思的事：<b>在同一个数据集上，一条曲线在 ROC 空间占优，当且仅当它在 PR 空间占优</b>——两条曲线其实蕴含同样多的信息。所以选择不是对错问题，而是<b>注意力问题</b>：你想看"排序质量"，还是想看"警报可信度"？Saito 和 Rehmsmeier（2015）系统比较后指出，数据越不平衡，PR 图越能把真正有差别的模型区分开，而 ROC 图上的差异会被"看起来还不错"掩盖。</p>
+
+<!-- ===== AP ===== -->
+<h2 id="s7"><span class="n">7</span>AP：PR 曲线下的"面积"，以及它的三个脾气</h2>
+
+<div class="def">
+  <p><span class="tag">定义</span><span class="name">AP（平均精确率）</span><span class="sym">Average Precision</span></p>
+  <p>PR 曲线下的面积。<b>做法不是拿梯形去近似</b>，而是沿着分数从高到低扫一遍：每当抓到一个新的正样本，就把"此刻的精确率"乘以"这一次召回率增加了多少"，再累加。它是"精确率按召回增量加权后的平均值"，因此得名。</p>
+</div>
+
+<div class="fml">
+  <span class="v">AP</span> = <span class="sum">∑</span><sub class="sn">n</sub> (<span class="v">R</span><sub>n</sub> − <span class="v">R</span><sub>n−1</sub>) · <span class="v">P</span><sub>n</sub>
+  <br><span class="lbl">每次召回增加一点点，就把当时的高精确率记下来，最后取加权平均</span>
+</div>
+
+<p>为什么不用梯形？因为相邻两个点之间，PR 曲线的真实走向并不是一条直线，直接连直线会把面积算大。用"台阶"的方式，才对应"我只在最靠前的若干个结果里报警"这一真实用法。</p>
+
+<div class="example">
+  <div class="ex"><b>例题 3</b><span>用表 6-2 的 8 个人手算 AP</span></div>
+  <p>按分数从高到低排好，逐个数 TP 与 FP，只在这一步抓到了病人（召回率上升）时才记录：</p>
+  <table>
+    <caption><b>表 6-3</b>　沿分数从高到低扫描，累计 TP / FP，并算出精确率</caption>
+    <thead><tr><th class="c">顺序</th><th class="c">分数</th><th class="c">真实</th><th class="c">累计 TP</th><th class="c">累计 FP</th><th class="c">Precision</th><th class="c">Recall</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><span>1</span></td><td class="c"><span>0.90</span></td><td class="c"><span>P</span></td><td class="c"><span>1</span></td><td class="c"><span>0</span></td><td class="c"><span>1.000</span></td><td class="c"><span>0.25</span></td></tr>
+      <tr><td class="c"><span>2</span></td><td class="c"><span>0.80</span></td><td class="c"><span>N</span></td><td class="c"><span>1</span></td><td class="c"><span>1</span></td><td class="c"><span>0.500</span></td><td class="c"><span>0.25</span></td></tr>
+      <tr><td class="c"><span>3</span></td><td class="c"><span>0.70</span></td><td class="c"><span>P</span></td><td class="c"><span>2</span></td><td class="c"><span>1</span></td><td class="c"><span>0.667</span></td><td class="c"><span>0.50</span></td></tr>
+      <tr><td class="c"><span>4</span></td><td class="c"><span>0.60</span></td><td class="c"><span>P</span></td><td class="c"><span>3</span></td><td class="c"><span>1</span></td><td class="c"><span>0.750</span></td><td class="c"><span>0.75</span></td></tr>
+      <tr><td class="c"><span>5</span></td><td class="c"><span>0.50</span></td><td class="c"><span>N</span></td><td class="c"><span>3</span></td><td class="c"><span>2</span></td><td class="c"><span>0.600</span></td><td class="c"><span>0.75</span></td></tr>
+      <tr><td class="c"><span>6</span></td><td class="c"><span>0.40</span></td><td class="c"><span>P</span></td><td class="c"><span>4</span></td><td class="c"><span>2</span></td><td class="c"><span>0.667</span></td><td class="c"><span>1.00</span></td></tr>
+    </tbody>
+  </table>
+  <p>召回率一共涨了四次，每次涨 0.25。把这四个"当时的精确率"乘上 0.25 再相加：</p>
+  <div class="fml">
+    <span class="v">AP</span> = 0.25×1.000 + 0.25×0.667 + 0.25×0.750 + 0.25×0.667 = <b>0.771</b>
+  </div>
+  <p><b>答</b>：AP ≈ 0.771。对照例题 2：同一套数据，AUC 是 0.75，AP 是 0.771。<b>两者接近，是因为这份数据正好均衡（4 个正、4 个负）。</b> 一旦正类变少，它们就会分道扬镳。</p>
+</div>
+
+<h3><span class="t">AP 的三个"脾气"</span></h3>
+
+<p><b>脾气一：随机基线不是 0.5，而是正样本占比。</b> 一个乱猜的模型，其 PR 曲线是一条水平线，高度 = 正样本在全体中的比例。4 个正样本、40 个负样本，基线就是 4/44 ≈ <b>0.091</b>。所以看到一个 AP = 0.37 不要急着说"很低"——它可能是基线的 4 倍。同理，<b>AP 与 AUC 不能比大小</b>：它们的分母尺子根本不同。</p>
+
+<p><b>脾气二：数值依赖"怎么插值"。</b> 早期 PASCAL VOC 用 11 个召回点上的最大精确率做平均，后来改成在所有点上算（Everingham 等，2010）；不同库、不同年份的实现会给出略有差异的 AP。读论文时如果只看数字不看协议，很容易比错对象。</p>
+
+<p><b>脾气三：它盯着排行榜的顶端。</b> 面积的大部分由最前面几个结果决定——这正是检索、推荐、检测真正关心的位置：用户只看第一页，医生只看最可疑的几张片子。</p>
+
+<p class="note">进阶提示：在极端不平衡时，PR 空间里存在一块"数学上不可达"的区域——受类别比例限制，某些 (Recall, Precision) 组合根本无法取到。Boyd 等（2012，2013）讨论了这一现象，并给出了 AP 的点估计与置信区间做法。所以 AP 的理论上限并不总是 1。</p>
+
+<!-- ===== mAP ===== -->
+<h2 id="s8"><span class="n">8</span>从 AP 到 mAP：多类别与目标检测</h2>
+
+<p>现实任务往往不止一个类别，也不止"整张图是不是猫"这么简单。</p>
+
+<h3><span class="t">多类别：每个类一条曲线</span></h3>
+
+<p>10 个类别就有 10 条 PR 曲线、10 个 AP。把它们取平均，就得到 <b>mAP</b>（mean Average Precision）。这也解释了为什么 mAP 常被写成"平均的平均"：先按类算，再跨类平均。</p>
+
+<h3><span class="t">目标检测：多了一道"IoU 阈值"</span></h3>
+
+<p>检测模型输出的不是"这张图有猫"，而是一堆<b>框</b>，每个框带一个分数。要判断一个框"算不算命中"，得先看它和真实框重合多少：</p>
+
+<div class="fml">
+  <span class="v">IoU</span> = <span class="frac"><span class="num">两个框的交集面积</span><span class="den">两个框的并集面积</span></span>
+  <span class="lbl">　交并比，越接近 1 越贴合</span>
+</div>
+
+<p>IoU 超过某个阈值（比如 0.5），这个框才算 TP，否则算 FP。于是检测任务多了一层阈值：<b>分数阈值决定"报不报"，IoU 阈值决定"报得准不准"</b>。常见的报告方式是：</p>
+
+<table>
+  <caption><b>表 6-4</b>　检测任务中常见的几个 AP 变体（数值不可跨协议直接比较）</caption>
+  <thead><tr><th style="width:26%">写法</th><th>含义</th></tr></thead>
+  <tbody>
+    <tr><td><span>AP<sub>50</sub></span></td><td><span>IoU 阈值取 0.5 时的 AP</span></td></tr>
+    <tr><td><span>AP<sub>75</sub></span></td><td><span>IoU 阈值取 0.75，要求框贴合得更紧</span></td></tr>
+    <tr><td><span>AP@[.5:.95]</span></td><td><span>IoU 从 0.50 到 0.95 每隔 0.05 取一次，算 10 个 AP 再平均（COCO 的默认口径）</span></td></tr>
+    <tr><td><span>mAP</span></td><td><span>再把各个类别的结果平均一次</span></td></tr>
+  </tbody>
+</table>
+
+<p>看到了吗？同一个模型，"COCO 上 AP 37"和"VOC 上 AP 70"完全不是一回事——后者只要 IoU 0.5，前者还要求把 10 档 IoU 一起平均。Lin 等（2014）在设计 COCO 时特意采用这种更严格的口径，因为 IoU 0.5 的标准会奖励"大致框对"的模型。<b>所以看到 mAP，第一件事是问：它的协议是什么？</b></p>
+
+<!-- ===== 选择 ===== -->
+<h2 id="s9"><span class="n">9</span>该用哪一个？一张决策表</h2>
+
+<p>没有"最好的指标"，只有"和你关心的错误最匹配的指标"。下面这张表可以作为起点。</p>
+
+<table>
+  <caption><b>表 6-5</b>　按场景选择指标：关键看"正类多不多"和"两类错误的代价对不对等"</caption>
+  <thead><tr><th style="width:24%">场景</th><th style="width:30%">优先看</th><th>理由</th></tr></thead>
+  <tbody>
+    <tr><td><span>体检筛查（正类极少）</span></td><td><span>PR 曲线 + 固定高召回下的精确率</span></td><td><span>误报的绝对数量会淹没 AUC 的乐观</span></td></tr>
+    <tr><td><span>垃圾邮件过滤</span></td><td><span>AUC 作参考，再定阈值看 F1</span></td><td><span>正类比例不算极端，误杀代价中等</span></td></tr>
+    <tr><td><span>地震 / 火灾预警</span></td><td><span>固定 FPR 下的 TPR</span></td><td><span>宁可误报，不可漏报；要控制的是"每天假警报几次"</span></td></tr>
+    <tr><td><span>罕见事件（极少数正类）</span></td><td><span>AP（AUPRC）</span></td><td><span>基线随正类比例下降，仍能分辨模型优劣</span></td></tr>
+    <tr><td><span>目标检测</span></td><td><span>mAP（并注明 IoU 协议）</span></td><td><span>需要同时评价"找没找到"和"框得准不准"</span></td></tr>
+    <tr><td><span>只看排序、类别均衡</span></td><td><span>AUC</span></td><td><span>与阈值无关，跨数据集比较相对稳定</span></td></tr>
+  </tbody>
+</table>
+
+<!-- ===== 误解 ===== -->
+<h2 id="s10"><span class="n">10</span>八个常见误解</h2>
+
+<ol>
+  <li><b>AUC = 0.5 说明模型"完全坏了"。</b> 它只说明模型没有<b>排序</b>信息。但分数仍可能是有意义的（比如校准过的概率），只是区分不了人。反过来，AUC 0.9 也不代表分数能当概率读。</li>
+  <li><b>模型的输出分数就是概率。</b> 大多数情况下不是。SVM 的间隔、神经网络的 softmax 输出、相似度得分，都只是"相对高低"。要当概率用，需要额外的校准步骤。</li>
+  <li><b>AP 和 AUC 可以比大小。</b> 不能。随机基线一个 0.5、一个等于正类占比；横轴也完全不同。</li>
+  <li><b>"AP 就是 PR 曲线下的面积"。</b> 在阶梯插值下成立；换成梯形或 11 点插值，数值会变。说这句话时最好补一句"按某某协议"。</li>
+  <li><b>mAP 可以跨数据集比较。</b> 不能。VOC、COCO、自有数据集的协议不同，70 和 37 可能属于两套尺子。</li>
+  <li><b>准确率高就说明模型好。</b> 正类 0.5% 时，全猜负类能拿 99.5%。</li>
+  <li><b>F1、准确率是"客观"的。</b> 它们都依赖一个已选定的阈值，而阈值是人按代价定的。换一个阈值，数字就变。</li>
+  <li><b>AUC 差 0.02 就一定说明模型 A 更好。</b> 测试集上的差异可能是抽样噪声。样本少时，差异要配置信区间看。</li>
+</ol>
+
+<!-- ===== 小结 ===== -->
+<h2 id="s11"><span class="n">11</span>本章小结</h2>
+
+<p>整章其实只有一条主线：<b>模型给的是分数，人才选阈值；评价指标就是把"在某阈值下犯的两类错误"重新组织成一张图。</b></p>
+
+<svg viewBox="0 0 760 330" width="100%" height="auto" role="img" aria-label="本章概念结构图">
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 z" fill="#8d8677"/>
+    </marker>
+  </defs>
+  <!-- 第一层 -->
+  <rect x="18" y="24" width="138" height="46" rx="3" fill="#fff" stroke="#cfc6b4"/>
+  <text x="87" y="52" text-anchor="middle" font-size="13" fill="#20242b">模型：给每人打分</text>
+
+  <rect x="192" y="24" width="118" height="46" rx="3" fill="#eaf2f9" stroke="#9fc2dd"/>
+  <text x="251" y="52" text-anchor="middle" font-size="13" fill="#1c5b8c">人选一个阈值</text>
+
+  <rect x="346" y="24" width="150" height="46" rx="3" fill="#fff" stroke="#cfc6b4"/>
+  <text x="421" y="52" text-anchor="middle" font-size="13" fill="#20242b">混淆矩阵：TP/FP/FN/TN</text>
+
+  <line x1="156" y1="47" x2="188" y2="47" stroke="#8d8677" marker-end="url(#ar)"/>
+  <line x1="310" y1="47" x2="342" y2="47" stroke="#8d8677" marker-end="url(#ar)"/>
+
+  <!-- 分叉 -->
+  <line x1="421" y1="70" x2="421" y2="96" stroke="#8d8677"/>
+  <line x1="200" y1="96" x2="640" y2="96" stroke="#8d8677"/>
+  <line x1="200" y1="96" x2="200" y2="118" stroke="#8d8677" marker-end="url(#ar)"/>
+  <line x1="640" y1="96" x2="640" y2="118" stroke="#8d8677" marker-end="url(#ar)"/>
+
+  <!-- 左支 -->
+  <rect x="96" y="118" width="208" height="78" rx="3" fill="#fff" stroke="#cfc6b4"/>
+  <text x="200" y="142" text-anchor="middle" font-size="12.5" fill="#4a5260">TPR = TP/(TP+FN)</text>
+  <text x="200" y="162" text-anchor="middle" font-size="12.5" fill="#4a5260">FPR = FP/(FP+TN)</text>
+  <text x="200" y="184" text-anchor="middle" font-size="11.5" fill="#7a8290">各算各的，不怕类别比例</text>
+
+  <rect x="126" y="222" width="148" height="42" rx="3" fill="#fff" stroke="#cfc6b4"/>
+  <text x="200" y="248" text-anchor="middle" font-size="13" fill="#20242b">ROC 曲线</text>
+
+  <rect x="126" y="288" width="148" height="42" rx="3" fill="#e9f3ed" stroke="#9ec9b3"/>
+  <text x="200" y="314" text-anchor="middle" font-size="13" fill="#2c6a4f">AUC（配对胜率）</text>
+
+  <line x1="200" y1="196" x2="200" y2="218" stroke="#8d8677" marker-end="url(#ar)"/>
+  <line x1="200" y1="264" x2="200" y2="284" stroke="#8d8677" marker-end="url(#ar)"/>
+
+  <!-- 右支 -->
+  <rect x="530" y="118" width="212" height="78" rx="3" fill="#fff" stroke="#cfc6b4"/>
+  <text x="636" y="142" text-anchor="middle" font-size="12.5" fill="#4a5260">Precision = TP/(TP+FP)</text>
+  <text x="636" y="162" text-anchor="middle" font-size="12.5" fill="#4a5260">Recall = TP/(TP+FN)</text>
+  <text x="636" y="184" text-anchor="middle" font-size="11.5" fill="#7a8290">分母跨两类，会被比例稀释</text>
+
+  <rect x="562" y="222" width="148" height="42" rx="3" fill="#fff" stroke="#cfc6b4"/>
+  <text x="636" y="248" text-anchor="middle" font-size="13" fill="#20242b">PR 曲线</text>
+
+  <rect x="562" y="288" width="148" height="42" rx="3" fill="#fbeee2" stroke="#e6bfa0"/>
+  <text x="636" y="314" text-anchor="middle" font-size="13" fill="#bd5f27">AP → mAP</text>
+
+  <line x1="636" y1="196" x2="636" y2="218" stroke="#8d8677" marker-end="url(#ar)"/>
+  <line x1="636" y1="264" x2="636" y2="284" stroke="#8d8677" marker-end="url(#ar)"/>
+
+  <!-- 中间提示 -->
+  <text x="421" y="140" text-anchor="middle" font-size="11.5" fill="#7a8290">正类稀少？</text>
+  <text x="421" y="160" text-anchor="middle" font-size="11.5" fill="#7a8290">↑ 看右支</text>
+  <text x="421" y="192" text-anchor="middle" font-size="11.5" fill="#7a8290">代价不对等？</text>
+  <text x="421" y="212" text-anchor="middle" font-size="11.5" fill="#7a8290">→ 回到阈值选</text>
+</svg>
+
+<table>
+  <caption><b>表 6-6</b>　本章四个核心量：一句话、一个取值范围、一句提醒</caption>
+  <thead><tr><th style="width:15%">量</th><th style="width:34%">一句话</th><th style="width:20%">范围</th><th>提醒</th></tr></thead>
+  <tbody>
+    <tr><td><span>TPR / Recall</span></td><td><span>病人里抓到了几成</span></td><td><span>0 – 1</span></td><td><span>只关心"漏没漏"</span></td></tr>
+    <tr><td><span>FPR</span></td><td><span>健康人里冤枉了几成</span></td><td><span>0 – 1</span></td><td><span>只关心"烦不烦"</span></td></tr>
+    <tr><td><span>AUC</span></td><td><span>随机一正一负，正样本排前面的概率</span></td><td><span>0.5 – 1（正常使用）</span></td><td><span>与阈值、与代价无关</span></td></tr>
+    <tr><td><span>AP</span></td><td><span>精确率按召回增量加权平均</span></td><td><span>基线 – 1，基线=正类占比</span></td><td><span>看顶端，怕比例，依赖协议</span></td></tr>
+  </tbody>
+</table>
+
+<!-- ===== 练习 ===== -->
+<h2 id="s12"><span class="n">12</span>练习</h2>
+
+<div class="q">
+  <p><span class="qn">1</span>某测试集 20 人，其中病人 8 人、健康人 12 人。阈值 t 下，8 个病人中有 6 人被报警，12 个健康人中有 3 人被误报。求四格、TPR、FPR、Precision。</p>
+  <details><summary>查看答案</summary>
+    <p>TP=6，FN=2，FP=3，TN=9。TPR = 6/8 = 0.75；FPR = 3/12 = 0.25；Precision = 6/9 ≈ 0.667。</p>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="qn">2</span>有同学说："AUC = 0.5，说明这个模型什么都没学到，可以直接扔掉。"这句话对吗？</p>
+  <details><summary>查看答案</summary>
+    <p>不准确。AUC = 0.5 只说明模型<b>没有排序能力</b>——一正一负随机抽取，谁排前面各占一半。但分数仍可能是校准良好的概率（比如"人群患病率 3%"，它给每个人都输出 0.03），这种输出在"估风险"时依然有用，只是分不出谁更危险。要下结论，得看任务需要的是排序还是概率。</p>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="qn">3</span>某数据集共 200 个样本，其中正类 20 个。一个只会乱猜的模型，它的 AP 大约是多少？AUC 呢？</p>
+  <details><summary>查看答案</summary>
+    <p>AP ≈ 20/200 = 0.10（随机基线等于正类占比）；AUC ≈ 0.50（与比例无关）。这就是为什么两个数不能直接比大小。</p>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="qn">4</span>用第 5 节表 6-2 的数据，自己走一遍：如果把阈值定在 0.65，TP、FP、FN、TN 各是多少？此时 Recall 与 Precision 是多少？</p>
+  <details><summary>查看答案</summary>
+    <p>分数 ≥ 0.65 的是 0.90(P)、0.80(N)、0.70(P)：TP=2，FP=1；其余 0.60(P)、0.50(N)、0.40(P)、0.30(N)、0.20(N) 为 FN=2、TN=3。Recall = 2/4 = 0.50，Precision = 2/3 ≈ 0.667。</p>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="qn">5</span>为"宿舍楼火灾报警器"设计评价方案：你会优先看哪个指标？为什么不是 AUC？</p>
+  <details><summary>查看答案</summary>
+    <p>优先看"固定假警报率下的命中率"，或者干脆直接报告"每月平均误报几次、漏报几次"。理由：火灾极罕见（正类占比极低），AUC 会把大量"平静的夜晚"和少量"真实火情"平均在一起，看起来很好；而现实中真正折磨人的是"一周误报五次"这种绝对频率，以及"一次都没报"的灾难性漏报。这里两类错误代价极端不对等，必须落到具体阈值和具体频率上谈。</p>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="qn">6</span>挑战题：已知某数据集正类 P 个、负类 N 个，且所有分数互不相同。请说明为什么"数配对数"得到的 AUC 与"梯形求面积"得到的 AUC 一定相等。</p>
+  <details><summary>查看提示</summary>
+    <p>提示：ROC 曲线的每一段"竖直上升"都对应一个正样本被纳入，每一段"水平右移"对应一个负样本被纳入。面积可以按"被纳入的正样本在横轴上贡献了多宽"重新分组，每一对 (正, 负) 恰好贡献 1/P·N 的面积——当正样本排在负样本之前时贡献为正，之后贡献为 0。把 P·N 对全部加起来，正是"配对胜率"。</p>
+  </details>
+</div>
+
+<!-- ===== 文献 ===== -->
+<h2 id="s13"><span class="n">13</span>延伸阅读与文献</h2>
+
+<p class="note">本章的概念、公式与数值口径，主要依据下列文献。正文中的每一处引用都可在此找到原文链接；示例数据为教学用虚构数据，其指标数值由页面内的脚本实时计算。</p>
+
+<ol class="refs">
+  <li>Fawcett, T. (2006). An introduction to ROC analysis. <i>Pattern Recognition Letters</i>, 27(8), 861–874. <a href="https://people.inf.elte.hu/kiss/12dwhdm/roc.pdf" target="_blank" rel="noopener">原文 PDF</a></li>
+  <li>Bradley, A. P. (1997). The use of the area under the ROC curve in the evaluation of machine learning algorithms. <i>Pattern Recognition</i>, 30(7), 1145–1159. <a href="https://cse.hkust.edu.hk/nevinZhangGroup/readings/yi/Bradley_PR97.pdf" target="_blank" rel="noopener">原文 PDF</a></li>
+  <li>Davis, J., &amp; Goadrich, M. (2006). The relationship between precision-recall and ROC curves. <i>Proceedings of ICML 2006</i>, 233–240. <a href="https://dl.acm.org/doi/pdf/10.1145/1143844.1143874" target="_blank" rel="noopener">ACM 原文</a></li>
+  <li>Saito, T., &amp; Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. <i>PLoS ONE</i>, 10(3), e0118432. <a href="http://europepmc.org/articles/PMC4349800/pdf/pone.0118432.pdf" target="_blank" rel="noopener">开放获取全文</a></li>
+  <li>Boyd, K., Eng, K. H., &amp; Page, C. D. (2013). Area under the precision-recall curve: point estimates and confidence intervals. <i>ECML PKDD 2013</i>, LNCS 8190, 451–466. <a href="https://link.springer.com/content/pdf/10.1007/978-3-642-40994-3_29.pdf" target="_blank" rel="noopener">Springer 原文</a></li>
+  <li>Everingham, M., Van Gool, L., Williams, C. K. I., Winn, J., &amp; Zisserman, A. (2010). The PASCAL Visual Object Classes (VOC) Challenge. <i>International Journal of Computer Vision</i>, 88(2), 303–338. <a href="https://www.robots.ox.ac.uk/~vgg/publications/2010/Everingham10/everingham10.pdf" target="_blank" rel="noopener">官方 PDF</a></li>
+  <li>Lin, T.-Y., Maire, M., Belongie, S., Hays, J., Perona, P., Ramanan, D., Dollár, P., &amp; Zitnick, C. L. (2014). Microsoft COCO: common objects in context. <i>ECCV 2014</i>, LNCS 8693, 740–755. <a href="https://link.springer.com/content/pdf/10.1007/978-3-319-10602-1_48.pdf" target="_blank" rel="noopener">Springer 原文</a></li>
+  <li>Hand, D. J. (2009). Measuring classifier performance: a coherent alternative to the area under the ROC curve. <i>Machine Learning</i>, 77(1), 103–123. <a href="https://link.springer.com/content/pdf/10.1007/s10994-009-5119-5.pdf" target="_blank" rel="noopener">Springer 原文</a></li>
+</ol>
+
+<div class="footer">
+  <p><b>使用说明</b>：本读本为教学材料，示例数据与"某校筛查系统"情境均为讲解概念而设，不是真实案例。页面内的实验台用原生 JavaScript 实时计算 ROC、AUC、PR 与 AP，其算法与正文第 5、7 节一致（AUC 用梯形法，AP 用召回增量加权），因此页面显示的数字与正文手算结果可以互相校验。</p>
+  <p>上一章：<i>训练集、验证集与"背题"的陷阱</i>　·　下一章：<i>从混淆矩阵到类别不平衡的三种补救</i></p>
+</div>
+
+</div><!-- /page -->
+
+<script>
+(function () {
+  "use strict";
+
+  // ===== 数据：均衡（正 10 / 负 10） =====
+  var BAL = [
+    [0.98, 1], [0.94, 1], [0.90, 1], [0.86, 1], [0.81, 1],
+    [0.75, 1], [0.68, 1], [0.60, 1], [0.50, 1], [0.38, 1],
+    [0.88, 0], [0.83, 0], [0.78, 0], [0.72, 0], [0.65, 0],
+    [0.58, 0], [0.52, 0], [0.45, 0], [0.34, 0], [0.20, 0]
+  ];
+
+  // ===== 数据：不平衡（正 4 / 负 40） =====
+  var IMB = [
+    [0.97, 1], [0.82, 1], [0.66, 1], [0.41, 1]
+  ];
+  [0.93, 0.91, 0.89, 0.87, 0.85, 0.84, 0.83, 0.81, 0.80, 0.78,
+   0.76, 0.74, 0.73, 0.71, 0.70, 0.68, 0.67, 0.65, 0.63, 0.61,
+   0.60, 0.58, 0.57, 0.55, 0.54, 0.52, 0.50, 0.48, 0.46, 0.44,
+   0.42, 0.40, 0.37, 0.34, 0.31, 0.28, 0.24, 0.20, 0.16, 0.10].forEach(function (v) {
+    IMB.push([v, 0]);
+  });
+
+  var state = { key: "BAL", t: 0.60 };
+
+  function dataset() { return state.key === "BAL" ? BAL : IMB; }
+  function totals(items) {
+    var P = 0, N = 0;
+    items.forEach(function (it) { if (it[1] === 1) P++; else N++; });
+    return { P: P, N: N };
+  }
+
+  // 某阈值下的四格
+  function confuse(items, t) {
+    var tp = 0, fp = 0, fn = 0, tn = 0;
+    items.forEach(function (it) {
+      var hit = it[0] >= t;
+      if (it[1] === 1) { hit ? tp++ : fn++; }
+      else { hit ? fp++ : tn++; }
+    });
+    return { tp: tp, fp: fp, fn: fn, tn: tn };
+  }
+
+  // 全阈值扫描：ROC 点、PR 点、AUC、AP
+  function curves(items) {
+    var sorted = items.slice().sort(function (a, b) { return b[0] - a[0]; });
+    var P = totals(items).P, N = totals(items).N;
+    var tp = 0, fp = 0, roc = [[0, 0]], pr = [], ap = 0, prevR = 0;
+
+    sorted.forEach(function (it) {
+      if (it[1] === 1) tp++; else fp++;
+      if (tp > 0) {
+        var r = tp / P, p = tp / (tp + fp);
+        roc.push([fp / N, r]);
+        pr.push([r, p]);
+        if (r > prevR) { ap += (r - prevR) * p; prevR = r; }
+      } else {
+        roc.push([fp / N, 0]);
+      }
+    });
+
+    var auc = 0;
+    for (var i = 1; i < roc.length; i++) {
+      auc += (roc[i][0] - roc[i - 1][0]) * (roc[i][1] + roc[i - 1][1]) / 2;
+    }
+    return { roc: roc, pr: pr, auc: auc, ap: ap, P: P, N: N, base: P / (P + N) };
+  }
+
+  // ===== 画布工具 =====
+  function fit(cv) {
+    var dpr = window.devicePixelRatio || 1;
+    var w = cv.clientWidth, h = cv.clientHeight;
+    cv.width = Math.round(w * dpr);
+    cv.height = Math.round(h * dpr);
+    var ctx = cv.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+
+  function pad(w, h) {
+    return { l: 44, r: 16, t: 16, b: 34, iw: w - 60, ih: h - 50 };
+  }
+
+  function draw(cv, pts, opts) {
+    var o = fit(cv), ctx = o.ctx, w = o.w, h = o.h, p = pad(w, h);
+    ctx.clearRect(0, 0, w, h);
+
+    function X(x) { return p.l + x * p.iw; }
+    function Y(y) { return p.t + p.ih - y * p.ih; }
+
+    // 网格
+    ctx.strokeStyle = "#eae4d7";
+    ctx.lineWidth = 1;
+    for (var k = 0; k <= 5; k++) {
+      var g = k / 5;
+      ctx.beginPath(); ctx.moveTo(X(g), Y(0)); ctx.lineTo(X(g), Y(1)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(X(0), Y(g)); ctx.lineTo(X(1), Y(g)); ctx.stroke();
+    }
+
+    // 轴
+    ctx.strokeStyle = "#b3aa98";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(1), Y(0)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(0), Y(1)); ctx.stroke();
+
+    // 刻度文字
+    ctx.fillStyle = "#8b8375";
+    ctx.font = '10px "Noto Sans SC", sans-serif';
+    ctx.textAlign = "center";
+    ["0", "0.2", "0.4", "0.6", "0.8", "1.0"].forEach(function (lab, i) {
+      ctx.fillText(lab, X(i / 5), Y(0) + 14);
+    });
+    ctx.textAlign = "right";
+    ["0", "0.2", "0.4", "0.6", "0.8", "1.0"].forEach(function (lab, i) {
+      ctx.fillText(lab, X(0) - 8, Y(i / 5) + 3);
+    });
+
+    // 对角线 / 基线
+    if (opts.diag) {
+      ctx.save();
+      ctx.strokeStyle = "#b8b0a0";
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(1), Y(1)); ctx.stroke();
+      ctx.restore();
+    }
+    if (opts.base !== undefined && opts.base !== null) {
+      ctx.save();
+      ctx.strokeStyle = "#bd5f27";
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.moveTo(X(0), Y(opts.base)); ctx.lineTo(X(1), Y(opts.base)); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = "#bd5f27";
+      ctx.font = '10px "Noto Sans SC", sans-serif';
+      ctx.textAlign = "left";
+      ctx.fillText("随机基线", X(0) + 4, Y(opts.base) - 5);
+    }
+
+    // 面积
+    ctx.fillStyle = opts.fill;
+    ctx.beginPath();
+    ctx.moveTo(X(pts[0][0]), Y(pts[0][1]));
+    for (var i2 = 1; i2 < pts.length; i2++) ctx.lineTo(X(pts[i2][0]), Y(pts[i2][1]));
+    ctx.lineTo(X(pts[pts.length - 1][0]), Y(0));
+    ctx.lineTo(X(pts[0][0]), Y(0));
+    ctx.closePath();
+    ctx.fill();
+
+    // 曲线
+    ctx.strokeStyle = opts.stroke;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(X(pts[0][0]), Y(pts[0][1]));
+    for (var i3 = 1; i3 < pts.length; i3++) ctx.lineTo(X(pts[i3][0]), Y(pts[i3][1]));
+    ctx.stroke();
+
+    // 当前点
+    if (opts.point) {
+      var px = X(opts.point[0]), py = Y(opts.point[1]);
+      ctx.strokeStyle = "rgba(189,95,39,.55)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(px, Y(0)); ctx.lineTo(px, py); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(X(0), py); ctx.lineTo(px, py); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#bd5f27";
+      ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    // 轴名
+    ctx.fillStyle = "#5b6472";
+    ctx.font = '11.5px "Noto Sans SC", sans-serif';
+    ctx.textAlign = "center";
+    ctx.fillText(opts.xlab, X(0.5), h - 4);
+    ctx.save();
+    ctx.translate(12, Y(0.5));
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillText(opts.ylab, 0, 0);
+    ctx.restore();
+  }
+
+  // ===== 渲染 =====
+  var el = {
+    thr: document.getElementById("thr"),
+    thrVal: document.getElementById("thrVal"),
+    tp: document.getElementById("m-tp"), fp: document.getElementById("m-fp"),
+    fn: document.getElementById("m-fn"), tn: document.getElementById("m-tn"),
+    auc: document.getElementById("aucTxt"), ap: document.getElementById("apTxt"),
+    tpr: document.getElementById("r-tpr"), fpr: document.getElementById("r-fpr"),
+    pre: document.getElementById("r-pre"), rec: document.getElementById("r-rec")
+  };
+
+  var cvs = { roc: document.getElementById("cv-roc"), pr: document.getElementById("cv-pr") };
+  var cB = document.getElementById("btn-balanced");
+  var cI = document.getElementById("btn-imbalanced");
+
+  function fmt(x) { return (Math.round(x * 1000) / 1000).toFixed(3); }
+
+  function render() {
+    var items = dataset(), tot = totals(items), c = confuse(items, state.t);
+    var k = curves(items);
+
+    el.thrVal.textContent = state.t.toFixed(2);
+    el.tp.textContent = c.tp; el.fp.textContent = c.fp;
+    el.fn.textContent = c.fn; el.tn.textContent = c.tn;
+
+    var tpr = c.tp / tot.P;
+    var fpr = c.fp / tot.N;
+    el.tpr.textContent = fmt(tpr);
+    el.fpr.textContent = fmt(fpr);
+    el.pre.textContent = (c.tp + c.fp) === 0 ? "—（无人被报警）" : fmt(c.tp / (c.tp + c.fp));
+    el.rec.textContent = fmt(tpr);
+
+    el.auc.textContent = fmt(k.auc);
+    el.ap.textContent = fmt(k.ap) + (state.key === "IMB" ? "（基线 " + fmt(k.base) + "）" : "");
+
+    draw(cvs.roc, k.roc, {
+      xlab: "FPR（假警报率）", ylab: "TPR（命中率）",
+      stroke: "#1c5b8c", fill: "rgba(28,91,140,.13)",
+      diag: true, point: [fpr, tpr]
+    });
+
+    draw(cvs.pr, k.pr, {
+      xlab: "Recall（召回率）", ylab: "Precision（精确率）",
+      stroke: "#bd5f27", fill: "rgba(189,95,39,.13)",
+      base: k.base,
+      point: (c.tp + c.fp) === 0 ? [0, 0] : [tpr, c.tp / (c.tp + c.fp)]
+    });
+  }
+
+  function setKey(key) {
+    state.key = key;
+    cB.setAttribute("aria-pressed", key === "BAL" ? "true" : "false");
+    cI.setAttribute("aria-pressed", key === "IMB" ? "true" : "false");
+    render();
+  }
+
+  el.thr.addEventListener("input", function () {
+    state.t = parseFloat(el.thr.value);
+    render();
+  });
+  cB.addEventListener("click", function () { setKey("BAL"); });
+  cI.addEventListener("click", function () { setKey("IMB"); });
+
+  window.addEventListener("resize", function () {
+    clearTimeout(window.__rz);
+    window.__rz = setTimeout(render, 120);
+  });
+
+  // 让画布在首次布局完成后拿到正确宽度
+  requestAnimationFrame(function () { render(); setTimeout(render, 60); });
+})();
+</script>
+
+</body>
+</html>

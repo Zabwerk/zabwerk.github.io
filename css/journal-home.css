@@ -188,3 +188,15 @@ body.journal-volume-0 .explore {
 }
 
 .edition:hover { color: var(--accent); }
+
+/* VOL.2 · 学习资料：朱红色油墨与浅暖纸张。 */
+body.journal-volume-2 { --paper:#fbf5f2; --ink:#382826; --muted:#806a65; --line:#e2cac4; --accent:#b73535; }
+body.journal-volume-2 .explore, body.journal-volume-2 .feature-image { background:#f2e2dd; }
+body.journal-volume-2 .volume-empty { margin-top:24px; padding:40px 24px; border:1px solid var(--line); border-top:3px solid var(--accent); background:#fffaf8; }
+body.journal-volume-2 .volume-empty h3 { font-family:SimSun,serif; font-size:26px; font-weight:500; color:var(--accent); }
+body.journal-volume-2 .volume-empty p { color:var(--muted); line-height:1.8; }
+
+body.journal-volume-2 .heatmap-cell.level-1 { background:#f3d5d5; }
+body.journal-volume-2 .heatmap-cell.level-2 { background:#e79b9b; }
+body.journal-volume-2 .heatmap-cell.level-3 { background:#ce5555; }
+body.journal-volume-2 .heatmap-cell.level-4 { background:#a52c32; }
