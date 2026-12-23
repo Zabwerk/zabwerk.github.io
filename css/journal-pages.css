@@ -1396,7 +1396,14 @@ body #article-container .tool-detail > a {
   }
 }
 
-.volume-card.volume-2 { background:#f5e4df; color:#a82f32; border-color:#dfb8b0; }
-.volume-card.volume-2:hover { background:#efd7d1; }
+/* 卷刊目录卡片：文字色取自各自卷的填充色系，不随当前页面所在卷变化。 */
+.volume-card.volume-2 { --accent:#96104f; --muted:#8a5a70; --line:#e5bfd2; background:#f9e4ee; color:#96104f; border-color:#e5bfd2; }
+.volume-card.volume-2:hover { background:#f4d6e5; border-color:#96104f; }
 
-body.journal-volume-2 { --paper:#fbf5f2; --ink:#382826; --muted:#806a65; --line:#e2cac4; --accent:#b73535; --soft:#f2e2dd; --card-bg:#fffaf8; --font-color:#382826; --theme-color:#b73535; }
+.volume-card.volume-1 { --accent:#5f6a33; --muted:#7a7f68; --line:#c9cdb4; color:#5f6a33; border-color:#c9cdb4; }
+.volume-card.volume-1:hover { background:#e1e5d2; border-color:#5f6a33; }
+
+.volume-card.volume-0 { --accent:#46606f; --muted:#6a7b84; --line:#c8d0d4; color:#46606f; border-color:#c8d0d4; }
+.volume-card.volume-0:hover { background:#d6e0e5; border-color:#46606f; }
+
+body.journal-volume-2 { --paper:#fdf5f8; --ink:#3b2430; --muted:#856571; --line:#ecd0dd; --accent:#b3135c; --soft:#f8e3ee; --card-bg:#fffbfd; --font-color:#3b2430; --theme-color:#b3135c; }

@@ -28,6 +28,16 @@ body.journal-volume-0 .feature-image img {
 body.journal-volume-0 .explore {
   background: #e1e8eb;
 }
+
+body.journal-volume-0 .heatmap-cell {
+  border-color: rgba(36, 49, 58, .1);
+  background: #dfe6ea;
+}
+
+body.journal-volume-0 .heatmap-cell.level-1 { background: #c2d2db; }
+body.journal-volume-0 .heatmap-cell.level-2 { background: #9db5c3; }
+body.journal-volume-0 .heatmap-cell.level-3 { background: #7c98a7; }
+body.journal-volume-0 .heatmap-cell.level-4 { background: var(--accent); }
 .article[hidden], [hidden] { display: none !important; }
 .filters { flex-wrap: wrap; }
 .pagination { justify-content: center; gap: 20px; padding: 24px 0; }
@@ -189,14 +199,14 @@ body.journal-volume-0 .explore {
 
 .edition:hover { color: var(--accent); }
 
-/* VOL.2 · 学习资料：朱红色油墨与浅暖纸张。 */
-body.journal-volume-2 { --paper:#fbf5f2; --ink:#382826; --muted:#806a65; --line:#e2cac4; --accent:#b73535; }
-body.journal-volume-2 .explore, body.journal-volume-2 .feature-image { background:#f2e2dd; }
-body.journal-volume-2 .volume-empty { margin-top:24px; padding:40px 24px; border:1px solid var(--line); border-top:3px solid var(--accent); background:#fffaf8; }
+/* VOL.2 · 学习资料：洋红色油墨与浅粉纸张。 */
+body.journal-volume-2 { --paper:#fdf5f8; --ink:#3b2430; --muted:#856571; --line:#ecd0dd; --accent:#b3135c; }
+body.journal-volume-2 .explore, body.journal-volume-2 .feature-image { background:#f8e3ee; }
+body.journal-volume-2 .volume-empty { margin-top:24px; padding:40px 24px; border:1px solid var(--line); border-top:3px solid var(--accent); background:#fffbfd; }
 body.journal-volume-2 .volume-empty h3 { font-family:SimSun,serif; font-size:26px; font-weight:500; color:var(--accent); }
 body.journal-volume-2 .volume-empty p { color:var(--muted); line-height:1.8; }
 
-body.journal-volume-2 .heatmap-cell.level-1 { background:#f3d5d5; }
-body.journal-volume-2 .heatmap-cell.level-2 { background:#e79b9b; }
-body.journal-volume-2 .heatmap-cell.level-3 { background:#ce5555; }
-body.journal-volume-2 .heatmap-cell.level-4 { background:#a52c32; }
+body.journal-volume-2 .heatmap-cell.level-1 { background:#f7d3e3; }
+body.journal-volume-2 .heatmap-cell.level-2 { background:#ec9cc1; }
+body.journal-volume-2 .heatmap-cell.level-3 { background:#d25b96; }
+body.journal-volume-2 .heatmap-cell.level-4 { background:#9c1252; }

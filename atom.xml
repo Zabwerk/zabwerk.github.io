@@ -6,7 +6,7 @@
   <link href="https://zabwerk.github.io/atom.xml" rel="self"/>
   
   <link href="https://zabwerk.github.io/"/>
-  <updated>2026-12-02T14:16:08.541Z</updated>
+  <updated>2026-12-23T09:39:22.428Z</updated>
   <id>https://zabwerk.github.io/</id>
   
   <author>
@@ -15,6 +15,29 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>新版标日初级上 · 第1课：李さんは 中国人です</title>
+    <link href="https://zabwerk.github.io/learning/jp-lesson-01/"/>
+    <id>https://zabwerk.github.io/learning/jp-lesson-01/</id>
+    <published>2026-12-23T09:40:00.000Z</published>
+    <updated>2026-12-23T09:39:22.428Z</updated>
+    
+    
+    <summary type="html">系统梳理《新版中日交流标准日本语》初级上册第1课：名词判断句的肯定、否定、疑问与应答，助词「は」「の」的用法边界，人称称呼与省略规则，附交互式句型实验室、全课生词自测与分层练习。</summary>
+    
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/categories/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/tags/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    <category term="标准日本语" scheme="https://zabwerk.github.io/tags/%E6%A0%87%E5%87%86%E6%97%A5%E6%9C%AC%E8%AF%AD/"/>
+    
+    <category term="JLPT N5" scheme="https://zabwerk.github.io/tags/JLPT-N5/"/>
+    
+  </entry>
   
   <entry>
     <title>机器学习的核心评估指标</title>

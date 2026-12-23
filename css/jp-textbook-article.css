@@ -1,0 +1,306 @@
+  #article-container #jp-textbook{
+    --ink:#20242b;
+    --ink-2:#4a5260;
+    --muted:#7a8290;
+    --paper:#fbf8f1;
+    --paper-2:#fffdf8;
+    --line:#e2dbcc;
+    --line-2:#cfc6b4;
+    --blue:#1c5b8c;
+    --blue-2:#2f7cb3;
+    --blue-soft:#eaf2f9;
+    --orange:#bd5f27;
+    --orange-soft:#fbeee2;
+    --green:#2c6a4f;
+    --green-soft:#e9f3ed;
+    --shadow:0 1px 2px rgba(60,50,30,.06),0 8px 24px -18px rgba(60,50,30,.35);
+    --serif:"Noto Serif SC","Noto Serif JP","Songti SC","SimSun",serif;
+    --sans:"Noto Sans SC","Noto Sans JP","PingFang SC","Microsoft YaHei",sans-serif;
+    --jp:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans SC",sans-serif;
+  }
+  #article-container #jp-textbook *{box-sizing:border-box}
+  #article-container #jp-textbook{
+    margin:0;
+    background:transparent;
+    color:var(--ink);
+    font-family:"Times New Roman",SimHei,"黑体",var(--sans);
+    font-size:18px;
+    line-height:1.65;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    overflow-wrap:normal;
+  }
+  #article-container #jp-textbook .page{max-width:none;margin:0;padding:0}
+  #article-container #jp-textbook .page > p{font-family:inherit;font-size:18px;line-height:1.7;margin:0 0 18px}
+
+  /* ===== 章节标题（与 ml-metrics 完全一致） ===== */
+  #article-container #jp-textbook h2{
+    font-family:var(--serif);font-weight:700;font-size:22px;margin:52px 0 12px;line-height:1.5;
+    display:flex;align-items:baseline;gap:11px;
+  }
+  #article-container #jp-textbook h2:first-child{margin-top:6px}
+  #article-container #jp-textbook h2 .n{
+    flex:0 0 auto;font-family:var(--sans);font-weight:700;font-size:13px;color:#fff;
+    background:var(--blue);border-radius:2px;padding:2px 8px;letter-spacing:.06em;transform:translateY(-2px);
+  }
+  #article-container #jp-textbook h3{
+    font-family:var(--sans);font-weight:700;font-size:17px;margin:28px 0 8px;color:var(--blue);
+    display:flex;align-items:center;gap:9px;
+  }
+  #article-container #jp-textbook h3::before{
+    content:"";flex:0 0 auto;width:5px;height:15px;background:var(--blue);border-radius:1px;
+  }
+  #article-container #jp-textbook h4{font-size:15px;font-weight:700;margin:18px 0 4px;color:var(--ink-2)}
+  #article-container #jp-textbook p{margin:10px 0}
+  #article-container #jp-textbook p.lead{font-size:17.5px;color:var(--ink-2);line-height:1.85}
+  #article-container #jp-textbook ul,#article-container #jp-textbook ol{margin:10px 0 16px;padding-left:24px;line-height:1.85}
+  #article-container #jp-textbook li{margin:5px 0}
+
+  /* ===== 日文排版与振假名 ===== */
+  #article-container #jp-textbook .jp{font-family:var(--jp);font-weight:500;letter-spacing:.02em;color:#15181d}
+  #article-container #jp-textbook ruby{ruby-position:over;ruby-align:center}
+  #article-container #jp-textbook rt{
+    font-family:var(--jp);font-size:.58em;font-weight:400;color:var(--ink-2);
+    letter-spacing:0;line-height:1.1;user-select:none;
+  }
+  #article-container #jp-textbook.hide-furigana rt{opacity:0;visibility:hidden}
+  #article-container #jp-textbook .pt{
+    display:inline-block;padding:0 5px;margin:0 2px;border-radius:3px;
+    background:var(--blue-soft);color:var(--blue);font-family:var(--jp);font-weight:700;
+  }
+  #article-container #jp-textbook .pt-neg{
+    display:inline-block;padding:0 5px;margin:0 2px;border-radius:3px;
+    background:var(--orange-soft);color:var(--orange);font-family:var(--jp);font-weight:700;
+  }
+  #article-container #jp-textbook .pt-ok{
+    display:inline-block;padding:0 5px;margin:0 2px;border-radius:3px;
+    background:var(--green-soft);color:var(--green);font-family:var(--jp);font-weight:700;
+  }
+  #article-container #jp-textbook .slot{
+    display:inline-block;padding:1px 8px;margin:0 2px;border:1px solid var(--line-2);
+    border-radius:3px;background:var(--paper-2);font-family:var(--sans);font-size:14.5px;font-weight:700;color:var(--ink);
+  }
+  #article-container #jp-textbook .accent{
+    display:inline-block;font-family:Georgia,serif;font-size:12px;color:var(--muted);
+    margin-left:3px;vertical-align:1px;
+  }
+  #article-container #jp-textbook .pos{
+    display:inline-block;font-size:11.5px;padding:1px 6px;border-radius:2px;
+    background:#f3efe5;color:var(--ink-2);border:1px solid var(--line);
+    font-family:var(--sans);vertical-align:1px;
+  }
+
+  /* ===== 顶部阅读工具条 ===== */
+  #article-container #jp-textbook .study-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    background:var(--paper-2);border:1px solid var(--line);border-radius:5px;
+    padding:10px 16px;margin:0 0 28px;
+  }
+  #article-container #jp-textbook .study-meta{font-size:13px;color:var(--ink-2);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  #article-container #jp-textbook .study-meta span{border:1px solid var(--line);border-radius:2px;padding:2px 8px;background:#fff}
+
+  /* ===== 教材方框组件 ===== */
+  #article-container #jp-textbook .def{
+    background:#fff;border-left:4px solid var(--blue);border-radius:2px;padding:16px 20px 12px;
+    margin:18px 0;box-shadow:var(--shadow);
+  }
+  #article-container #jp-textbook .def .tag{font-family:var(--serif);font-size:12px;letter-spacing:.18em;color:var(--blue);font-weight:700}
+  #article-container #jp-textbook .def .name{font-family:var(--serif);font-size:17px;font-weight:700;margin-left:8px;color:#15181d}
+  #article-container #jp-textbook .def .sym{font-family:var(--jp);font-size:13.5px;color:var(--muted);margin-left:8px}
+  #article-container #jp-textbook .def p{margin:8px 0}
+
+  #article-container #jp-textbook .think{
+    background:var(--blue-soft);border:1px solid #cfe0ef;border-radius:4px;padding:14px 18px;margin:20px 0;
+  }
+  #article-container #jp-textbook .think .lab{font-weight:700;color:var(--blue);font-size:13.5px;letter-spacing:.1em}
+  #article-container #jp-textbook .warn{
+    background:var(--orange-soft);border:1px solid #f0d6bd;border-left:4px solid var(--orange);
+    border-radius:3px;padding:14px 18px;margin:20px 0;
+  }
+  #article-container #jp-textbook .warn .lab{font-weight:700;color:var(--orange);font-size:13.5px;letter-spacing:.1em}
+  #article-container #jp-textbook .note{font-size:14px;color:var(--muted);line-height:1.8;margin:12px 0}
+
+  #article-container #jp-textbook .example{
+    background:var(--paper-2);border:1px solid var(--line);border-radius:5px;padding:16px 20px 14px;margin:22px 0;
+  }
+  #article-container #jp-textbook .example .ex{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  #article-container #jp-textbook .example .ex b{
+    font-family:var(--serif);background:var(--orange);color:#fff;font-size:12.5px;
+    padding:2px 8px;border-radius:2px;letter-spacing:.08em;font-weight:700;
+  }
+  #article-container #jp-textbook .example .ex span{font-family:var(--serif);font-weight:700;font-size:16px}
+
+  /* ===== 句型公式条 ===== */
+  #article-container #jp-textbook .fml{
+    font-family:var(--jp);font-size:16.5px;line-height:2;
+    background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px 18px;margin:14px 0;
+    overflow-x:auto;text-align:center;
+  }
+  #article-container #jp-textbook .fml.left{text-align:left}
+  #article-container #jp-textbook .fml .lbl{font-family:var(--sans);font-size:13px;color:var(--muted);font-style:normal;margin-left:10px}
+
+  /* ===== 例句列表与对话卡片 ===== */
+  #article-container #jp-textbook .sent-list{list-style:none;padding:0;margin:10px 0 4px}
+  #article-container #jp-textbook .sent-list li{
+    padding:9px 12px;border-bottom:1px dotted var(--line);display:flex;flex-wrap:wrap;
+    align-items:baseline;justify-content:space-between;gap:6px 16px;margin:0;
+  }
+  #article-container #jp-textbook .sent-list li:last-child{border-bottom:none}
+  #article-container #jp-textbook .sent-jp{font-family:var(--jp);font-size:17px;color:#15181d}
+  #article-container #jp-textbook .sent-zh{font-size:14.5px;color:var(--ink-2)}
+
+  #article-container #jp-textbook .dialogue{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+  #article-container #jp-textbook .turn{
+    display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:baseline;
+    padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:4px;
+  }
+  #article-container #jp-textbook .turn.stage{
+    grid-template-columns:1fr;background:#f5f1e8;border-style:dashed;
+    font-size:13.5px;color:var(--ink-2);padding:7px 14px;
+  }
+  #article-container #jp-textbook .speaker{
+    font-family:var(--serif);font-weight:700;font-size:14px;color:var(--blue);
+    text-align:right;white-space:nowrap;
+  }
+  #article-container #jp-textbook .line-jp{font-family:var(--jp);font-size:17px;color:#15181d;line-height:2}
+  #article-container #jp-textbook .line-zh{font-size:14px;color:var(--muted);margin-top:2px;line-height:1.6}
+  #article-container #jp-textbook .line-tip{
+    font-size:12.5px;color:var(--orange);margin-top:4px;padding-left:8px;
+    border-left:2px solid #e6bfa0;line-height:1.6;
+  }
+
+  /* ===== 句型四象限对比（复用 .cm 视觉） ===== */
+  #article-container #jp-textbook .cm{display:grid;grid-template-columns:92px 1fr 1fr;gap:2px;margin:18px 0;font-size:14.5px}
+  #article-container #jp-textbook .cm .hd{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:#f5f1e8;color:var(--ink-2);font-size:13px;padding:8px 6px;line-height:1.5;font-weight:700;
+  }
+  #article-container #jp-textbook .cm .cell{
+    padding:14px 14px;border-radius:2px;min-height:94px;display:flex;flex-direction:column;justify-content:center;
+  }
+  #article-container #jp-textbook .cm .good{background:var(--green-soft);border:1px solid #cfe4d8}
+  #article-container #jp-textbook .cm .bad{background:var(--orange-soft);border:1px solid #f2d9c4}
+  #article-container #jp-textbook .cm .info{background:var(--blue-soft);border:1px solid #cfe0ef}
+  #article-container #jp-textbook .cm .k{font-family:var(--jp);font-weight:700;font-size:17px;line-height:1.5}
+  #article-container #jp-textbook .cm .good .k{color:var(--green)}
+  #article-container #jp-textbook .cm .bad .k{color:var(--orange)}
+  #article-container #jp-textbook .cm .info .k{color:var(--blue)}
+  #article-container #jp-textbook .cm .d{font-size:13px;color:var(--ink-2);line-height:1.65;margin-top:4px}
+  #article-container #jp-textbook .cm .rowlab{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:#f5f1e8;padding:8px;font-size:13px;color:var(--ink-2);text-align:center;line-height:1.45;font-weight:700;
+  }
+
+  /* ===== 表格 ===== */
+  #article-container #jp-textbook table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px;background:#fff}
+  #article-container #jp-textbook caption{caption-side:top;text-align:left;font-size:13px;color:var(--muted);padding-bottom:7px}
+  #article-container #jp-textbook caption b{color:var(--ink-2)}
+  #article-container #jp-textbook th,#article-container #jp-textbook td{border:1px solid var(--line);padding:8px 10px;line-height:1.7;vertical-align:middle}
+  #article-container #jp-textbook th{background:#f5f1e8;font-weight:600;font-size:13.5px;color:var(--ink-2)}
+  #article-container #jp-textbook td.c,#article-container #jp-textbook th.c{text-align:center}
+  #article-container #jp-textbook .table-scroll{overflow-x:auto;margin:16px 0}
+  #article-container #jp-textbook .table-scroll table{margin:0}
+
+  /* ===== 交互实验台 ===== */
+  #article-container #jp-textbook .exp{
+    background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 20px 22px;
+    margin:24px 0;box-shadow:var(--shadow);
+  }
+  #article-container #jp-textbook .exp-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px;
+  }
+  #article-container #jp-textbook .exp-head h3{margin:0;font-size:15.5px;color:var(--blue);display:block}
+  #article-container #jp-textbook .exp-head h3::before{display:none}
+  #article-container #jp-textbook .seg{display:flex;gap:6px;flex-wrap:wrap}
+  #article-container #jp-textbook .seg button{
+    font-family:var(--sans);font-size:12.5px;padding:5px 12px;border:1px solid var(--line-2);
+    background:#fff;color:var(--ink-2);border-radius:3px;cursor:pointer;transition:.15s;
+  }
+  #article-container #jp-textbook .seg button:hover{border-color:var(--blue);color:var(--blue)}
+  #article-container #jp-textbook .seg button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+
+  #article-container #jp-textbook .lab-grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px;
+  }
+  #article-container #jp-textbook .lab-field{display:flex;flex-direction:column;gap:6px}
+  #article-container #jp-textbook .lab-field label{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+  #article-container #jp-textbook .lab-field select{
+    font-family:var(--jp);font-size:14.5px;padding:8px 10px;border:1px solid var(--line-2);
+    border-radius:4px;background:var(--paper-2);color:var(--ink);cursor:pointer;
+  }
+  #article-container #jp-textbook .lab-stage{
+    background:var(--paper-2);border:1px solid var(--line);border-radius:5px;padding:18px 20px;margin:12px 0;
+  }
+  #article-container #jp-textbook .lab-out-jp{
+    font-family:var(--jp);font-size:23px;font-weight:700;color:#15181d;line-height:2.1;margin:0;
+  }
+  #article-container #jp-textbook .lab-out-romaji{
+    font-family:Georgia,serif;font-size:13.5px;color:var(--muted);margin:2px 0 6px;
+  }
+  #article-container #jp-textbook .lab-out-zh{font-size:15.5px;color:var(--ink-2);margin:4px 0 0}
+  #article-container #jp-textbook .lab-alert{
+    margin-top:12px;padding:10px 14px;border-radius:4px;font-size:13.5px;line-height:1.7;
+    background:var(--orange-soft);border:1px solid #f0d6bd;border-left:3px solid var(--orange);color:var(--ink);
+  }
+  #article-container #jp-textbook .lab-alert[hidden]{display:none}
+  #article-container #jp-textbook .readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+  #article-container #jp-textbook .readout div{
+    background:#f7f4ec;border:1px solid var(--line);border-radius:3px;padding:10px 12px;
+    font-size:12.5px;color:var(--ink-2);line-height:1.65;
+  }
+  #article-container #jp-textbook .readout div strong{
+    display:block;font-family:var(--jp);font-size:14.5px;color:var(--ink);font-weight:700;margin-bottom:3px;
+  }
+
+  /* ===== 生词表工具栏与自测遮罩 ===== */
+  #article-container #jp-textbook .vocab-tools{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0;
+  }
+  #article-container #jp-textbook .mask-zh .v-zh{
+    background:#ebe5d8;color:transparent;border-radius:2px;cursor:pointer;transition:.15s;user-select:none;
+  }
+  #article-container #jp-textbook .mask-zh .v-zh.revealed,
+  #article-container #jp-textbook .mask-zh .v-zh:hover{background:transparent;color:var(--ink)}
+  #article-container #jp-textbook .mask-kana .v-kana{
+    background:#ebe5d8;color:transparent;border-radius:2px;cursor:pointer;transition:.15s;user-select:none;
+  }
+  #article-container #jp-textbook .mask-kana .v-kana.revealed,
+  #article-container #jp-textbook .mask-kana .v-kana:hover{background:transparent;color:var(--ink)}
+
+  /* ===== 练习 / 文献 ===== */
+  #article-container #jp-textbook .q{
+    margin:16px 0;padding:14px 18px;background:var(--paper-2);border:1px solid var(--line);border-radius:4px;
+  }
+  #article-container #jp-textbook .q p{margin:0 0 8px}
+  #article-container #jp-textbook .q .qn{font-family:var(--serif);font-weight:700;color:var(--blue);margin-right:8px}
+  #article-container #jp-textbook details{
+    background:#fff;border:1px dashed var(--line-2);border-radius:3px;padding:8px 14px;margin-top:8px;
+  }
+  #article-container #jp-textbook details summary{cursor:pointer;font-size:13.5px;color:var(--blue);font-weight:600;outline:none}
+  #article-container #jp-textbook details p{font-size:14.5px;color:var(--ink-2);margin:8px 0 2px;line-height:1.8}
+
+  #article-container #jp-textbook .refs{margin:14px 0 0;padding:0;list-style:none;counter-reset:r}
+  #article-container #jp-textbook .refs li{
+    counter-increment:r;font-size:13.5px;line-height:1.85;color:var(--ink-2);
+    padding:7px 0 7px 30px;position:relative;border-bottom:1px dotted var(--line);
+  }
+  #article-container #jp-textbook .refs li::before{
+    content:"[" counter(r) "]";position:absolute;left:0;top:7px;
+    font-family:Georgia,serif;color:var(--blue);font-size:13px;
+  }
+
+  /* ===== 响应式 ===== */
+  @media (max-width:700px){
+    #article-container #jp-textbook{font-size:16px}
+    #article-container #jp-textbook .page > p{font-size:16px}
+    #article-container #jp-textbook h2{font-size:19px;margin-top:40px}
+    #article-container #jp-textbook table{font-size:13px}
+    #article-container #jp-textbook th,#article-container #jp-textbook td{padding:6px 7px}
+    #article-container #jp-textbook .cm{grid-template-columns:64px 1fr 1fr}
+    #article-container #jp-textbook .lab-grid{grid-template-columns:1fr}
+    #article-container #jp-textbook .readout{grid-template-columns:1fr}
+    #article-container #jp-textbook .turn{grid-template-columns:1fr;gap:4px}
+    #article-container #jp-textbook .speaker{text-align:left}
+    #article-container #jp-textbook .lab-out-jp{font-size:19px}
+  }
