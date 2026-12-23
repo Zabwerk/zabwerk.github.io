@@ -6,7 +6,7 @@
   <link href="https://zabwerk.github.io/atom.xml" rel="self"/>
   
   <link href="https://zabwerk.github.io/"/>
-  <updated>2026-12-23T09:39:22.428Z</updated>
+  <updated>2026-12-23T12:59:57.400Z</updated>
   <id>https://zabwerk.github.io/</id>
   
   <author>
@@ -17,11 +17,11 @@
   <generator uri="https://hexo.io/">Hexo</generator>
   
   <entry>
-    <title>新版标日初级上 · 第1课：李さんは 中国人です</title>
+    <title>第1课笔记：李さんは 中国人です</title>
     <link href="https://zabwerk.github.io/learning/jp-lesson-01/"/>
     <id>https://zabwerk.github.io/learning/jp-lesson-01/</id>
     <published>2026-12-23T09:40:00.000Z</published>
-    <updated>2026-12-23T09:39:22.428Z</updated>
+    <updated>2026-12-23T12:59:57.400Z</updated>
     
     
     <summary type="html">系统梳理《新版中日交流标准日本语》初级上册第1课：名词判断句的肯定、否定、疑问与应答，助词「は」「の」的用法边界，人称称呼与省略规则，附交互式句型实验室、全课生词自测与分层练习。</summary>
@@ -40,138 +40,439 @@
   </entry>
   
   <entry>
-    <title>机器学习的核心评估指标</title>
-    <link href="https://zabwerk.github.io/learning/ml-metrics/"/>
-    <id>https://zabwerk.github.io/learning/ml-metrics/</id>
-    <published>2026-12-02T04:00:00.000Z</published>
-    <updated>2026-12-02T14:16:08.541Z</updated>
+    <title>第2课笔记：これは 本です</title>
+    <link href="https://zabwerk.github.io/learning/jp-lesson-02/"/>
+    <id>https://zabwerk.github.io/learning/jp-lesson-02/</id>
+    <published>2026-12-23T09:39:00.000Z</published>
+    <updated>2026-12-23T12:59:58.412Z</updated>
     
     
-    <summary type="html">介绍 ROC、AUC、PR、AP、F1、IoU 与 mAP，结合图解、计算示例和交互实验理解分类、检测与分割评估。</summary>
-    
-    
-    
-    <category term="机器学习" scheme="https://zabwerk.github.io/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
-    
-    
-    <category term="机器学习" scheme="https://zabwerk.github.io/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
-    
-    <category term="模型评估" scheme="https://zabwerk.github.io/tags/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Zotero 论文汉化 Skill：从文献库到中文 PDF</title>
-    <link href="https://zabwerk.github.io/2026/11/10/Zotero%E8%AE%BA%E6%96%87%E6%B1%89%E5%8C%96Skill%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/"/>
-    <id>https://zabwerk.github.io/2026/11/10/Zotero%E8%AE%BA%E6%96%87%E6%B1%89%E5%8C%96Skill%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/</id>
-    <published>2026-11-10T12:40:00.000Z</published>
-    <updated>2026-11-11T14:09:41.143Z</updated>
-    
-    
-    <summary type="html">安装并调用 zotero-paper-localization，将 Zotero 中的英文论文译成中文 PDF，保留图表、引文与可编辑源文件。</summary>
+    <summary type="html">系统梳理《新版中日交流标准日本语》初级上册第2课：指示代词「これ/それ/あれ」与连体词「この/その/あの」的空间三分法，疑问词「だれ/どなた」「何」「どれ/どの」，助词「の」表所属与名词省略，礼貌表达「方」「おいくつ」「どうぞ」「ええ」及全课生词与原创分层练习。</summary>
     
     
     
-    <category term="AI Skills" scheme="https://zabwerk.github.io/categories/AI-Skills/"/>
+    <category term="日语学习" scheme="https://zabwerk.github.io/categories/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
     
     
-    <category term="Zotero" scheme="https://zabwerk.github.io/tags/Zotero/"/>
+    <category term="日语学习" scheme="https://zabwerk.github.io/tags/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
     
-    <category term="DSH" scheme="https://zabwerk.github.io/tags/DSH/"/>
+    <category term="标准日本语" scheme="https://zabwerk.github.io/tags/%E6%A0%87%E5%87%86%E6%97%A5%E6%9C%AC%E8%AF%AD/"/>
+    
+    <category term="JLPT N5" scheme="https://zabwerk.github.io/tags/JLPT-N5/"/>
     
   </entry>
   
   <entry>
-    <title>军事通信数字读法与北约音标字母的联系</title>
-    <link href="https://zabwerk.github.io/2026/11/01/%E5%86%9B%E4%BA%8B%E9%80%9A%E4%BF%A1%E6%95%B0%E5%AD%97%E8%AF%BB%E6%B3%95%E4%B8%8E%E5%8C%97%E7%BA%A6%E9%9F%B3%E6%A0%87%E5%AD%97%E6%AF%8D%E7%9A%84%E8%81%94%E7%B3%BB/"/>
-    <id>https://zabwerk.github.io/2026/11/01/%E5%86%9B%E4%BA%8B%E9%80%9A%E4%BF%A1%E6%95%B0%E5%AD%97%E8%AF%BB%E6%B3%95%E4%B8%8E%E5%8C%97%E7%BA%A6%E9%9F%B3%E6%A0%87%E5%AD%97%E6%AF%8D%E7%9A%84%E8%81%94%E7%B3%BB/</id>
-    <published>2026-10-31T16:00:00.000Z</published>
-    <updated>2026-11-01T15:28:41.335Z</updated>
+    <title>第3课笔记：ここは デパートです</title>
+    <link href="https://zabwerk.github.io/learning/jp-lesson-03/"/>
+    <id>https://zabwerk.github.io/learning/jp-lesson-03/</id>
+    <published>2026-12-23T09:38:00.000Z</published>
+    <updated>2026-12-23T12:59:58.420Z</updated>
     
     
-    <summary type="html">抗噪、冗余与易发音——两套语音编码系统为何走向同一条设计轨道。</summary>
-    
-    
-    
-    <category term="百科知识" scheme="https://zabwerk.github.io/categories/%E7%99%BE%E7%A7%91%E7%9F%A5%E8%AF%86/"/>
-    
-    
-    <category term="语音通信" scheme="https://zabwerk.github.io/tags/%E8%AF%AD%E9%9F%B3%E9%80%9A%E4%BF%A1/"/>
-    
-    <category term="数字军语" scheme="https://zabwerk.github.io/tags/%E6%95%B0%E5%AD%97%E5%86%9B%E8%AF%AD/"/>
-    
-    <category term="北约音标字母" scheme="https://zabwerk.github.io/tags/%E5%8C%97%E7%BA%A6%E9%9F%B3%E6%A0%87%E5%AD%97%E6%AF%8D/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>原来我的不正经小论文也能上Nature！</title>
-    <link href="https://zabwerk.github.io/2026/10/29/%E5%8E%9F%E6%9D%A5%E6%88%91%E7%9A%84%E4%B8%8D%E6%AD%A3%E7%BB%8F%E5%B0%8F%E8%AE%BA%E6%96%87%E4%B9%9F%E8%83%BD%E4%B8%8ANature%EF%BC%81/"/>
-    <id>https://zabwerk.github.io/2026/10/29/%E5%8E%9F%E6%9D%A5%E6%88%91%E7%9A%84%E4%B8%8D%E6%AD%A3%E7%BB%8F%E5%B0%8F%E8%AE%BA%E6%96%87%E4%B9%9F%E8%83%BD%E4%B8%8ANature%EF%BC%81/</id>
-    <published>2026-10-29T06:59:37.000Z</published>
-    <updated>2026-10-29T07:24:15.426Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;p&gt;有的时候觉得把生活里面的小事结合自己的专业或者是兴趣来写一些看似严肃但是又不正经的小论文还挺好玩的，而且尤其是在正经写搞科研写论文的时候，反而更容易激发灵感（一到干活的事情，搞这些玩意就最有想法了🤓💡！）&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;乱七八糟的灵感，零零散散写成不正经小论文</summary>
-        
-      
+    <summary type="html">系统梳理《新版中日交流标准日本语》初级上册第3课：场所指示代词「ここ/そこ/あそこ」与礼貌体「こちら/そちら/あちら」，存在句型「名は 名[场所] です」，助词「も」，选择疑问句「～ですか，～ですか」，询问地点「どこ/どちら」与价格「いくら」，100以上数字及全课生词与原创练习。</summary>
     
     
     
-    <category term="碎碎念" scheme="https://zabwerk.github.io/categories/%E7%A2%8E%E7%A2%8E%E5%BF%B5/"/>
+    <category term="日语学习" scheme="https://zabwerk.github.io/categories/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
     
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/tags/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    <category term="标准日本语" scheme="https://zabwerk.github.io/tags/%E6%A0%87%E5%87%86%E6%97%A5%E6%9C%AC%E8%AF%AD/"/>
+    
+    <category term="JLPT N5" scheme="https://zabwerk.github.io/tags/JLPT-N5/"/>
     
   </entry>
   
   <entry>
-    <title>基于POI数据的桂林市桂林米粉空间分析</title>
-    <link href="https://zabwerk.github.io/2026/10/29/%E5%9F%BA%E4%BA%8EPOI%E6%95%B0%E6%8D%AE%E7%9A%84%E6%A1%82%E6%9E%97%E5%B8%82%E6%A1%82%E6%9E%97%E7%B1%B3%E7%B2%89%E7%A9%BA%E9%97%B4%E5%88%86%E6%9E%90/"/>
-    <id>https://zabwerk.github.io/2026/10/29/%E5%9F%BA%E4%BA%8EPOI%E6%95%B0%E6%8D%AE%E7%9A%84%E6%A1%82%E6%9E%97%E5%B8%82%E6%A1%82%E6%9E%97%E7%B1%B3%E7%B2%89%E7%A9%BA%E9%97%B4%E5%88%86%E6%9E%90/</id>
-    <published>2026-10-28T16:00:00.000Z</published>
-    <updated>2026-10-30T03:58:28.822Z</updated>
+    <title>第4课笔记：部屋に 机と いすが あります</title>
+    <link href="https://zabwerk.github.io/learning/jp-lesson-04/"/>
+    <id>https://zabwerk.github.io/learning/jp-lesson-04/</id>
+    <published>2026-12-23T09:37:00.000Z</published>
+    <updated>2026-12-23T12:59:58.425Z</updated>
     
     
-    <summary type="html">基于POI数据分析桂林米粉店的空间分布、核密度与标准差椭圆。</summary>
+    <summary type="html">第 4 课聚焦日语存在句“あります／います”的两种核心语序（“某地有某物/人”与“某物/人在某地”）、并列助词“と”、方位名词“の＋上／下／前／後ろ／隣／中／外”、确认助词“ね”及全面否定“疑问词＋も＋否定”，配套句型实验室、带声调生词表与 10 道原创分层练习。</summary>
     
     
     
-    <category term="严肃而荒诞的研究" scheme="https://zabwerk.github.io/categories/%E4%B8%A5%E8%82%83%E8%80%8C%E8%8D%92%E8%AF%9E%E7%9A%84%E7%A0%94%E7%A9%B6/"/>
+    <category term="日语学习" scheme="https://zabwerk.github.io/categories/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
     
     
-    <category term="桂林市" scheme="https://zabwerk.github.io/tags/%E6%A1%82%E6%9E%97%E5%B8%82/"/>
+    <category term="日语学习" scheme="https://zabwerk.github.io/tags/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
     
-    <category term="桂林米粉" scheme="https://zabwerk.github.io/tags/%E6%A1%82%E6%9E%97%E7%B1%B3%E7%B2%89/"/>
+    <category term="标准日本语" scheme="https://zabwerk.github.io/tags/%E6%A0%87%E5%87%86%E6%97%A5%E6%9C%AC%E8%AF%AD/"/>
     
-    <category term="POI" scheme="https://zabwerk.github.io/tags/POI/"/>
-    
-    <category term="GIS" scheme="https://zabwerk.github.io/tags/GIS/"/>
-    
-    <category term="可视化" scheme="https://zabwerk.github.io/tags/%E5%8F%AF%E8%A7%86%E5%8C%96/"/>
+    <category term="JLPT N5" scheme="https://zabwerk.github.io/tags/JLPT-N5/"/>
     
   </entry>
   
   <entry>
-    <title>虚拟数字测图竞赛个人经验总结</title>
-    <link href="https://zabwerk.github.io/2024/09/24/%E8%99%9A%E6%8B%9F%E6%95%B0%E5%AD%97%E6%B5%8B%E5%9B%BE%E7%AB%9E%E8%B5%9B%E4%B8%AA%E4%BA%BA%E7%BB%8F%E9%AA%8C%E6%80%BB%E7%BB%93/"/>
-    <id>https://zabwerk.github.io/2024/09/24/%E8%99%9A%E6%8B%9F%E6%95%B0%E5%AD%97%E6%B5%8B%E5%9B%BE%E7%AB%9E%E8%B5%9B%E4%B8%AA%E4%BA%BA%E7%BB%8F%E9%AA%8C%E6%80%BB%E7%BB%93/</id>
-    <published>2024-09-24T05:46:05.000Z</published>
-    <updated>2026-10-30T14:08:01.936Z</updated>
+    <title>第5课笔记：森さんは 7時に 起きます</title>
+    <link href="https://zabwerk.github.io/learning/jp-lesson-05/"/>
+    <id>https://zabwerk.github.io/learning/jp-lesson-05/</id>
+    <published>2026-12-23T09:36:00.000Z</published>
+    <updated>2026-12-23T12:59:58.430Z</updated>
     
     
-    <summary type="html">记录虚拟数字测图竞赛从熟悉测区、外业测图到内业绘图的完整流程，以及两年参赛过程中积累的实操经验。</summary>
+    <summary type="html">第 5 课开启日语动词「ます形」体系，系统讲解时刻表达“今 ～時 ～分です”、动词四态（ます／ません／ました／ませんでした）、时间点助词“に”的取舍规律、起止“から～まで”、疑问词“いつ”及对比助词“は”，配套动词四态实验室、时刻星期时间词汇总表与 10 道原创分层练习。</summary>
     
     
     
-    <category term="技术" scheme="https://zabwerk.github.io/categories/%E6%8A%80%E6%9C%AF/"/>
+    <category term="日语学习" scheme="https://zabwerk.github.io/categories/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
     
     
-    <category term="测绘" scheme="https://zabwerk.github.io/tags/%E6%B5%8B%E7%BB%98/"/>
+    <category term="日语学习" scheme="https://zabwerk.github.io/tags/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    <category term="标准日本语" scheme="https://zabwerk.github.io/tags/%E6%A0%87%E5%87%86%E6%97%A5%E6%9C%AC%E8%AF%AD/"/>
+    
+    <category term="JLPT N5" scheme="https://zabwerk.github.io/tags/JLPT-N5/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>第6课笔记：吉田さんは 来月 中国へ 行きます</title>
+    <link href="https://zabwerk.github.io/learning/jp-lesson-06/"/>
+    <id>https://zabwerk.github.io/learning/jp-lesson-06/</id>
+    <published>2026-12-23T09:35:00.000Z</published>
+    <updated>2026-12-23T12:59:58.434Z</updated>
+    
+    
+    <summary type="html">系统梳理《新版中日交流标准日本语》初级上册第6课：移动动词（行きます／来ます／帰ります）与目的地「へ」、起点「から」、终点「まで」、同行者「と」、交通手段「で」的用法，助词复合对比「～は」，「家」与「うち」的辨析，以及1–12月与1–31日表达，附交互实验室、全课生词自测与原创练习。</summary>
+    
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/categories/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/tags/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    <category term="标准日本语" scheme="https://zabwerk.github.io/tags/%E6%A0%87%E5%87%86%E6%97%A5%E6%9C%AC%E8%AF%AD/"/>
+    
+    <category term="JLPT N5" scheme="https://zabwerk.github.io/tags/JLPT-N5/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>第7课笔记：李さんは 毎日 コーヒーを 飲みます</title>
+    <link href="https://zabwerk.github.io/learning/jp-lesson-07/"/>
+    <id>https://zabwerk.github.io/learning/jp-lesson-07/</id>
+    <published>2026-12-23T09:34:00.000Z</published>
+    <updated>2026-12-23T12:59:58.438Z</updated>
+    
+    
+    <summary type="html">系统梳理《新版中日交流标准日本语》初级上册第7课：动作对象助词「を」、动作场所助词「で」（对比存在场所「に」）、并列选择「か」、点餐索取「～を ください」、全面否定「何も～ません」，「何」的「なに／なん」读音变化及日语日常寒暄语，附交互实验室、全课生词自测与原创练习。</summary>
+    
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/categories/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/tags/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    <category term="标准日本语" scheme="https://zabwerk.github.io/tags/%E6%A0%87%E5%87%86%E6%97%A5%E6%9C%AC%E8%AF%AD/"/>
+    
+    <category term="JLPT N5" scheme="https://zabwerk.github.io/tags/JLPT-N5/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>第8课笔记：李さんは 日本語で 手紙を 書きます</title>
+    <link href="https://zabwerk.github.io/learning/jp-lesson-08/"/>
+    <id>https://zabwerk.github.io/learning/jp-lesson-08/</id>
+    <published>2026-12-23T09:33:00.000Z</published>
+    <updated>2026-12-23T12:59:58.442Z</updated>
+    
+    
+    <summary type="html">系统梳理《新版中日交流标准日本语》初级上册第8课：工具与手段助词「で」、授受动词「あげます」「もらいます」的人称流向、「会います」的对象标记「に」、语气助词「よ」与副词「もう」，附交互式句型实验室、全课生词自测与原创分层练习。</summary>
+    
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/categories/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/tags/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    <category term="标准日本语" scheme="https://zabwerk.github.io/tags/%E6%A0%87%E5%87%86%E6%97%A5%E6%9C%AC%E8%AF%AD/"/>
+    
+    <category term="JLPT N5" scheme="https://zabwerk.github.io/tags/JLPT-N5/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>第9课笔记：四川料理は 辛いです</title>
+    <link href="https://zabwerk.github.io/learning/jp-lesson-09/"/>
+    <id>https://zabwerk.github.io/learning/jp-lesson-09/</id>
+    <published>2026-12-23T09:32:00.000Z</published>
+    <updated>2026-12-23T12:59:58.446Z</updated>
+    
+    
+    <summary type="html">系统梳理《新版中日交流标准日本语》初级上册第9课：一类形容词（い形容词）的肯定、否定、过去与过去否定变形及修饰名词规则，话题对比「を→は」，程度副词体系，否定疑问句应答与味道表达，附交互式变形实验室、全课生词表与原创分层练习。</summary>
+    
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/categories/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/tags/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    <category term="标准日本语" scheme="https://zabwerk.github.io/tags/%E6%A0%87%E5%87%86%E6%97%A5%E6%9C%AC%E8%AF%AD/"/>
+    
+    <category term="JLPT N5" scheme="https://zabwerk.github.io/tags/JLPT-N5/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>第10课笔记：京都の 紅葉は 有名です</title>
+    <link href="https://zabwerk.github.io/learning/jp-lesson-10/"/>
+    <id>https://zabwerk.github.io/learning/jp-lesson-10/</id>
+    <published>2026-12-23T09:31:00.000Z</published>
+    <updated>2026-12-23T12:59:58.449Z</updated>
+    
+    
+    <summary type="html">系统梳理《新版中日交流标准日本语》初级上册第10课：二类形容词（な形容词）的肯定、否定、过去时与修饰名词形式，名词谓语句的过去时，询问性质的「どんな」与询问感想的「どうですか」，连词「でも」「そして」「ところで」，附交互式句型实验室、全课生词自测与分层练习。</summary>
+    
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/categories/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/tags/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    <category term="标准日本语" scheme="https://zabwerk.github.io/tags/%E6%A0%87%E5%87%86%E6%97%A5%E6%9C%AC%E8%AF%AD/"/>
+    
+    <category term="JLPT N5" scheme="https://zabwerk.github.io/tags/JLPT-N5/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>第11课笔记：小野さんは 歌が 好きです</title>
+    <link href="https://zabwerk.github.io/learning/jp-lesson-11/"/>
+    <id>https://zabwerk.github.io/learning/jp-lesson-11/</id>
+    <published>2026-12-23T09:30:00.000Z</published>
+    <updated>2026-12-23T12:59:58.454Z</updated>
+    
+    
+    <summary type="html">系统梳理《新版中日交流标准日本语》初级上册第11课：用「～は ～が ～です」表达好恶情感与能力水平，部分列举助词「や～など」，原因理由助词「から」与连词「だから／ですから」，频率副词体系与「どうしてですか」，附交互式句型实验室、全课生词自测与分层练习。</summary>
+    
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/categories/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/tags/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    <category term="标准日本语" scheme="https://zabwerk.github.io/tags/%E6%A0%87%E5%87%86%E6%97%A5%E6%9C%AC%E8%AF%AD/"/>
+    
+    <category term="JLPT N5" scheme="https://zabwerk.github.io/tags/JLPT-N5/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>第12课笔记：李さんは 森さんより 若いです</title>
+    <link href="https://zabwerk.github.io/learning/jp-lesson-12/"/>
+    <id>https://zabwerk.github.io/learning/jp-lesson-12/</id>
+    <published>2026-12-23T09:29:00.000Z</published>
+    <updated>2026-12-23T12:59:58.457Z</updated>
+    
+    
+    <summary type="html">《新版标日》第 12 课笔记：掌握「〜は〜より」「〜より〜のほうが」「〜ほど〜ない」三大比较句型、最高级「〜の中で〜がいちばん」、二选一「どちら」与三者以上疑问词，附交互对比实验室、全课带声调生词表与原创分层练习。</summary>
+    
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/categories/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/tags/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    <category term="标准日本语" scheme="https://zabwerk.github.io/tags/%E6%A0%87%E5%87%86%E6%97%A5%E6%9C%AC%E8%AF%AD/"/>
+    
+    <category term="JLPT N5" scheme="https://zabwerk.github.io/tags/JLPT-N5/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>第13课笔记：机の 上に 本が 3冊 あります</title>
+    <link href="https://zabwerk.github.io/learning/jp-lesson-13/"/>
+    <id>https://zabwerk.github.io/learning/jp-lesson-13/</id>
+    <published>2026-12-23T09:28:00.000Z</published>
+    <updated>2026-12-23T12:59:58.460Z</updated>
+    
+    
+    <summary type="html">《新版标日》第 13 课笔记：掌握日语数量词位置与 1/3/6/8/10 音变规律、持续时间不加「に」与频率「〜に〜回」、动词「ます形」与移动目的「〜へ〜に行きます」、计价「〜で」及「どのぐらいかかりますか」，附交互实验室与原创练习。</summary>
+    
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/categories/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/tags/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    <category term="标准日本语" scheme="https://zabwerk.github.io/tags/%E6%A0%87%E5%87%86%E6%97%A5%E6%9C%AC%E8%AF%AD/"/>
+    
+    <category term="JLPT N5" scheme="https://zabwerk.github.io/tags/JLPT-N5/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>第14课笔记：昨日 デパートへ 行って，買い物しました</title>
+    <link href="https://zabwerk.github.io/learning/jp-lesson-14/"/>
+    <id>https://zabwerk.github.io/learning/jp-lesson-14/</id>
+    <published>2026-12-23T09:27:00.000Z</published>
+    <updated>2026-12-23T12:59:58.464Z</updated>
+    
+    
+    <summary type="html">系统梳理《新版中日交流标准日本语》初级上册第14课：动词「て形」分类与音变规律、动作相继「～て／～てから」、礼貌请求「～てください／～てくださいませんか」，以及经过与离开场所助词「を」的用法，附交互式实验室、全课生词表与10道原创分层练习。</summary>
+    
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/categories/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/tags/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    <category term="标准日本语" scheme="https://zabwerk.github.io/tags/%E6%A0%87%E5%87%86%E6%97%A5%E6%9C%AC%E8%AF%AD/"/>
+    
+    <category term="JLPT N5" scheme="https://zabwerk.github.io/tags/JLPT-N5/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>第15课笔记：小野さんは 今 新聞を 読んで います</title>
+    <link href="https://zabwerk.github.io/learning/jp-lesson-15/"/>
+    <id>https://zabwerk.github.io/learning/jp-lesson-15/</id>
+    <published>2026-12-23T09:26:00.000Z</published>
+    <updated>2026-12-23T12:59:58.468Z</updated>
+    
+    
+    <summary type="html">系统梳理《新版中日交流标准日本语》初级上册第15课：正在进行体「～ています」、许可请求「～てもいいです」、禁止表达「～てはいけません」、附着点助词「に」与目的地「に／へ」辨析，以及许可问答礼仪与打电话方法，附交互式实验室、全课生词表与10道原创分层练习。</summary>
+    
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/categories/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/tags/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    <category term="标准日本语" scheme="https://zabwerk.github.io/tags/%E6%A0%87%E5%87%86%E6%97%A5%E6%9C%AC%E8%AF%AD/"/>
+    
+    <category term="JLPT N5" scheme="https://zabwerk.github.io/tags/JLPT-N5/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>第16课笔记：ホテルの 部屋は 広くて 明るいです</title>
+    <link href="https://zabwerk.github.io/learning/jp-lesson-16/"/>
+    <id>https://zabwerk.github.io/learning/jp-lesson-16/</id>
+    <published>2026-12-23T09:25:00.000Z</published>
+    <updated>2026-12-23T12:59:58.472Z</updated>
+    
+    
+    <summary type="html">掌握一类形容词「～くて」、二类形容词与名词「～で」的并列接续，动词「～て います」表示结果状态（含「知りません」特例），转折助词「が」与「まだ＋否定」，以及「～費／～料／～代」和身材外貌描写表达。</summary>
+    
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/categories/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/tags/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    <category term="标准日本语" scheme="https://zabwerk.github.io/tags/%E6%A0%87%E5%87%86%E6%97%A5%E6%9C%AC%E8%AF%AD/"/>
+    
+    <category term="JLPT N5" scheme="https://zabwerk.github.io/tags/JLPT-N5/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>第17课笔记：わたしは 新しい 洋服が 欲しいです</title>
+    <link href="https://zabwerk.github.io/learning/jp-lesson-17/"/>
+    <id>https://zabwerk.github.io/learning/jp-lesson-17/</id>
+    <published>2026-12-23T09:24:00.000Z</published>
+    <updated>2026-12-23T12:59:58.475Z</updated>
+    
+    
+    <summary type="html">掌握愿望表达「～が 欲しいです」与「～を／が ～たいです」，提议邀请「～ませんか」与「～ましょう」，全面肯定「疑问词＋でも」与全面否定「疑问词＋も＋否定」的对立，以及「～中に」读音与「ね」缓和语气的用法。</summary>
+    
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/categories/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/tags/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    <category term="标准日本语" scheme="https://zabwerk.github.io/tags/%E6%A0%87%E5%87%86%E6%97%A5%E6%9C%AC%E8%AF%AD/"/>
+    
+    <category term="JLPT N5" scheme="https://zabwerk.github.io/tags/JLPT-N5/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>第18课笔记：携帯電話は とても 小さく なりました</title>
+    <link href="https://zabwerk.github.io/learning/jp-lesson-18/"/>
+    <id>https://zabwerk.github.io/learning/jp-lesson-18/</id>
+    <published>2026-12-23T09:23:00.000Z</published>
+    <updated>2026-12-23T12:59:58.479Z</updated>
+    
+    
+    <summary type="html">掌握状态变化「～く なります／～に なります」与人为改变「～く します／～に します」，比较选择「～ほうが いいです」，理解自动词与他动词的对应关系，以及「声/音」「似合います」「3割引」「間もなく/もうすぐ」等高频表达。</summary>
+    
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/categories/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/tags/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    <category term="标准日本语" scheme="https://zabwerk.github.io/tags/%E6%A0%87%E5%87%86%E6%97%A5%E6%9C%AC%E8%AF%AD/"/>
+    
+    <category term="JLPT N5" scheme="https://zabwerk.github.io/tags/JLPT-N5/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>第19课笔记：部屋の かぎを 忘れないで ください</title>
+    <link href="https://zabwerk.github.io/learning/jp-lesson-19/"/>
+    <id>https://zabwerk.github.io/learning/jp-lesson-19/</id>
+    <published>2026-12-23T09:22:00.000Z</published>
+    <updated>2026-12-23T12:59:58.482Z</updated>
+    
+    
+    <summary type="html">掌握动词“ない形”的变形规则，学习否定请求「～ないで ください」、义务必须「～なければ なりません」、不必做「～なくても いいです」，以及新信息作主语的「名₁ が 名₂ です」与「大丈夫です」「何度も」等表达。</summary>
+    
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/categories/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/tags/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    <category term="标准日本语" scheme="https://zabwerk.github.io/tags/%E6%A0%87%E5%87%86%E6%97%A5%E6%9C%AC%E8%AF%AD/"/>
+    
+    <category term="JLPT N5" scheme="https://zabwerk.github.io/tags/JLPT-N5/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>第20课笔记：スミスさんは ピアノを 弾く ことが できます</title>
+    <link href="https://zabwerk.github.io/learning/jp-lesson-20/"/>
+    <id>https://zabwerk.github.io/learning/jp-lesson-20/</id>
+    <published>2026-12-23T09:21:00.000Z</published>
+    <updated>2026-12-23T12:59:58.486Z</updated>
+    
+    
+    <summary type="html">掌握动词“基本形”的变形规律，学会用「动(基本形) ことが できます」表示能力与允许、「名 は 动(基本形) ことです」表达兴趣特长、「动(基本形)／名＋の 前に」表示时间先后，以及「疑问词＋か」和「～よね」的用法。</summary>
+    
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/categories/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+    <category term="日语学习" scheme="https://zabwerk.github.io/tags/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"/>
+    
+    <category term="标准日本语" scheme="https://zabwerk.github.io/tags/%E6%A0%87%E5%87%86%E6%97%A5%E6%9C%AC%E8%AF%AD/"/>
+    
+    <category term="JLPT N5" scheme="https://zabwerk.github.io/tags/JLPT-N5/"/>
     
   </entry>
   
