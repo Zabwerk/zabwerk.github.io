@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="240" viewBox="0 0 700 240">
+  <title>黑石阅读器 · BlackStone Reader</title>
+  <g transform="translate(0 0) scale(0.46875)"><defs>
+    <linearGradient id="face" x2="0.68" y2="1">
+      <stop stop-color="#22242B"/>
+      <stop offset="1" stop-color="#090A0E"/>
+    </linearGradient>
+    <linearGradient id="crown" x2="1" y2="0.45">
+      <stop stop-color="#50545E"/>
+      <stop offset="1" stop-color="#32353E"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0.2" y2="1">
+      <stop stop-color="#858995"/>
+      <stop offset="0.54" stop-color="#50535E"/>
+      <stop offset="1" stop-color="#616570"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0.25" y2="1">
+      <stop stop-color="#FFD65B"/>
+      <stop offset="1" stop-color="#FFB70C"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="1" y1="0" x2="0" y2="1">
+      <stop stop-color="#FFB522"/>
+      <stop offset="1" stop-color="#F88904"/>
+    </linearGradient>
+    <path id="stone" d="M152 32H360Q375 32 384 45L480 184Q486 193 486 205V301Q486 316 474 325L271 475Q256 486 241 475L38 325Q26 316 26 301V205Q26 193 32 184L128 45Q137 32 152 32Z"/>
+    <clipPath id="shape"><use href="#stone"/></clipPath>
+  </defs>
+  <use href="#stone" fill="url(#face)"/>
+  <g clip-path="url(#shape)">
+    <path fill="#353841" d="M22 169L153 94 135 19H22Z"/>
+    <path fill="#262830" d="M490 169L359 94 377 19H490Z"/>
+    <path fill="url(#crown)" d="M135 19H377L359 94 256 134 153 94Z"/>
+    <path fill="#353841" d="M100 392L256 362V495H100Z"/>
+    <path fill="#23252D" d="M412 392L256 362V495H412Z"/>
+  </g>
+  <use href="#stone" fill="none" stroke="url(#edge)" stroke-width="4"/>
+  <path fill="url(#gold)" d="M94 141Q94 136 100 137Q175 155 249 202V373Q180 328 99 308Q94 307 94 302Z"/>
+  <path fill="url(#amber)" d="M418 141Q418 136 412 137Q337 155 263 202V373Q332 328 413 308Q418 307 418 302Z"/>
+</g>
+  <text x="270" y="127" fill="#17191F" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="76" letter-spacing="5">黑石阅读器</text>
+  <text x="273" y="187" fill="#535763" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="39" textLength="395" lengthAdjust="spacing">BlackStone Reader</text>
+</svg>

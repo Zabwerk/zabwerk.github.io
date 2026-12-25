@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>黑石阅读器 BlackStone Reader — 离线学术阅读与深度批注工作台</title>
+  <meta name="description" content="黑石阅读器（BlackStone Reader）是一款专为 Windows 打造的离线 PDF / EPUB 深度阅读与批注工作台，支持高清原版渲染、单/双页与双书分屏、框选公式 OCR 转 LaTeX、自由文本框与双向跳转 Markdown 笔记。" />
+  <link rel="icon" type="image/png" href="./assets/icon-1024.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Ambient Background -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a href="#top" class="brand" aria-label="黑石阅读器首页">
+          <img src="./assets/icon-1024.png" alt="BlackStone Reader Logo" class="brand-icon" />
+          <div class="brand-text">
+            <span class="brand-cn">黑石阅读器</span>
+            <span class="brand-en">BlackStone Reader</span>
+          </div>
+        </a>
+        <a href="/" class="back-blog-link" title="返回 Zabwerk 的元空间">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span>返回博客</span>
+        </a>
+      </div>
+
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#workbench">交互体验</a>
+        <a href="#features">核心特性</a>
+        <a href="#architecture">离线架构</a>
+        <a href="#changelog">更新日志</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换黑石夜与纸白主题" title="切换 黑石夜 / 纸白">
+          <span class="theme-icon icon-sun" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </span>
+          <span class="theme-icon icon-moon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </span>
+          <span class="theme-label" id="themeLabel">黑石夜</span>
+        </button>
+
+        <button type="button" class="btn btn-primary btn-sm" data-open-download>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <span>下载 Windows 版</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="release-pill">
+          <span class="pill-dot"></span>
+          <span>V0.1.0 正式发布</span>
+          <span class="pill-sep">·</span>
+          <span>Windows x64</span>
+          <span class="pill-sep">·</span>
+          <span>100% 本地离线</span>
+        </div>
+
+        <h1 class="hero-title">
+          把学术阅读与深度批注，<br />
+          打磨成一块<span class="text-gold">温润的黑石</span>。
+        </h1>
+
+        <p class="hero-subtitle">
+          专为 Windows 打造的离线 PDF / EPUB 阅读与知识沉淀工作台。<br class="hide-sm" />
+          原版高清缓存渲染、单/双页与双书分屏对照、框选公式 LaTeX 识别、双向跳转 Markdown 笔记，一步到位。
+        </p>
+
+        <div class="hero-cta">
+          <button type="button" class="btn btn-primary btn-lg" data-open-download>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span>获取 Windows 安装包</span>
+            <span class="btn-badge">V0.1.0</span>
+          </button>
+          <a href="#workbench" class="btn btn-ghost btn-lg">
+            <span>在线体验交互界面</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </a>
+        </div>
+
+        <div class="hero-specs">
+          <div class="spec-item">
+            <span class="spec-val">8 标签页</span>
+            <span class="spec-key">多书切换 &amp; 双书分屏</span>
+          </div>
+          <div class="spec-divider"></div>
+          <div class="spec-item">
+            <span class="spec-val">25%–1000%</span>
+            <span class="spec-key">本地缓存高清缩放</span>
+          </div>
+          <div class="spec-divider"></div>
+          <div class="spec-item">
+            <span class="spec-val">LaTeX OCR</span>
+            <span class="spec-key">公式框选即时识别</span>
+          </div>
+          <div class="spec-divider"></div>
+          <div class="spec-item">
+            <span class="spec-val">0 云端上传</span>
+            <span class="spec-key">书库完全掌控在本机</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Workbench Showcase -->
+    <!-- 如需替换为真实软件截图，可将整个 .workbench-shell 替换为 <img> 容器 -->
+    <section class="section workbench-section" id="workbench">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">INTERACTIVE PREVIEW</span>
+          <h2 class="section-title">先在网页里，亲手试一试黑石的阅读桌面</h2>
+          <p class="section-desc">
+            点击下方窗口中的工具栏，实时切换 <strong>4 套护眼主题</strong>、<strong>单页阅读 / 双页对照 / 双书分屏</strong>，拖动页面中的<strong>自由文本框</strong>，或点击右侧笔记中的 <code>[P.42]</code> 锚点体验双向定位。
+          </p>
+        </div>
+
+        <div class="workbench-shell" data-reader-theme="obsidian" data-reader-mode="single" id="readerApp">
+          <!-- Window Titlebar & Tabs -->
+          <div class="app-titlebar">
+            <div class="app-brand-mini">
+              <img src="./assets/icon-1024.png" alt="" width="18" height="18" />
+              <span>BlackStone Reader</span>
+            </div>
+            <div class="app-tabs" role="tablist" aria-label="已打开的书籍标签页">
+              <button type="button" class="app-tab active" data-book-tab="dl" role="tab" aria-selected="true">
+                <span class="tab-badge pdf">PDF</span>
+                <span>深度学习导论.pdf</span>
+              </button>
+              <button type="button" class="app-tab" data-book-tab="stat" role="tab" aria-selected="false">
+                <span class="tab-badge pdf">PDF</span>
+                <span>统计学习方法.pdf</span>
+              </button>
+              <button type="button" class="app-tab" data-book-tab="design" role="tab" aria-selected="false">
+                <span class="tab-badge epub">EPUB</span>
+                <span>设计心理学.epub</span>
+              </button>
+              <span class="app-tab-hint" title="正式版支持同时打开最多 8 本书籍">3 / 8</span>
+            </div>
+            <div class="win-controls" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <!-- App Toolbar -->
+          <div class="app-toolbar">
+            <div class="toolbar-group" role="group" aria-label="阅读模式">
+              <button type="button" class="tb-btn active" data-mode="single">单页阅读</button>
+              <button type="button" class="tb-btn" data-mode="double">双页对照</button>
+              <button type="button" class="tb-btn" data-mode="split">双书分屏</button>
+            </div>
+
+            <div class="toolbar-sep"></div>
+
+            <div class="toolbar-group" role="group" aria-label="阅读主题">
+              <button type="button" class="swatch-btn" data-rtheme="paper" title="纸白">
+                <span class="swatch swatch-paper"></span><span>纸白</span>
+              </button>
+              <button type="button" class="swatch-btn" data-rtheme="parchment" title="羊皮纸">
+                <span class="swatch swatch-parchment"></span><span>羊皮纸</span>
+              </button>
+              <button type="button" class="swatch-btn" data-rtheme="green" title="护眼绿">
+                <span class="swatch swatch-green"></span><span>护眼绿</span>
+              </button>
+              <button type="button" class="swatch-btn active" data-rtheme="obsidian" title="黑石夜">
+                <span class="swatch swatch-obsidian"></span><span>黑石夜</span>
+              </button>
+            </div>
+
+            <div class="toolbar-sep"></div>
+
+            <div class="toolbar-group" role="group" aria-label="批注工具">
+              <button type="button" class="tb-btn active" id="toggleTextboxBtn">
+                <span>自由文本框</span>
+              </button>
+              <button type="button" class="tb-btn" id="toggleOcrBtn">
+                <span>公式 OCR</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- App Body -->
+          <div class="app-body">
+            <!-- Reader Viewport -->
+            <div class="reader-stage" id="readerStage">
+              <!-- Primary Page -->
+              <article class="reader-page" id="primaryPage">
+                <div class="page-meta">
+                  <span id="pageChapter">第 3 章 · 反向传播与梯度流</span>
+                  <span class="page-num">P.42</span>
+                </div>
+
+                <div class="page-content" id="pageContent">
+                  <h3 id="pageHeading">3.2 残差连接与梯度消失缓解</h3>
+                  <p id="pagePara1">
+                    当深度神经网络的层数不断增加时，链式求导过程中的连乘效应极易引发梯度消失或梯度爆炸。
+                    <mark class="hl-amber" id="anchorTarget42" data-note-id="n1">通过引入跨层恒等映射（Identity Shortcut），梯度可以直接沿捷径回传至浅层参数</mark>，从而显著改善深层网络的可优化性。
+                  </p>
+
+                  <!-- Formula Block with Interactive OCR Overlay -->
+                  <div class="formula-box" id="formulaBox">
+                    <div class="formula-render">
+                      <span class="math-expr">y = F(x, {W<sub>i</sub>}) + x &nbsp;&nbsp;&rArr;&nbsp;&nbsp; &part;L / &part;x = (&part;L / &part;y) &middot; (1 + &part;F / &part;x)</span>
+                    </div>
+                    <div class="ocr-badge" id="ocrResult" hidden>
+                      <div class="ocr-badge-head">
+                        <span>RapidLaTeX OCR 已识别</span>
+                        <button type="button" class="ocr-copy" id="copyLatexBtn">复制 LaTeX</button>
+                      </div>
+                      <code>\frac{\partial \mathcal{L}}{\partial x} = \frac{\partial \mathcal{L}}{\partial y}\left(1 + \frac{\partial \mathcal{F}(x, W_i)}{\partial x}\right)</code>
+                    </div>
+                  </div>
+
+                  <p id="pagePara2">
+                    在工程实践中，配合批归一化（Batch Normalization）与恰当的权重初始化策略，
+                    <span class="hl-underline" id="anchorTarget43">残差结构能够让上百层的网络保持稳定的收敛曲线</span>，并作为现代 Transformer 架构的基础构件延续至今。
+                  </p>
+                </div>
+
+                <!-- Draggable Free Textbox -->
+                <div class="free-textbox" id="freeTextbox" title="按住顶部栏可在页面内自由拖拽">
+                  <div class="textbox-head" id="textboxHandle">
+                    <span>文本框 · 黑体 12pt</span>
+                    <span class="textbox-drag-hint">可拖拽</span>
+                  </div>
+                  <div class="textbox-body">
+                    关键点：<strong>1 + ∂F/∂x</strong> 保证残差分支梯度趋近 0 时，总梯度依然畅通。
+                  </div>
+                </div>
+              </article>
+
+              <!-- Secondary Page (Visible in Double-Page or Split Mode) -->
+              <article class="reader-page secondary-page" id="secondaryPage" aria-label="右侧对照页">
+                <div class="page-meta">
+                  <span id="secondaryChapter">第 3 章 · 反向传播与梯度流（右页）</span>
+                  <span class="page-num" id="secondaryPageNum">P.43</span>
+                </div>
+                <div class="page-content">
+                  <h3 id="secondaryHeading">3.3 恒等映射与梯度直通分析</h3>
+                  <p id="secondaryPara1">
+                    在双页对照模式下，翻页一次前进两页，更贴近纸质教材与论文打印稿的摊开阅读体验，方便跨页对照公式推导与图表。
+                  </p>
+                  <div class="formula-box compact">
+                    <div class="formula-render">
+                      <span class="math-expr" id="secondaryFormula">x<sub>L</sub> = x<sub>l</sub> + &Sigma;<sub>i=l..L-1</sub> F(x<sub>i</sub>, W<sub>i</sub>)</span>
+                    </div>
+                  </div>
+                  <p id="secondaryPara2">
+                    <mark class="hl-green">切换至「双书分屏」</mark>后，右侧还可同时打开另一本参考书或英文原版论文，左右独立滚动与批注。
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <!-- Markdown Notebook Sidebar -->
+            <aside class="notebook-pane" aria-label="独立 Markdown 笔记本">
+              <div class="nb-header">
+                <span class="nb-title">Markdown 笔记本</span>
+                <span class="nb-status">已自动保存</span>
+              </div>
+              <div class="nb-content">
+                <div class="nb-block">
+                  <div class="nb-block-head">
+                    <button type="button" class="anchor-chip" data-jump-target="anchorTarget42">[P.42] 跳转原处</button>
+                    <span class="nb-tag amber">划词高亮</span>
+                  </div>
+                  <p class="nb-quote">“通过引入跨层恒等映射，梯度可以直接沿捷径回传至浅层参数”</p>
+                  <p class="nb-comment">核心直觉：把拟合目标函数 H(x) 转化为拟合残差 F(x) = H(x) - x。</p>
+                </div>
+
+                <div class="nb-block">
+                  <div class="nb-block-head">
+                    <button type="button" class="anchor-chip" data-jump-target="anchorTarget43">[P.42] 跳转原处</button>
+                    <span class="nb-tag blue">下划线批注</span>
+                  </div>
+                  <p class="nb-quote">“残差结构能够让上百层的网络保持稳定的收敛曲线”</p>
+                </div>
+
+                <div class="nb-footer-tip">
+                  <span>支持 Markdown 实时预览、书签管理与整书导出（附高清截图目录）。</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features Bento Grid -->
+    <section class="section features-section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">CORE CAPABILITIES</span>
+          <h2 class="section-title">为严肃阅读而生的完整闭环</h2>
+          <p class="section-desc">
+            从书库整理、多模式阅读、深度批注到标准格式导出，每个细节都围绕“专注、克制、不被打断”打磨。
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1: Multi-mode reading (Span 2) -->
+          <div class="bento-card span-2">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <h3>多模式沉浸阅读体验</h3>
+            <p>
+              专注原版 PDF 的精准排版与本地缓存流畅翻页，支持单页 / 双页对照（双页一次翻两页）、<strong>25%–1000%</strong> 自由无级缩放、最多 <strong>8 标签页</strong>即时切换，以及双书左右分屏对照阅读。
+            </p>
+            <div class="chip-row">
+              <span>原版 PDF 高清缓存</span>
+              <span>单/双页与双书分屏</span>
+              <span>4 套护眼主题</span>
+              <span>原生目录与超链接</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Formula OCR (Span 1, Highlighted) -->
+          <div class="bento-card accent-card">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M4 5h16"/><path d="M7 9l5 6 5-6"/></svg>
+            </div>
+            <h3>数学公式 OCR 转 LaTeX</h3>
+            <p>
+              内置本地 OCR 引擎，框选文献或教材中的公式区域即可实时识别为标准 LaTeX 并通过 KaTeX 高清渲染，取消框选即刻中止计算，零云端依赖。
+            </p>
+            <div class="mini-code">
+              <code>\int_{-\infty}^{\infty} e^{-x^2} dx = \sqrt{\pi}</code>
+            </div>
+          </div>
+
+          <!-- Card 3: Annotation Suite (Span 1) -->
+          <div class="bento-card">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </div>
+            <h3>全能批注、手写与自由文本框</h3>
+            <p>
+              划词高亮与下划线（与笔记本双向同步删除）、扫描版框选截图摘录、矢量画笔与荧光笔（支持撤销/重做与橡皮擦），以及可自由拖拽的页面文本框（支持中英文字体、3–24pt 字号与颜色定制）。
+            </p>
+            <div class="chip-row">
+              <span>划词高亮/下划线</span>
+              <span>自由文本框</span>
+              <span>框选截图摘录</span>
+              <span>矢量画笔</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Markdown Notebook & Global Search (Span 2) -->
+          <div class="bento-card span-2">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+            </div>
+            <h3>双向锚点 Markdown 笔记与全局检索</h3>
+            <p>
+              每本书配备独立 Markdown 笔记本，支持编辑/预览切换、自动保存与一键插入 <code>[P.页码]</code> 双向跳转锚点；高亮批注与笔记本实时双向同步。配合全局笔记中心与 <code>Ctrl+Shift+F</code> 跨书全文搜索，灵感不再散落。
+            </p>
+            <div class="chip-row">
+              <span>[P.页码] 双向跳转</span>
+              <span>全局笔记中心</span>
+              <span>Ctrl+Shift+F 跨书搜索</span>
+              <span>阅读时长热力图</span>
+            </div>
+          </div>
+
+          <!-- Card 5: Database Library (Span 1.5 -> 2 on 3-col? Use 2-col row below) -->
+          <div class="bento-card span-2-half">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+            </div>
+            <h3>现代化数据库书库管理</h3>
+            <p>
+              封面网格与可拖拽列序的表格数据库双视图，支持自定义书架分组（Collections）、扩展属性字段、条件筛选、行内编辑书名，以及后台无打断批量导入。
+            </p>
+          </div>
+
+          <!-- Card 6: Open Export -->
+          <div class="bento-card span-1-half">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            </div>
+            <h3>无锁定标准格式导出</h3>
+            <p>
+              一键导出标准 <strong>EPUB 3</strong> 电子书，或将整书笔记与高清截图摘录打包导出为 <strong>Markdown</strong>（自动附带相对路径图片目录），无缝衔接 Obsidian / Notion。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local-first Architecture Section -->
+    <section class="section arch-section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">LOCAL-FIRST ARCHITECTURE</span>
+          <h2 class="section-title">100% 本地离线，数据与隐私只属于你</h2>
+          <p class="section-desc">
+            拒绝订阅绑架与云端扫描。黑石阅读器将桌面前端与独立编译的本地引擎打包于一体，无需配置环境，开箱即用。
+          </p>
+        </div>
+
+        <div class="arch-diagram">
+          <div class="arch-node">
+            <span class="node-tag">桌面交互层</span>
+            <h4>Electron + React + TypeScript</h4>
+            <p>通过 <code>blackstone://app</code> 自定义协议渲染界面，文件读写仅使用单次选择器授权路径。</p>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">
+            <span class="arrow-label">动态回环端口 + Bearer 会话令牌</span>
+            <div class="arrow-line"></div>
+          </div>
+          <div class="arch-node highlight">
+            <span class="node-tag">独立本地引擎</span>
+            <h4>Python + FastAPI + PyMuPDF + OCR</h4>
+            <p>独立编译为 <code>BlackStoneEngine.exe</code>，随应用自动启停，无需用户安装 Python 或 Node.js。</p>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">
+            <span class="arrow-label">隔离持久化存储</span>
+            <div class="arrow-line"></div>
+          </div>
+          <div class="arch-node">
+            <span class="node-tag">本地书库目录</span>
+            <h4>%APPDATA%\BlackStone Reader\data</h4>
+            <p>书籍副本、数据库、封面与笔记截图完整保存在本机，支持一键备份恢复，卸载默认保留数据。</p>
+          </div>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-item">
+            <h4>零云端上传</h4>
+            <p>所有解析、渲染与公式 OCR 均在本地 CPU/内存完成，断网环境同样满血运行。</p>
+          </div>
+          <div class="trust-item">
+            <h4>安全删除保护</h4>
+            <p>移除书籍默认保留原文件；若选择同步删除磁盘原文件，会触发系统级二次确认。</p>
+          </div>
+          <div class="trust-item">
+            <h4>独立中文安装向导</h4>
+            <p>提供 Windows x64 NSIS 中文安装包，正式版书库与开发版数据完全隔离，互不干扰。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Changelog Section -->
+    <section class="section changelog-section" id="changelog">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">RELEASE NOTES</span>
+          <h2 class="section-title">版本更新日志</h2>
+          <p class="section-desc">遵循语义化版本规范，记录黑石阅读器的每一次打磨。</p>
+        </div>
+
+        <div class="changelog-card">
+          <div class="cl-header">
+            <div class="cl-ver-group">
+              <span class="cl-version">V0.1.0</span>
+              <span class="cl-badge">首个正式版</span>
+            </div>
+            <time class="cl-date" datetime="2026-12-25">2026-12-25</time>
+          </div>
+
+          <p class="cl-summary">
+            提供完整的 Windows 桌面端离线 PDF / EPUB 阅读、深度批注笔记与标准格式导出工作流。
+          </p>
+
+          <div class="cl-grid">
+            <div class="cl-group">
+              <h5>书库与书架管理</h5>
+              <ul>
+                <li>支持多选与拖拽导入本地 PDF / EPUB，内置去重与后台无打断进度提示。</li>
+                <li>封面网格与可拖拽列序表格双视图、自定义书架分组与扩展属性字段。</li>
+                <li>支持一键备份与恢复完整书库，删除书籍默认保留原文件。</li>
+              </ul>
+            </div>
+
+            <div class="cl-group">
+              <h5>多模式阅读体验</h5>
+              <ul>
+                <li>最多 8 标签页即时切换，支持双书左右分屏对照阅读。</li>
+                <li>原版 PDF 高清缓存渲染、单/双页切换（双页一次翻两页）、25%–1000% 缩放与原生目录跳转。</li>
+                <li>内置纸白、羊皮纸、护眼绿、黑石夜 4 套护眼阅读主题与版面快捷调节。</li>
+              </ul>
+            </div>
+
+            <div class="cl-group">
+              <h5>批注、手写与笔记体系</h5>
+              <ul>
+                <li>划词高亮/下划线、框选截图摘录与公式 OCR 转 LaTeX、矢量画笔与荧光笔、可自由拖拽文本框。</li>
+                <li>独立 Markdown 笔记本支持自动保存与 <code>[P.页码]</code> 双向跳转锚点，删除高亮同步联动。</li>
+                <li>全局笔记中心支持跨书筛选检索，点击直达原书对应页码。</li>
+              </ul>
+            </div>
+
+            <div class="cl-group">
+              <h5>检索、导出与 Windows 打包</h5>
+              <ul>
+                <li>单书全文检索与 <code>Ctrl+Shift+F</code> 跨书正文搜索，内置阅读统计热力图。</li>
+                <li>一键导出标准 EPUB 3 与带相对路径图片的 Markdown 笔记包。</li>
+                <li>发布 x64 NSIS 中文安装向导（<code>BlackStone Reader Setup 0.1.0.exe</code>），免配置开箱即用。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <img src="./assets/icon-1024.png" alt="BlackStone Reader" class="cta-icon" />
+          <h2>把阅读还给专注本身</h2>
+          <p>黑石阅读器 V0.1.0 现已完成 Windows 桌面端正式打包，欢迎体验并反馈你的使用建议。</p>
+          <div class="cta-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-open-download>
+              <span>获取 Windows 安装包 (V0.1.0)</span>
+            </button>
+            <a href="/guestbook/" class="btn btn-ghost btn-lg">前往留言板交流</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/icon-1024.png" alt="" width="24" height="24" />
+        <span><strong>黑石阅读器</strong> · BlackStone Reader</span>
+      </div>
+      <div class="footer-links">
+        <a href="/">返回 Zabwerk 的元空间</a>
+        <a href="/tools/">更多小工具</a>
+        <a href="/guestbook/">留言板反馈</a>
+      </div>
+      <div class="footer-copy">
+        © 2026 Zabwerk. Crafted for focused local reading.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Download Info Modal -->
+  <div class="modal-backdrop" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <img src="./assets/icon-1024.png" alt="" width="36" height="36" />
+          <div>
+            <h3 id="modalTitle">下载黑石阅读器 · Windows 版</h3>
+            <p class="modal-sub">BlackStone Reader Setup 0.1.0.exe</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="关闭弹窗">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-status-banner">
+          <span class="status-dot"></span>
+          <div>
+            <strong>公开高速下载通道即将开放</strong>
+            <p>安装包内置完整本地解析与公式 OCR 引擎（约 423 MB），正在配置网盘 / Release 分发节点。如需抢先体验 V0.1.0 安装包，欢迎发送邮件至 <code>zabwerk@yeah.net</code> 联系获取。</p>
+          </div>
+        </div>
+
+        <div class="spec-table">
+          <div class="spec-row">
+            <span>当前版本</span>
+            <strong>V0.1.0（2026-12-25）</strong>
+          </div>
+          <div class="spec-row">
+            <span>支持系统</span>
+            <strong>Windows 10 / 11（64 位 x64）</strong>
+          </div>
+          <div class="spec-row">
+            <span>安装方式</span>
+            <strong>NSIS 中文安装向导（免装 Python / Node.js）</strong>
+          </div>
+          <div class="spec-row">
+            <span>安装包大小</span>
+            <strong>约 423 MB（含离线引擎与 OCR 模型）</strong>
+          </div>
+          <div class="spec-row">
+            <span>书库存储</span>
+            <strong><code>%APPDATA%\BlackStone Reader\data</code></strong>
+          </div>
+        </div>
+
+        <div class="modal-note">
+          提示：卸载程序默认保留书库与笔记数据；所有阅读与 OCR 均在本地离线完成。
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost btn-sm" id="closeModalBtn2">暂不获取</button>
+        <a href="mailto:zabwerk@yeah.net?subject=%E7%94%B3%E8%AF%B7%E8%8E%B7%E5%8F%96%E9%BB%91%E7%9F%B3%E9%98%85%E8%AF%BB%E5%99%A8%20V0.1.0%20%E5%AE%89%E8%A3%85%E5%8C%85" class="btn btn-primary btn-sm" id="modalPrimaryAction">发送邮件获取</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
